@@ -325,7 +325,8 @@ def escribir(df):
             a(f"| (sin describir) {', '.join(raros)} | | |")
         a("")
     a("- `data/raw/inventario_a3.csv`: archivo intermedio (un archivo de la fuente por fila, antes de cortar en fragmentos). No forma parte del dataset.\n")
-    SALIDA_MD.write_text("\n".join(L), encoding="utf-8")
+    with open(SALIDA_MD, "w", encoding="utf-8", newline="\n") as f:  # LF en todos los sistemas (como los CSV)
+        f.write("\n".join(L))
     filas = []
     for i, (nombre, d) in enumerate(D.items(), 1):
         filas.append(dict(orden=i, columna=nombre, tipo=d["tipo"], rol=d["rol"], uso_en_modelo=d["uso"], formato=d["formato"],
