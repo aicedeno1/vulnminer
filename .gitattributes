@@ -1,0 +1,4 @@
+# Finales de línea LF en todos los sistemas. Los CSV de data/ llevan saltos de línea dentro del campo `codigo`:
+# si Windows los convirtiera a CRLF, cada colaborador leería el código con bytes distintos.
+* text=auto eol=lf
+*.csv text eol=lf
