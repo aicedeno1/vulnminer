@@ -1,0 +1,11 @@
+# Base de ciencia de datos (fases Sample, Explore, Modify, Model y Assess)
+numpy
+pandas
+scikit-learn
+joblib
+matplotlib
+seaborn
+pyyaml
+jupyter
+
+# Quien agregue una dependencia nueva la anota aquí (la CLI de Stefany, p. ej. un framework de línea de comandos y plantillas HTML).
