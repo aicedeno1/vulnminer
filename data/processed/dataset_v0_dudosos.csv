@@ -1,0 +1,1407 @@
+id,fuente,url_fuente,commit,licencia,tipo_origen,ruta_original,linea_inicio,linea_fin,proyecto_origen,grupo_particion,particion_v0,lenguaje,vulnerable,tema,cwe,cwe_origen,owasp_2025,api_2023,confianza_etiqueta,metodo_etiqueta,par_id,n_lineas,hash_codigo,nombre_delata_etiqueta,codigo
+dudoso-bandit-00001,bandit,https://github.com/PyCQA/bandit,2d5467c45c,Apache-2.0,caso_de_prueba_de_herramienta,examples/mark_safe_secure.py,1,2,bandit,bandit:examples/mark_safe_secure.py,,python,0,xss,CWE-79,propuesto_a5,,,media,archivo_seguro,,2,9c6d261c24e4f727,0,"import os
+from django.utils import safestring"
+dudoso-bandit-00002,bandit,https://github.com/PyCQA/bandit,2d5467c45c,Apache-2.0,caso_de_prueba_de_herramienta,examples/mark_safe_secure.py,4,17,bandit,bandit:examples/mark_safe_secure.py,,python,0,xss,CWE-79,propuesto_a5,,,media,archivo_seguro|fusionado,,11,13ef7c7b5990497e,0,"safestring.mark_safe('<b>secure</b>')
+safestring.SafeText('<b>secure</b>')
+safestring.SafeUnicode('<b>secure</b>')
+safestring.SafeString('<b>secure</b>')
+safestring.SafeBytes('<b>secure</b>')
+my_secure_str = '<b>Hello World</b>'
+safestring.mark_safe(my_secure_str)
+my_secure_str, _ = ('<b>Hello World</b>', '')
+safestring.mark_safe(my_secure_str)
+also_secure_str = my_secure_str
+safestring.mark_safe(also_secure_str)"
+dudoso-bandit-00003,bandit,https://github.com/PyCQA/bandit,2d5467c45c,Apache-2.0,caso_de_prueba_de_herramienta,examples/mark_safe_secure.py,20,29,bandit,bandit:examples/mark_safe_secure.py,,python,0,xss,CWE-79,propuesto_a5,,,media,archivo_seguro,,10,619cd385705ee43d,0,"def try_secure():
+    try:
+        my_secure_str = 'Secure'
+    except Exception:
+        my_secure_str = 'Secure'
+    else:
+        my_secure_str = 'Secure'
+    finally:
+        my_secure_str = 'Secure'
+    safestring.mark_safe(my_secure_str)"
+dudoso-bandit-00004,bandit,https://github.com/PyCQA/bandit,2d5467c45c,Apache-2.0,caso_de_prueba_de_herramienta,examples/mark_safe_secure.py,32,41,bandit,bandit:examples/mark_safe_secure.py,,python,0,xss,CWE-79,propuesto_a5,,,media,archivo_seguro,,10,fce0f1599ee09b7d,0,"def format_secure():
+    safestring.mark_safe('<b>{}</b>'.format('secure'))
+    my_secure_str = 'secure'
+    safestring.mark_safe('<b>{}</b>'.format(my_secure_str))
+    safestring.mark_safe('<b>{} {}</b>'.format(my_secure_str, 'a'))
+    safestring.mark_safe('<b>{} {}</b>'.format(*[my_secure_str, 'a']))
+    safestring.mark_safe('<b>{b}</b>'.format(b=my_secure_str))
+    safestring.mark_safe('<b>{b}</b>'.format(**{'b': my_secure_str}))
+    my_secure_str = '<b>{}</b>'.format(my_secure_str)
+    safestring.mark_safe(my_secure_str)"
+dudoso-bandit-00005,bandit,https://github.com/PyCQA/bandit,2d5467c45c,Apache-2.0,caso_de_prueba_de_herramienta,examples/mark_safe_secure.py,44,49,bandit,bandit:examples/mark_safe_secure.py,,python,0,xss,CWE-79,propuesto_a5,,,media,archivo_seguro,,6,c296bf45c653e4da,0,"def percent_secure():
+    safestring.mark_safe('<b>%s</b>' % 'secure')
+    my_secure_str = 'secure'
+    safestring.mark_safe('<b>%s</b>' % my_secure_str)
+    safestring.mark_safe('<b>%s %s</b>' % (my_secure_str, 'a'))
+    safestring.mark_safe('<b>%(b)s</b>' % {'b': my_secure_str})"
+dudoso-bandit-00006,bandit,https://github.com/PyCQA/bandit,2d5467c45c,Apache-2.0,caso_de_prueba_de_herramienta,examples/mark_safe_secure.py,52,54,bandit,bandit:examples/mark_safe_secure.py,,python,0,xss,CWE-79,propuesto_a5,,,media,archivo_seguro,,3,c03f1061e5b778bd,0,"def with_secure(path):
+    with open(path) as f:
+        safestring.mark_safe('Secure')"
+dudoso-bandit-00007,bandit,https://github.com/PyCQA/bandit,2d5467c45c,Apache-2.0,caso_de_prueba_de_herramienta,examples/mark_safe_secure.py,57,65,bandit,bandit:examples/mark_safe_secure.py,,python,0,xss,CWE-79,propuesto_a5,,,media,archivo_seguro,,8,f05841427755b0e1,0,"def loop_secure():
+    my_secure_str = ''
+    for i in range(ord(os.urandom(1))):
+        my_secure_str += ' Secure'
+    safestring.mark_safe(my_secure_str)
+    while ord(os.urandom(1)) % 2 == 0:
+        my_secure_str += ' Secure'
+    safestring.mark_safe(my_secure_str)"
+dudoso-bandit-00008,bandit,https://github.com/PyCQA/bandit,2d5467c45c,Apache-2.0,caso_de_prueba_de_herramienta,examples/mark_safe_secure.py,68,75,bandit,bandit:examples/mark_safe_secure.py,,python,0,xss,CWE-79,propuesto_a5,,,media,archivo_seguro,,8,1ece4c13ad04aac8,0,"def all_secure_case():
+    if ord(os.urandom(1)) % 2 == 0:
+        my_secure_str = 'Secure'
+    elif ord(os.urandom(1)) % 2 == 0:
+        my_secure_str = 'Secure'
+    else:
+        my_secure_str = 'Secure'
+    safestring.mark_safe(my_secure_str)"
+dudoso-codeql-00009,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/TaintedPath-es6.js,1,4,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/TaintedPath-es6.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,4,bc1389b591bcd1f4,0,"import { readFileSync } from 'fs';
+import { createServer } from 'http';
+import { parse } from 'url';
+import { join } from 'path';"
+dudoso-codeql-00010,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/TaintedPath.js,1,9,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/TaintedPath.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,8,ed8ee058d338585c,0,"var fs = require('fs'),
+    http = require('http'),
+    url = require('url'),
+    sanitize = require('sanitize-filename'),
+    pathModule = require('path')
+    ;
+var server = http.createServer(function(req, res) {
+  let path = url.parse(req.url, true).query.path;"
+dudoso-codeql-00011,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/TaintedPath.js,190,191,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/TaintedPath.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,4681fadd636bd669,0,"var server = http.createServer(function(req, res) {
+  let path = url.parse(req.url, true).query.path;"
+dudoso-codeql-00012,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/api/controllers/attachments/download-thumbnail.js,1,2,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/api/controllers/attachments/download-thumbnail.js,test,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,028bff474c2be6fb,0,"var fs = require(""fs"");
+var path = require(""path"");"
+dudoso-codeql-00013,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/api/controllers/attachments/download-thumbnail.js,22,25,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/api/controllers/attachments/download-thumbnail.js,test,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,4,730e30852768d1db,0,"function localInputsAreNotRequests(inputs) {
+  var filePath = path.join(""/srv/app/attachments"", inputs.filename);
+  return fs.readFileSync(filePath);
+}"
+dudoso-codeql-00014,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/examples/TaintedPath.js,1,5,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/examples/TaintedPath.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,4,9f9ad72a1f176dfe,0,"const fs = require('fs'),
+      http = require('http'),
+      url = require('url');
+const ROOT = ""/var/www/"";"
+dudoso-codeql-00015,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/examples/TaintedPathGood.js,1,6,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/examples/TaintedPathGood.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,5,ef010fb05d443cee,0,"const fs = require('fs'),
+      http = require('http'),
+      path = require('path'),
+      url = require('url');
+const ROOT = ""/var/www/"";"
+dudoso-codeql-00016,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/execa.js,1,3,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/execa.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,1a3e0cc079cedf8f,0,"import { execa, $ } from 'execa';
+import http from 'node:http'
+import url from 'url'"
+dudoso-codeql-00017,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/express.js,1,5,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/express.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,4,73eb3a35e7bffdfa,0,"var express = require(""express""),
+  fileUpload = require(""express-fileupload"");
+let app = express();
+app.use(fileUpload());"
+dudoso-codeql-00018,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/handlebars.js,1,7,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/handlebars.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,5,4fe5473814655348,0,"const express = require('express');
+const hb = require(""handlebars"");
+const fs = require(""fs"");
+const app = express();
+const data = {};"
+dudoso-codeql-00019,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/handlebars.js,28,30,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/handlebars.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,cbc7df2c594d1a20,0,"app.get('/some/path1', function (req, res) {
+    res.send(data.compiledFileAccess({ path: req.params.path }));
+});"
+dudoso-codeql-00020,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/handlebars.js,40,45,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/handlebars.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,6,d83f8a6af0df0eca,0,"app.get('/some/path4', function (req, res) {
+    res.send(data.compiledMixed({
+        prefix: "">>> "",
+        path: req.params.path
+    }));
+});"
+dudoso-codeql-00021,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/hapi.js,1,2,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/hapi.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,c08b14d6fc0576d5,0,"const Hapi = require('@hapi/hapi');
+const fs = require('fs').promises;"
+dudoso-codeql-00022,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/make-dir.js,1,4,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/make-dir.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,3,70a65a270da663d0,0,"import { makeDirectory, makeDirectorySync } from 'make-dir';
+const express = require('express');
+const app = express();"
+dudoso-codeql-00023,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/mkdirp.js,1,6,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/mkdirp.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,5,12aa24200e202615,0,"const express = require('express');
+const mkdirp = require('mkdirp');
+const path = require('path');
+const app = express();
+app.use(express.json());"
+dudoso-codeql-00024,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/more-fs-extra.js,1,5,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/more-fs-extra.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,4,4204d826fa147f03,0,"const express = require('express');
+const fs = require('fs-extra');
+const app = express();
+app.use(express.json());"
+dudoso-codeql-00025,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/normalizedPaths.js,1,8,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/normalizedPaths.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,7,9aae6c03a3ee88b4,0,"var fs = require('fs'),
+    express = require('express'),
+    url = require('url'),
+    sanitize = require('sanitize-filename'),
+    pathModule = require('path')
+    ;
+let app = express();"
+dudoso-codeql-00026,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/normalizedPaths.js,53,57,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/normalizedPaths.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,4,fff0373b47962985,0,"app.get('/normalize-noInitialDotDot', (req, res) => {
+  let path = pathModule.normalize(req.query.path);
+  if (path.startsWith(""..""))
+    return;"
+dudoso-codeql-00027,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/normalizedPaths.js,105,117,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/normalizedPaths.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,9,5dba6a5f3f953547,0,"app.get('/combined-check', (req, res) => {
+  let path = pathModule.normalize(req.query.path);
+  if (path.startsWith(""/home/user/www""))
+    fs.readFileSync(path);
+  if (path[0] !== ""/"" && path[0] !== ""."")
+    fs.readFileSync(path);
+});
+app.get('/realpath', (req, res) => {
+  let path = fs.realpathSync(req.query.path);"
+dudoso-codeql-00028,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/open.js,1,4,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/open.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,3,3beca34718690142,0,"import open, {openApp, apps} from 'open';
+const express = require('express');
+const app = express();"
+dudoso-codeql-00029,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/other-fs-libraries.js,1,6,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/other-fs-libraries.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,6,29ee7c48104b3b16,0,"var http = require(""http""),
+  url = require(""url""),
+  fs = require(""fs""),
+  gracefulFs = require(""graceful-fs""),
+  fsExtra = require(""fs-extra""),
+  originalFs = require(""original-fs"");"
+dudoso-codeql-00030,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/other-fs-libraries.js,27,35,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/other-fs-libraries.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,8,6f45fe9077e890ce,0,"function getFsModule(special) {
+  if (special) {
+    return require(""fs"");
+  } else {
+    return require(""original-fs"");
+  }
+}
+var util = require(""util"");"
+dudoso-codeql-00031,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/prettier.js,1,2,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/prettier.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,f413b934529991d4,0,"const express = require('express');
+const prettier = require(""prettier"");"
+dudoso-codeql-00032,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/pupeteer.js,1,2,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/pupeteer.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,4452b3a870ad6ff1,0,"const puppeteer = require('puppeteer');
+const parseTorrent = require('parse-torrent');"
+dudoso-codeql-00033,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/rimraf.js,1,5,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/rimraf.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,4,2b305e59f1e5fb83,0,"const express = require('express');
+const rimraf = require('rimraf');
+const app = express();
+app.use(express.json());"
+dudoso-codeql-00034,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/sharedlib-repro.js,1,3,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/sharedlib-repro.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,f03d239f6b18e8c3,0,"const fs = require('fs');
+const express = require('express');
+const app = express();"
+dudoso-codeql-00035,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/sharedlib-repro.js,5,7,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/sharedlib-repro.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,2891f0fcbcea23b2,0,"app.get('/', function (req, res) {
+    getTree(req, res, { workspaceDir: '/tmp' });
+});"
+dudoso-codeql-00036,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/sharedlib-repro.js,9,14,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/sharedlib-repro.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,6,357cdb3979bc9d00,0,"function getTree(req, res, options) {
+    var workspaceId = req.params.workspaceId;
+    var realfileRootPath = workspaceId;
+    var filePath = workspaceId;
+    withStatsAndETag(req.params.workspaceId, function (err, stats, etag) {});
+}"
+dudoso-codeql-00037,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/sharedlib-repro.js,16,19,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/sharedlib-repro.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,4,b4f90c2027a0da20,0,"function getfileRoot(workspaceId) {
+    var userId = decodeUserIdFromWorkspaceId(workspaceId);
+    return path.join(userId.substring(0,2), userId, decodeWorkspaceNameFromWorkspaceId(workspaceId));
+}"
+dudoso-codeql-00038,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/sharedlib-repro.js,25,29,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/sharedlib-repro.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,5,4dcbe5d80078b1c8,0,"function decodeUserIdFromWorkspaceId(workspaceId) {
+    var index = workspaceId.lastIndexOf(SEPARATOR);
+    if (index === -1) return null;
+    return workspaceId.substring(0, index);
+}"
+dudoso-codeql-00039,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/sharedlib-repro.js,31,35,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/sharedlib-repro.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,5,824b639e3f130d40,0,"function decodeWorkspaceNameFromWorkspaceId(workspaceId) {
+    var index = workspaceId.lastIndexOf(SEPARATOR);
+    if (index === -1) return null;
+    return workspaceId.substring(index + 1);
+}"
+dudoso-codeql-00040,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/tainted-access-paths.js,1,3,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/tainted-access-paths.js,test,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,3b442fc9c70192fb,0,"var fs = require('fs'),
+    http = require('http'),
+    url = require('url');"
+dudoso-codeql-00041,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/tainted-access-paths.js,34,36,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/tainted-access-paths.js,test,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,2,afd20f30253a57c5,0,"server.listen();
+var nodefs = require('node:fs');"
+dudoso-codeql-00042,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/tainted-access-paths.js,43,45,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/tainted-access-paths.js,test,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,2,6b551b8f8d5b0b92,0,"server2.listen();
+const chownr = require(""chownr"");"
+dudoso-codeql-00043,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/tainted-promise-steps.js,5,8,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/tainted-promise-steps.js,test,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,4,26b9ff9dfcc307c9,0,"var server = http.createServer(function(req, res) {
+  let path = url.parse(req.url, true).query.path;
+  doRead(Promise.resolve(path));
+});"
+dudoso-codeql-00044,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/tainted-require.js,1,3,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/tainted-require.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,2,8013ba71c1e592de,0,"var express = require('express');
+var app = express();"
+dudoso-codeql-00045,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/tainted-sendFile.js,1,4,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/tainted-sendFile.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,3,232f3fa2965e2751,0,"var express = require('express');
+let path = require('path');
+var app = express();"
+dudoso-codeql-00046,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/tainted-string-steps.js,1,31,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/tainted-string-steps.js,,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,4,67ba040c538eff44,0,"var fs = require('fs'),
+    http = require('http'),
+    url = require('url');
+server.listen();"
+dudoso-codeql-00047,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/torrents.js,1,2,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/torrents.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,73ad8124b937c900,0,"const parseTorrent = require('parse-torrent'),
+      fs = require('fs');"
+dudoso-codeql-00048,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/typescript.ts,1,6,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/TaintedPath/typescript.ts,,typescript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,6,88e1e082538b67fb,0,"var fs = require('fs'),
+    http = require('http'),
+    url = require('url'),
+    sanitize = require('sanitize-filename'),
+    pathModule = require('path')
+    ;"
+dudoso-codeql-00049,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/ZipSlip/TarSlipBad.js,1,3,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/ZipSlip/TarSlipBad.js,test,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,955e0cb7d776bf2d,0,"const fs = require('fs');
+const tar = require('tar-stream');
+const extract = tar.extract();"
+dudoso-codeql-00050,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/ZipSlip/TarSlipBad.js,19,23,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/ZipSlip/TarSlipBad.js,test,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,4,deb2913cf3ec2758,0,"extract.on('finish', ()  => {
+  console.log('finished');
+});
+fs.createReadStream('./bad.tar').pipe(extract);"
+dudoso-codeql-00051,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/ZipSlip/ZipSlipBad.js,1,2,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/ZipSlip/ZipSlipBad.js,train,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,ce66b18dab87a650,0,"const fs = require('fs');
+const unzip = require('unzip');"
+dudoso-codeql-00052,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-022/ZipSlip/ZipSlipBadUnzipper.js,1,2,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-022/ZipSlip/ZipSlipBadUnzipper.js,val,javascript,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,7671aa581b841144,0,"const fs = require('fs');
+const unzipper = require('unzipper');"
+dudoso-codeql-00053,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/actions.js,1,3,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/actions.js,train,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,41a67b66d6dab66c,0,"const github = require('@actions/github');
+const aexec = require('@actions/exec');
+const { exec } = require('child_process');"
+dudoso-codeql-00054,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/child_process-test.js,1,3,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/child_process-test.js,train,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,1e0e15f116c46b56,0,"var cp = require(""child_process""),
+    http = require('http'),
+    url = require('url');"
+dudoso-codeql-00055,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/child_process-test.js,90,91,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/child_process-test.js,train,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,edcf1a96791595ba,0,"import Router from ""koa-router"";
+const router = new Router();"
+dudoso-codeql-00056,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/child_process-test.js,196,204,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/child_process-test.js,train,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,9,5e6dfa3e388c44cf,0,"http.createServer(function(req, res) {
+    const options = req.body;
+    options.shell = true;
+    cp.spawn(""echo"", options);
+    cp.spawnSync(""echo"", options);
+    cp.execFile(""echo"", options);
+    cp.execFile(""echo"", options, () => {});
+    cp.execFileSync(""echo"", options);
+});"
+dudoso-codeql-00057,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/command-line-libs.js,1,6,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/command-line-libs.js,train,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,6,6bc8f3eb7f7a14b6,0,"import express from 'express';
+import { Command } from 'commander';
+import { exec } from 'child_process';
+import arg from 'arg';
+const app = express();
+app.use(express.json());"
+dudoso-codeql-00058,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/exec-sh.js,1,3,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/exec-sh.js,train,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,d99bce040b61c6af,0,"const cp = require('child_process'),
+    http = require('http'),
+    url = require('url');"
+dudoso-codeql-00059,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/exec-sh.js,5,11,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/exec-sh.js,train,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,7,77595f1cd07b966b,0,"function getShell() {
+    if (process.platform === 'win32') {
+        return { cmd: 'cmd', arg: '/C' }
+    } else {
+        return { cmd: 'sh', arg: '-c' }
+    }
+}"
+dudoso-codeql-00060,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/exec-sh.js,18,21,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/exec-sh.js,train,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,4,d84a4eab0cbd5223,0,"http.createServer(function (req, res) {
+    let cmd = url.parse(req.url, true).query.path;
+    execSh(cmd);
+});"
+dudoso-codeql-00061,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/exec-sh2.js,5,7,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/exec-sh2.js,train,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,0ff0502269eb3a56,0,"function getShell() {
+    return ""sh"";
+}"
+dudoso-codeql-00062,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/execSeries.js,3,11,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/execSeries.js,train,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,9,18f219aea8744718,0,"function asyncEach(arr, iterator) {
+  var i = 0;
+  (function iterate() {
+    iterator(arr[i++], function () {
+      if (i < arr.length)
+        process.nextTick(iterate);
+    });
+  })();
+}"
+dudoso-codeql-00063,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/execSeries.js,17,20,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/execSeries.js,train,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,4,00fb0ac9a95c98d9,0,"require('http').createServer(function(req, res) {
+  let cmd = require('url').parse(req.url, true).query.path;
+  execEach([cmd]);
+});"
+dudoso-codeql-00064,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/execa.js,1,3,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/execa.js,test,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,2ba02b6679750062,0,"import { execa, execaSync, execaCommand, execaCommandSync, $ } from 'execa';
+import http from 'node:http'
+import url from 'url'"
+dudoso-codeql-00065,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/form-parsers.js,1,6,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/form-parsers.js,train,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,5,91f44dc94eddf46e,0,"var express = require('express');
+var multer  = require('multer');
+var upload = multer({ dest: 'uploads/' });
+var app = express();
+var exec = require(""child_process"").exec;"
+dudoso-codeql-00066,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/form-parsers.js,19,20,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/form-parsers.js,train,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,c997b1abe986aeb4,0,"var http = require('http');
+var Busboy = require('busboy');"
+dudoso-codeql-00067,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/form-parsers.js,45,46,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/form-parsers.js,train,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,37d51d26c40df117,0,"var multiparty = require('multiparty');
+var http = require('http');"
+dudoso-codeql-00068,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/other.js,1,2,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/other.js,train,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,0176f5778291dcfa,0,"var http = require(""http""),
+    url = require(""url"");"
+dudoso-codeql-00069,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/promisification.js,1,6,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/promisification.js,val,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,5,171954e065ca956f,0,"const express = require('express');
+const bodyParser = require('body-parser');
+const cp = require('child_process');
+const app = express();
+app.use(bodyParser.json());"
+dudoso-codeql-00070,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/promisification.js,12,17,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/promisification.js,val,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,6,c862a455109b9fa6,0,"app.post('/eval', async (req, res) => {
+    const { promisify } = require('util');
+    const evalAsync = promisify(legacyEval);
+    const code = req.body;
+    evalAsync(code);
+});"
+dudoso-codeql-00071,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/third-party-command-injection.js,1,2,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/third-party-command-injection.js,val,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,76d9e074fd933979,0,"let https = require(""https""),
+    cp = require(""child_process"");"
+dudoso-codeql-00072,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/vercel.ts,1,2,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/CommandInjection/vercel.ts,test,typescript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,7cf3b2017d7ed092,0,"import type { VercelRequest, VercelResponse } from ""@vercel/node"";
+import { exec } from ""child_process"";"
+dudoso-codeql-00073,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,239,246,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,test,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,8,ed6a3a37bfbb4114,0,"var cleanInput = function (s) {
+	if (/[^A-Za-z0-9_\/:=-]/.test(s)) {
+		s = ""'"" + s.replace(/'/g, ""'\\''"") + ""'"";
+		s = s.replace(/^(?:'')+/g, '')
+			.replace(/\\'''/g, ""\\'"");
+	}
+	return s;
+}"
+dudoso-codeql-00074,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,285,305,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,test,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,21,3dd2924cf90ca12f,0,"function sanitizeShellString(str) {
+  let result = str;
+  result = result.replace(/>/g, """");
+  result = result.replace(/</g, """");
+  result = result.replace(/\*/g, """");
+  result = result.replace(/\?/g, """");
+  result = result.replace(/\[/g, """");
+  result = result.replace(/\]/g, """");
+  result = result.replace(/\|/g, """");
+  result = result.replace(/\`/g, """");
+  result = result.replace(/$/g, """");
+  result = result.replace(/;/g, """");
+  result = result.replace(/&/g, """");
+  result = result.replace(/\)/g, """");
+  result = result.replace(/\(/g, """");
+  result = result.replace(/\$/g, """");
+  result = result.replace(/#/g, """");
+  result = result.replace(/\\/g, """");
+  result = result.replace(/\n/g, """");
+  return result
+}"
+dudoso-codeql-00075,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,329,333,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,test,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,4,2f2ffe12e20fa11e,0,"function id(x) {
+	return x;
+}
+module.exports.id = id;"
+dudoso-codeql-00076,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,335,337,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,test,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,19615442c761bb8f,0,"module.exports.unproblematic = function() {
+	cp.exec(""rm -rf "" + id(""test""));
+};"
+dudoso-codeql-00077,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,343,347,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,test,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,5,dcd01ca9651cd5a1,0,"module.exports.typeofNumber = function(n) {
+	if (typeof n === ""number"") {
+		cp.exec(""rm -rf "" + n);
+	}
+};"
+dudoso-codeql-00078,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,354,358,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,test,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,5,4c02d9688b1b8f41,0,"Object.defineProperty(module.exports, ""boundProblem"", {
+	get: function () {
+		return boundProblem.bind(this, ""safe"");
+	}
+});"
+dudoso-codeql-00079,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,360,362,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,test,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,ca899c2864e4ecab,0,"function MyTrainer(opts) {
+	this.learn_args = opts.learn_args
+}"
+dudoso-codeql-00080,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,373,403,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,test,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,31,f81cef434434f6e0,0,"function yetAnohterSanitizer(str) {
+	const s = str || '';
+	let result = '';
+	for (let i = 0; i <= 2000; i++) {
+		if (!(s[i] === undefined ||
+			s[i] === '>' ||
+			s[i] === '<' ||
+			s[i] === '*' ||
+			s[i] === '?' ||
+			s[i] === '[' ||
+			s[i] === ']' ||
+			s[i] === '|' ||
+			s[i] === '˚' ||
+			s[i] === '$' ||
+			s[i] === ';' ||
+			s[i] === '&' ||
+			s[i] === '(' ||
+			s[i] === ')' ||
+			s[i] === ']' ||
+			s[i] === '#' ||
+			s[i] === '\\' ||
+			s[i] === '\t' ||
+			s[i] === '\n' ||
+			s[i] === '\'' ||
+			s[i] === '`' ||
+			s[i] === '""')) {
+			result = result + s[i];
+		}
+	}
+	return result;
+}"
+dudoso-codeql-00081,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,431,438,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,test,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,8,ccc0047f96fc48d5,0,"function build(first, last) {
+	var arr = [];
+	if (something() === 'gm')
+		arr.push('convert');
+	first && arr.push(first);
+	last && arr.push(last);
+	return arr;
+};"
+dudoso-codeql-00082,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,453,475,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,test,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,21,6313f7ac15190937,0,"Object.defineProperties(
+	module.exports.blabity,
+	Object.assign(
+		{},
+		Object.entries(myFuncs).reduce(
+			(props, [ key, value ]) => Object.assign(
+				props,
+				{
+					[key]: {
+						value,
+						configurable: true,
+					},
+				},
+			),
+			{}
+		)
+	)
+);
+const path = require('path');
+const {promisify} = require('util');
+const exec = promisify(require('child_process').exec);"
+dudoso-codeql-00083,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,504,507,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,test,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,4,40fd313ebf1631f2,0,"var imp = require('./isImported');
+for (var name in imp){
+  module.exports[name] = imp[name];
+}"
+dudoso-codeql-00084,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,596,598,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,test,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,576bd1e93f73439d,0,"function indirectThing(name) {
+    return isSafeName(name);
+}"
+dudoso-codeql-00085,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,600,602,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,test,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,4b95521872f829b6,0,"function indirectThing2(name) {
+    return isSafeName(name) === true;
+}"
+dudoso-codeql-00086,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,604,606,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,test,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,495ae4b1a2bf5392,0,"function moreIndirect(name) {
+    return indirectThing2(name) !== false;
+}"
+dudoso-codeql-00087,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,741,748,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-078/UnsafeShellCommandConstruction/lib/lib.js,test,javascript,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,8,2c68e85c0a471add,0,"module.exports.shellOptionsOnly = function (options) {
+    options.shell = true;
+    cp.spawn(""echo"", options);
+    cp.spawnSync(""echo"", options);
+    cp.execFile(""echo"", options);
+    cp.execFile(""echo"", options, () => {});
+    cp.execFileSync(""echo"", options);
+};"
+dudoso-codeql-00088,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXss.js,36,37,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXss.js,train,javascript,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,21d4e58287208d29,0,"var showdown  = require('showdown');
+var converter = new showdown.Converter();"
+dudoso-codeql-00089,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXss.js,44,52,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXss.js,train,javascript,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas,,9,097e6957a50de098,0,"var unified = require('unified');
+var markdown = require('remark-parse');
+var remark2rehype = require('remark-rehype');
+var doc = require('rehype-document');
+var format = require('rehype-format');
+var html = require('rehype-stringify');
+var remark = require(""remark"");
+var sanitize = require(""rehype-sanitize"");
+const { resetExtensions } = require('showdown');"
+dudoso-codeql-00090,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXss.js,78,79,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXss.js,train,javascript,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,d773243b3c0152f5,0,"import snarkdown from 'snarkdown';
+var snarkdown2 = require(""snarkdown"");"
+dudoso-codeql-00091,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXss.js,87,93,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXss.js,train,javascript,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,6,a24b8d32d04285b3,0,"const markdownIt = require('markdown-it')({
+  html: true
+});
+const markdownIt2 = require('markdown-it')({});
+const markdownIt3 = require('markdown-it')({html: true})
+  .use(require('markdown-it-highlightjs'));"
+dudoso-codeql-00092,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXssContentTypes.js,46,48,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXssContentTypes.js,test,javascript,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,0cb955daa27ac534,0,"function textContentType() {
+  result = ""text/plain"";
+}"
+dudoso-codeql-00093,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXssContentTypes.js,50,58,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXssContentTypes.js,test,javascript,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas,,9,86f8e39efc524543,0,"app.get('/user/:id', function (req, res) {
+  if (err) {
+    res.header({'Content-Type': textContentType()});
+    res.end(""FOO: "" + req.params.id);
+  } else {
+    res.setHeader('Content-Type', 'text/plain;charset=utf8');
+    res.end(""FOO: "" + req.params.id);
+  }
+});"
+dudoso-codeql-00094,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXssContentTypes.js,73,79,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXssContentTypes.js,test,javascript,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas,,7,adbdb97e49cc4a71,0,"app.get('/user/:id', function (req, res) {
+  res.header({'Content-Type': textContentType()});
+  myFancyFunction(() => {
+	res.send(""FOO: "" + req.params.id);
+  });
+  res.end(""FOO: "" + req.params.id);
+});"
+dudoso-codeql-00095,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXssGood.js,1,4,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXssGood.js,train,javascript,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,3,abcd24a7a6495f7d,0,"var escape = require('escape-html');
+var express = require('express');
+var app = express();"
+dudoso-codeql-00096,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXssGood.js,46,51,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXssGood.js,train,javascript,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas,,6,309d4278bd3c8206,0,"app.get('/echo', function(req, res) {
+	var msg = req.params.msg;
+	res.setHeader('Content-Type', 'application/json');
+	res.setHeader('Content-Length', msg.length);
+	res.end(msg);
+});"
+dudoso-codeql-00097,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXssGood.js,53,58,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXssGood.js,train,javascript,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas,,6,0f5baf5ce88be3f1,0,"app.get('/user/:id', function(req, res) {
+  const url = req.params.id;
+  if (!/[""'&<>]/.exec(url)) {
+    res.send(url);
+  }
+});"
+dudoso-codeql-00098,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXssGood.js,60,64,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXssGood.js,train,javascript,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas,,5,c797113376e0353a,0,"function escapeHtml1 (str) {
+  if (!/[""'&<>]/.exec(str)) {
+      return str;
+  }
+}"
+dudoso-codeql-00099,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXssGood.js,66,70,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXssGood.js,train,javascript,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas,,4,6bce4097079e7a43,0,"app.get('/user/:id', function(req, res) {
+  const url = req.params.id;
+  res.send(escapeHtml1(url));
+});"
+dudoso-codeql-00100,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXssGood.js,72,80,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXssGood.js,train,javascript,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas,,8,cdd07130268ea76d,0,"const matchHtmlRegExp = /[""'&<>]/;
+function escapeHtml2 (string) {
+    const str = '' + string;
+    const match = matchHtmlRegExp.exec(str);
+    if (!match) {
+        return str;
+    }
+}"
+dudoso-codeql-00101,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXssGood.js,82,86,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/ReflectedXssGood.js,train,javascript,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas,,4,306e8e95f08636fb,0,"app.get('/user/:id', function(req, res) {
+  const url = req.params.id;
+  res.send(escapeHtml2(url));
+});"
+dudoso-codeql-00102,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/app/blah/page.jsx,1,3,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/app/blah/page.jsx,train,javascript,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,124e5e3a90fc541f,0,"export default function Page() {
+    return <span />;
+}"
+dudoso-codeql-00103,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/app/pages/Next2.jsx,1,3,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/app/pages/Next2.jsx,val,javascript,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,87583987844855cc,0,"export default function Post() {
+    return <span />;
+}"
+dudoso-codeql-00104,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/etherpad.js,1,3,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/etherpad.js,train,javascript,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,b07439c3f509abc4,0,"let express = require('express');
+let isVarName = require('is-var-name');
+let app = express();"
+dudoso-codeql-00105,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/live-server.js,15,18,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/live-server.js,train,javascript,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas,,4,97805a5cd1bc6a79,0,"var params = {
+    middleware
+};
+liveServer.start(params);"
+dudoso-codeql-00106,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/partial.js,1,6,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/partial.js,train,javascript,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,5,937e97d80591e35e,0,"let express = require('express');
+let underscore = require('underscore');
+let lodash = require('lodash');
+let R = require('ramda');
+let app = express();"
+dudoso-codeql-00107,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/promises.js,1,2,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss/promises.js,val,javascript,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,862e53df59a0db27,0,"let express = require('express');
+let app = express();"
+dudoso-codeql-00108,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-079/StoredXss/xss-through-filenames.js,1,4,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-079/StoredXss/xss-through-filenames.js,train,javascript,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,3,1cf1169b97c4d4e8,0,"var http = require('http');
+var fs = require('fs');
+var express = require('express');"
+dudoso-codeql-00109,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-079/StoredXss/xss-through-torrent.js,1,2,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-079/StoredXss/xss-through-torrent.js,train,javascript,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,29c9fc014a5099f9,0,"const parseTorrent = require('parse-torrent'),
+      express = require('express');"
+dudoso-codeql-00110,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/typed/typedClient.ts,1,10,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/typed/typedClient.ts,test,typescript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,6,1c6206353ca26354,0,"import * as mongodb from ""mongodb"";
+const express = require(""express"") as any;
+const bodyParser = require(""body-parser"") as any;
+declare function getCollection(): mongodb.Collection;
+let app = express();
+app.use(bodyParser.json());"
+dudoso-codeql-00111,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/athena.js,1,6,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/athena.js,val,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,6,0a2aaf0601080619,0,"const { AthenaClient, StartQueryExecutionCommand, CreateNamedQueryCommand, UpdateNamedQueryCommand, CreatePreparedStatementCommand } = require(""@aws-sdk/client-athena"");
+const AWS = require('aws-sdk');
+const express = require('express');
+const bodyParser = require('body-parser');
+const app = express();
+app.use(bodyParser.json());"
+dudoso-codeql-00112,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/clients3.js,1,7,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/clients3.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,6,28fd73dd611b3e10,0,"const { S3Client, SelectObjectContentCommand } = require(""@aws-sdk/client-s3"");
+const AWS = require('aws-sdk');
+const express = require('express');
+const bodyParser = require('body-parser');
+const app = express();
+app.use(bodyParser.json());"
+dudoso-codeql-00113,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/dynamodb.js,1,5,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/dynamodb.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,4,cab2af0b520c5d8b,0,"import {DynamoDBClient, ExecuteStatementCommand, BatchExecuteStatementCommand, DynamoDB} from ""@aws-sdk/client-dynamodb"";
+const express = require('express');
+const app = express();
+const region = 'us-east-1';"
+dudoso-codeql-00114,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/graphql.js,1,5,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/graphql.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,4,0b61950f2afac7ff,0,"var express = require('express');
+var app = express();
+import { Octokit } from ""@octokit/core"";
+const kit = new Octokit();"
+dudoso-codeql-00115,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/graphql.js,50,51,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/graphql.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,84baf9b713e98eb6,0,"import { Octokit as Core } from ""@octokit/rest"";
+const kit2 = new Core();"
+dudoso-codeql-00116,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/graphql.js,60,70,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/graphql.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,11,ddbcf737fdffd68c,0,"import { graphql as nativeGraphql, buildSchema }  from 'graphql';
+var schema = buildSchema(`
+  type Query {
+    hello: String
+  }
+`);
+var root = {
+  hello: () => {
+    return 'Hello world!';
+  },
+};"
+dudoso-codeql-00117,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/hana.js,1,2,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/hana.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,315668dc44f85b3a,0,"const hana = require('@sap/hana-client');
+const express = require('express');"
+dudoso-codeql-00118,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/hana.js,37,39,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/hana.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,c9bdd65033bb76fb,0,"var hdbext = require('@sap/hdbext');
+var express = require('express');
+var dbStream = require('@sap/hana-client/extension/Stream');"
+dudoso-codeql-00119,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/hana.js,41,43,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/hana.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,c7213d88fd704710,0,"var app1 = express();
+const hanaConfig = {};
+app1.use(hdbext.middleware(hanaConfig));"
+dudoso-codeql-00120,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/hana.js,60,64,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/hana.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,4,17f8cf84f0cd3d13,0,"var hdb = require('hdb');
+const async = require('async');
+const options = {};
+const app2 = express();"
+dudoso-codeql-00121,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/hana.js,90,95,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/hana.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,6,f7f44c420ae9afe9,0,"app3.get('/execute-query', function (req, res) {
+  var client = req.db;
+  let maliciousInput = req.body.data;
+  client.exec('SELECT * FROM DUMMY' + maliciousInput, function (err, rs) {});
+  req.db.exec('SELECT * FROM DUMMY' + maliciousInput, function (err, rs) {});
+});"
+dudoso-codeql-00122,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/html-sanitizer.js,1,5,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/html-sanitizer.js,test,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,5,2bc1727a668146c8,0,"const route = require('koa-route');
+const Koa = require('koa');
+const mysql = require('mysql2');
+const app = new Koa();
+const xss = require('xss');"
+dudoso-codeql-00123,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/html-sanitizer.js,7,11,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/html-sanitizer.js,test,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,5,4fa1e98aaba6b04e,0,"const connection = mysql.createConnection({
+    host: 'localhost',
+    user: 'root',
+    database: 'test'
+});"
+dudoso-codeql-00124,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/json-schema-validator.js,1,5,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/json-schema-validator.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,4,1336a471bccc47d5,0,"import Ajv from 'ajv';
+import express from 'express';
+import { MongoClient } from 'mongodb';
+const app = express();"
+dudoso-codeql-00125,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/json-schema-validator.js,7,15,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/json-schema-validator.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,9,fa764e1e9497b5b5,0,"const schema = {
+    type: 'object',
+    properties: {
+        date: { type: 'string' },
+        title: { type: 'string' },
+    },
+};
+const ajv = new Ajv();
+const checkSchema = ajv.compile(schema);"
+dudoso-codeql-00126,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/json-schema-validator.js,17,19,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/json-schema-validator.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,0e59d7ec1be0bb75,0,"function validate(x) {
+    return x != null;
+}"
+dudoso-codeql-00127,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/json-schema-validator.js,41,44,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/json-schema-validator.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,4,f7e087666f8227e6,0,"const joiSchema = Joi.object({
+    date: Joi.string().required(),
+    title: Joi.string().required()
+}).with('date', 'title');"
+dudoso-codeql-00128,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/koarouter.js,1,2,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/koarouter.js,val,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,917b93f2635e8b97,0,"const Router = require('koa-router')
+const {Sequelize} = require(""sequelize"");"
+dudoso-codeql-00129,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/koarouter.js,20,23,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/koarouter.js,val,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,4,9ec100631d918012,0,"function validVersion(version) {
+    const pattern = /^[a-zA-Z0-9]+$/;
+    return pattern.test(version);
+}"
+dudoso-codeql-00130,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/ldap.js,1,6,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/ldap.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,6,c3f6ed5b523d5d72,0,"const http = require(""http"");
+const url = require(""url"");
+const ldap = require(""ldapjs"");
+const client = ldap.createClient({
+  url: ""ldap://127.0.0.1:1389"",
+});"
+dudoso-codeql-00131,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/ldap.js,8,22,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/ldap.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,12,b7ee382dbf8d8e09,0,"const sanitizeInput = function (input) {
+  return input
+    .replace(/\*/g, ""\\2a"")
+    .replace(/\(/g, ""\\28"")
+    .replace(/\)/g, ""\\29"")
+    .replace(/\\/g, ""\\5c"")
+    .replace(/\0/g, ""\\00"")
+    .replace(/\//g, ""\\2f"");
+};
+const server = http.createServer((req, res) => {
+  let q = url.parse(req.url, true);
+  let username = q.query.username;"
+dudoso-codeql-00132,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/ldap.js,24,26,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/ldap.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,eb1cdc5d0bf1cb61,0,"  var opts1 = {
+    filter: `(|(name=${username})(username=${username}))`,
+  };"
+dudoso-codeql-00133,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/ldap.js,37,45,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/ldap.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,9,a066123c4ddc09fe,0,"  client.search(
+    ""o=example"",
+    {
+      filter: `(|(name=${sanitizeInput(username)})(username=${sanitizeInput(
+        username
+      )}))`,
+    },
+    function (err, res) {}
+  );"
+dudoso-codeql-00134,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/marsdb-flow-to.js,1,7,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/marsdb-flow-to.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,5,ff3ee2723ba197b0,0,"const express = require(""express""),
+      bodyParser = require(""body-parser""),
+      db = require('./marsdb-flow-from');
+const app = express();
+app.use(bodyParser.urlencoded({ extended: true }));"
+dudoso-codeql-00135,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/marsdb.js,1,9,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/marsdb.js,test,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,6,2fef76678d55d804,0,"const express = require(""express""),
+  MarsDB = require(""marsdb""),
+  bodyParser = require(""body-parser"");
+let doc = new MarsDB.Collection(""myDoc"");
+const app = express();
+app.use(bodyParser.urlencoded({ extended: true }));"
+dudoso-codeql-00136,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/minimongo.js,1,3,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/minimongo.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,2085615fc0e81f19,0,"const express = require(""express""),
+  minimongo = require(""minimongo""),
+  bodyParser = require(""body-parser"");"
+dudoso-codeql-00137,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/minimongo.js,5,11,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/minimongo.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,5,4d2d195024809ec3,0,"var LocalDb = minimongo.MemoryDb,
+  db = new LocalDb(),
+  doc = db.myDocs;
+const app = express();
+app.use(bodyParser.urlencoded({ extended: true }));"
+dudoso-codeql-00138,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/mongodb.js,1,9,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/mongodb.js,test,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,6,65075e7ec68a0f2c,0,"const express = require('express'),
+      mongodb = require('mongodb'),
+      bodyParser = require('body-parser');
+const MongoClient = mongodb.MongoClient;
+const app = express();
+app.use(bodyParser.urlencoded({ extended: true }));"
+dudoso-codeql-00139,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/mongodb.js,11,15,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/mongodb.js,test,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,5,d818e8e6b787cf1c,0,"app.post('/documents/find', (req, res) => {
+    const query = {};
+    query.title = req.body.title;
+    MongoClient.connect('mongodb://localhost:27017/test', (err, db) => {
+      let doc = db.collection('doc');"
+dudoso-codeql-00140,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/mongodb_bodySafe.js,1,9,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/mongodb_bodySafe.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,6,2965c6472cfe919f,0,"const express = require('express'),
+      mongodb = require('mongodb'),
+      bodyParser = require('body-parser');
+const MongoClient = mongodb.MongoClient;
+const app = express();
+app.use(bodyParser.urlencoded({ extended: false }));"
+dudoso-codeql-00141,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/mongoose.js,1,9,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/mongoose.js,val,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,8,998ac04b123ee7e9,0,"'use strict';
+const Express = require('express');
+const BodyParser = require('body-parser');
+const Mongoose = require('mongoose');
+Mongoose.Promise = global.Promise;
+Mongoose.connect('mongodb://localhost/injectable1');
+const app = Express();
+app.use(BodyParser.json());"
+dudoso-codeql-00142,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/mongoose.js,11,17,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/mongoose.js,val,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,7,8ec9d898df81c0fa,0,"const Document = Mongoose.model('Document', {
+	title: {
+		type: String,
+		unique: true
+	},
+	type: String
+});"
+dudoso-codeql-00143,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/mongoose.js,19,21,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/mongoose.js,val,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,9ba3b916bdf06cd1,0,"app.post('/documents/find', (req, res) => {
+	const query = {};
+	query.title = req.body.title;"
+dudoso-codeql-00144,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/mongoose.js,87,90,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/mongoose.js,val,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,4,ec0d5e0006f94641,0,"	function innocent(X, Y, query) {
+		return new Mongoose.Query(""constant"", ""constant"", ""constant"");
+	}
+	new innocent(X, Y, query);"
+dudoso-codeql-00145,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/mongoose.js,92,94,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/mongoose.js,val,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,22e54dda4515bb86,0,"	function getQueryConstructor() {
+	return Mongoose.Query;
+	}"
+dudoso-codeql-00146,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/mongooseJsonParse.js,1,8,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/mongooseJsonParse.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,7,564309e75f6c830d,0,"'use strict';
+const Express = require('express');
+const BodyParser = require('body-parser');
+const Mongoose = require('mongoose');
+Mongoose.Promise = global.Promise;
+Mongoose.connect('mongodb://localhost/injectable1');
+const app = Express();"
+dudoso-codeql-00147,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/mongooseModelClient.js,1,7,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/mongooseModelClient.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,5,9d0c88527131a4fe,0,"import { MyModel } from './mongooseModel';
+import express from 'express';
+import bodyParser from 'body-parser';
+let app = express();
+app.use(bodyParser.json());"
+dudoso-codeql-00148,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/mysql.js,1,3,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/mysql.js,val,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,b4e4344e5bddcf9e,0,"const app = require(""express"")();
+const mysql = require('mysql');
+const pool = mysql.createPool(getConfig());"
+dudoso-codeql-00149,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/rds-client.js,1,41,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/rds-client.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,6,710891e7f3111cfa,0,"const { RDSDataClient, BatchExecuteStatementCommand, ExecuteStatementCommand, ExecuteSqlCommand } = require(""@aws-sdk/client-rds-data"");
+const express = require('express');
+const bodyParser = require('body-parser');
+const app = express();
+app.use(bodyParser.json());
+const AWS = require('aws-sdk');"
+dudoso-codeql-00150,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/redis.js,2,3,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/redis.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,b98efdb2c49da274,0,"const redis = require(""redis"");
+const client = redis.createClient();"
+dudoso-codeql-00151,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/redis.js,5,7,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/redis.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,2d5299845d6c7fd8,0,"const Express = require('express');
+const app = Express();
+app.use(require('body-parser').json());"
+dudoso-codeql-00152,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/socketio.js,1,6,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/socketio.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,2cc173504ea58c3a,0,"var express = require('express');
+var sqlite3 = require('sqlite3').verbose();
+var db = new sqlite3.Database(':memory:');"
+dudoso-codeql-00153,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/tst2.js,1,2,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/tst2.js,test,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,5b5a56ee4e1656cc,0,"var express = require('express');
+const sql = require('mssql');"
+dudoso-codeql-00154,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/tst3.js,1,4,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/tst3.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,a9eb996502d94668,0,"const pg = require('pg');
+const pool = new pg.Pool(config);"
+dudoso-codeql-00155,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/tst4.js,1,4,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/tst4.js,train,javascript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,4b2577d77d55c25d,0,"var sqlite3 = require('sqlite3').verbose();
+var db = new sqlite3.Database(':memory:');"
+dudoso-codeql-00156,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-089/untyped/vercel.ts,1,3,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-089/untyped/vercel.ts,train,typescript,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,d520429f5b472935,0,"import type { VercelRequest, VercelResponse } from ""@vercel/node"";
+const mysql = require(""mysql"");
+const conn = mysql.createConnection({});"
+dudoso-codeql-00157,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/NoSQLCodeInjection.js,1,9,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/NoSQLCodeInjection.js,,javascript,0,inyeccion_codigo,CWE-94,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,6,2bff9ced8277b7aa,0,"const express = require(""express""),
+  mongodb = require(""mongodb""),
+  bodyParser = require(""body-parser"");
+const MongoClient = mongodb.MongoClient;
+const app = express();
+app.use(bodyParser.urlencoded({ extended: true }));"
+dudoso-codeql-00158,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/angularjs.js,61,66,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/angularjs.js,train,javascript,0,inyeccion_codigo,CWE-94,fuente,,,media,sin_alerta_en_archivo_con_marcas,,6,2e53fa95d86de3ec,0,"    .controller('MyController', function($someService) {
+        $someService('orderBy')([], location.search);
+    })
+    .controller('MyController', function($someService) {
+        $someService(location.search);
+    });"
+dudoso-codeql-00159,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/bad-code-sanitization.js,1,3,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/bad-code-sanitization.js,train,javascript,0,inyeccion_codigo,CWE-94,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,469eee9d0f114e16,0,"function safeProp(key) {
+    return /^[_$a-zA-Z][_$a-zA-Z0-9]*$/.test(key) ? `.${key}` : `[${JSON.stringify(key)}]`;
+}"
+dudoso-codeql-00160,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/bad-code-sanitization.js,22,24,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/bad-code-sanitization.js,train,javascript,0,inyeccion_codigo,CWE-94,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,865463c513a0808a,0,"function evenSaferProp(key) {
+    return /^[_$a-zA-Z][_$a-zA-Z0-9]*$/.test(key) ? `.${key}` : `[${JSON.stringify(key)}]`.replace(/[<>\b\f\n\r\t\0\u2028\u2029]/g, '');
+}"
+dudoso-codeql-00161,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/bad-code-sanitization.js,26,28,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/bad-code-sanitization.js,train,javascript,0,inyeccion_codigo,CWE-94,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,5eabf0ae3f6276aa,0,"function test4(input) {
+    return `(function(){${evenSaferProp(input)}))`
+}"
+dudoso-codeql-00162,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/bad-code-sanitization.js,35,37,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/bad-code-sanitization.js,train,javascript,0,inyeccion_codigo,CWE-94,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,37abdea501a8116c,0,"function test5(input) {
+    console.log('methodName() => ' + JSON.stringify(input));
+}"
+dudoso-codeql-00163,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/graph-ql.js,1,5,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/graph-ql.js,train,javascript,0,inyeccion_codigo,CWE-94,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,4,f60064cf2e01cf59,0,"const express = require('express');
+const { graphql, buildSchema, GraphQLObjectType, GraphQLString } = require('graphql');
+const app = express();
+app.use(express.json());"
+dudoso-codeql-00164,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/graph-ql.js,7,12,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/graph-ql.js,train,javascript,0,inyeccion_codigo,CWE-94,fuente,,,media,sin_alerta_en_archivo_con_marcas,,6,840e939d77d84463,0,"const schema = buildSchema(`
+  type Query {
+    greet(name: String!): String
+    calc(expr: String!): String
+  }
+`);"
+dudoso-codeql-00165,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/lib/index.js,9,11,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/lib/index.js,train,javascript,0,inyeccion_codigo,CWE-94,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,6e8e77a72684a345,0,"export function safeAssignment(obj, value) {
+    eval(""obj.foo = "" + JSON.stringify(value));
+}"
+dudoso-codeql-00166,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/lib/index.js,37,39,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/lib/index.js,train,javascript,0,inyeccion_codigo,CWE-94,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,d910c4e23cb0e84b,0,"function codeIsAlive() {
+  new Template().compile();
+}"
+dudoso-codeql-00167,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/lib/index.js,41,46,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/lib/index.js,train,javascript,0,inyeccion_codigo,CWE-94,fuente,,,media,sin_alerta_en_archivo_con_marcas,,6,3348382ef8fc542d,0,"export function Template(text, opts) {
+  opts = opts || {};
+  var options = {};
+  options.varName = opts.varName;
+  this.opts = options;
+}"
+dudoso-codeql-00168,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/module.js,1,4,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/module.js,train,javascript,0,inyeccion_codigo,CWE-94,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,3,01b437d2f5a85820,0,"var express = require('express'),
+    Module = require('module');
+var app = express();"
+dudoso-codeql-00169,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/react-native.js,1,4,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/react-native.js,train,javascript,0,inyeccion_codigo,CWE-94,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,3,f9c77084e1d63a3b,0,"import express from 'express';
+import { WebView } from 'react-native';
+var app = express();"
+dudoso-codeql-00170,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/react.js,1,3,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/react.js,train,javascript,0,inyeccion_codigo,CWE-94,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,ed624bbf079142fb,0,"import React, { use } from ""react"";
+import {Helmet} from ""react-helmet"";
+import { echoService } from ""./react-server-function"";"
+dudoso-codeql-00171,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/template-sinks.js,1,15,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/template-sinks.js,train,javascript,0,inyeccion_codigo,CWE-94,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,14,b8177add2841e06d,0,"import express from 'express';
+import * as pug from 'pug';
+import * as jade from 'jade';
+import * as dot from 'dot';
+import * as ejs from 'ejs';
+import * as nunjucks from 'nunjucks';
+import * as lodash from 'lodash';
+import * as handlebars from 'handlebars';
+import * as mustache from 'mustache';
+const Hogan = require(""hogan.js"");
+import * as Eta from 'eta';
+import * as Sqrl from 'squirrelly'
+import * as webix from ""webix"";
+var app = express();"
+dudoso-codeql-00172,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/tst.js,6,9,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-094/CodeInjection/tst.js,val,javascript,0,inyeccion_codigo,CWE-94,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,2,eee88a24b1805d59,0,"setTimeout(document.location.protocol);
+$('. ' + document.location.hostname);"
+dudoso-codeql-00173,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-326/tst.js,9,11,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-326/tst.js,train,javascript,0,cripto_debil,CWE-326,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,2,2716e46702eaec6d,1,"const good2 = crypto.generateKeySync(""aes"", { length: 256 });
+var CryptoJS = require(""crypto-js"");"
+dudoso-codeql-00174,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-326/tst.js,22,23,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-326/tst.js,train,javascript,0,cripto_debil,CWE-326,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,3eb1431d2a3bb320,1,"var key1 = forge.random.getBytesSync(16);
+var good4 = forge.cipher.createCipher('AES-CBC', key1);"
+dudoso-codeql-00175,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-326/tst.js,32,33,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-326/tst.js,train,javascript,0,cripto_debil,CWE-326,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,801e8980fe8dc054,1,"var key4 = myBuffer.getBytes(16);
+var good5 = forge.cipher.createDecipher('AES-CBC', key4);"
+dudoso-codeql-00176,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-327/bad-random.js,39,46,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-327/bad-random.js,val,javascript,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas,,8,2d0b486b4bb70a4b,0,"internals.random = function (bytes) {
+    try {
+        return crypto.randomBytes(bytes);
+    }
+    catch (err) {
+        throw new Error(""Failed to make bits."");
+    }
+};"
+dudoso-codeql-00177,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-327/tst.js,1,3,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-327/tst.js,test,javascript,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,2,5795ac550817b6f1,0,"const crypto = require('crypto');
+var secretText = trusted;"
+dudoso-codeql-00178,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-327/tst.js,5,7,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-327/tst.js,test,javascript,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,4a5a3308ef45a4ca,0,"const desCipher = crypto.createCipher('des', key);
+const aesCipher = crypto.createCipher('aes-128', key);
+const unknownCipher = crypto.createCipher('unknown', key);"
+dudoso-codeql-00179,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-338/tst.js,32,34,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-338/tst.js,train,javascript,0,aleatoriedad_insegura,CWE-338,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,42daab12bd0ad410,0,"function f7() {
+    var number = Math.random()
+}"
+dudoso-codeql-00180,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-338/tst.js,36,38,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-338/tst.js,train,javascript,0,aleatoriedad_insegura,CWE-338,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,2967d57aa06a36e6,0,"function f8() {
+    var password = someSecureRandomThing();
+}"
+dudoso-codeql-00181,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-347/bad-jwt.js,1,6,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-347/bad-jwt.js,train,javascript,0,jwt_sin_verificar,CWE-347,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,4,e6207eab9e977a7c,0,"const jwt = require(""jsonwebtoken"");
+const secret = ""my-secret-key"";
+var token = jwt.sign({ foo: 'bar' }, secret, { algorithm: ""HS256"" })
+jwt.verify(token, secret, { algorithms: [""HS256"", ""none""] })"
+dudoso-codeql-00182,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-798/HardcodedCredentials.js,138,146,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-798/HardcodedCredentials.js,train,javascript,0,credenciales_en_codigo,CWE-798,fuente,,,media,sin_alerta_en_archivo_con_marcas,,9,a2ae31b348e37e2c,0,"(function(){
+    var request = require('request');
+    request.get(url, {
+        'auth': {
+            'user': '',
+            'pass': process.env.PASSWORD
+        }
+    });
+})();"
+dudoso-codeql-00183,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-798/HardcodedCredentials.js,148,157,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-798/HardcodedCredentials.js,train,javascript,0,credenciales_en_codigo,CWE-798,fuente,,,media,sin_alerta_en_archivo_con_marcas,,10,d2979822299ef67e,0,"(function(){
+    var request = require('request');
+    let pass = getPassword() || '';
+    request.get(url, {
+        'auth': {
+            'user': process.env.USER || '',
+            'pass': pass,
+        }
+    });
+})();"
+dudoso-codeql-00184,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-798/HardcodedCredentials.js,274,287,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-798/HardcodedCredentials.js,train,javascript,0,credenciales_en_codigo,CWE-798,fuente,,,media,sin_alerta_en_archivo_con_marcas,,14,a28a790cc08bd549,0,"(function() {
+    require(""http"").request({auth: ""user:{{ INSERT_HERE }}""});
+    require(""http"").request({auth: ""user:token {{ INSERT_HERE }}""});
+    require(""http"").request({auth: ""user:( INSERT_HERE )""});
+    require(""http"").request({auth: ""user:{{ env.access_token }}""});
+    require(""http"").request({auth: ""user:abcdefgh""});
+    require(""http"").request({auth: ""user:12345678""});
+    require(""http"").request({auth: ""user:foo""});
+    require(""http"").request({auth: ""user:mypassword""})
+    require(""http"").request({auth: ""user:mytoken""})
+    require(""http"").request({auth: ""user:fake token""})
+    require(""http"").request({auth: ""user:dcba""})
+    require(""http"").request({auth: ""user:custom string""})
+});"
+dudoso-codeql-00185,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-798/HardcodedCredentials.js,420,421,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-798/HardcodedCredentials.js,train,javascript,0,credenciales_en_codigo,CWE-798,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,23c8f1bba8575802,0,"(function(usr, passwd) {
+    const AWS = require(""aws-sdk"");"
+dudoso-codeql-00186,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-918/apollo.serverSide.ts,1,2,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-918/apollo.serverSide.ts,train,typescript,0,ssrf,CWE-918,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,c69216ab173ba462,0,"import { ApolloServer } from '@apollo/server';
+import { get } from 'https';"
+dudoso-codeql-00187,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-918/axiosInterceptors.serverSide.js,1,6,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-918/axiosInterceptors.serverSide.js,train,javascript,0,ssrf,CWE-918,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,4,367d95085625e20b,0,"const express = require(""express"");
+const axios = require(""axios"");
+const app = express();
+let userProvidedUrl = """";"
+dudoso-codeql-00188,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-918/axiosInterceptors.serverSide.js,18,22,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-918/axiosInterceptors.serverSide.js,train,javascript,0,ssrf,CWE-918,fuente,,,media,sin_alerta_en_archivo_con_marcas,,5,642aa81e59432abe,0,"app.post(""/fetch"", (req, res) => {
+    const { url } = req.body;
+    userProvidedUrl = url;
+    axios.get(""placeholder"");
+});"
+dudoso-codeql-00189,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-918/clientSide.js,1,6,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-918/clientSide.js,train,javascript,0,ssrf,CWE-918,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,5,cea4e145bb831740,0,"import * as React from ""react"";
+import { useParams } from ""react-router-dom"";
+import request from 'request';
+export function MyComponent() {
+    const params = useParams();"
+dudoso-codeql-00190,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-918/serverSide.js,1,11,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-918/serverSide.js,train,javascript,0,ssrf,CWE-918,fuente,,,media,sin_alerta_en_archivo_con_marcas,,11,fddd7789d88c3eae,0,"import request from 'request';
+import requestPromise from 'request-promise';
+import superagent from 'superagent';
+import http from 'http';
+import express from 'express';
+import axios from 'axios';
+import got from 'got';
+import nodeFetch from 'node-fetch';
+import url from 'url';
+let XhrIo = goog.require('goog.net.XhrIo');
+let Uri = goog.require('goog.Uri');"
+dudoso-codeql-00191,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-918/serverSide.js,79,81,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-918/serverSide.js,train,javascript,0,ssrf,CWE-918,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,4110bcf00e4c9c90,0,"var route = require('koa-route');
+var Koa = require('koa');
+var app = new Koa();"
+dudoso-codeql-00192,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-918/serverSide2.js,1,6,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-918/serverSide2.js,train,javascript,0,ssrf,CWE-918,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,5,7310108ddc821fc7,0,"const express = require('express');
+const axios = require('axios');
+const qs = require('qs');
+const app = express();
+const PORT = 3000;"
+dudoso-codeql-00193,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-918/serverSide2.js,8,13,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-918/serverSide2.js,train,javascript,0,ssrf,CWE-918,fuente,,,media,sin_alerta_en_archivo_con_marcas,,6,8c8ea4d6c6af5bae,0,"app.use((req, res, next) => {
+  req.parsedQueryFromParsedUrl = qs.parse(req._parsedUrl.query);
+  req.parsedQuery.url = req.url || {};
+  req.SomeObject.url = req.url;
+  next();
+});"
+dudoso-codeql-00194,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-942/apollo-test.js,1,5,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-942/apollo-test.js,train,javascript,0,cors_abierto,CWE-942,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,4,fcb8799a508abedf,0,"import { ApolloServer } from 'apollo-server';
+var https = require('https'),
+    url = require('url');
+var server = https.createServer(function () { });"
+dudoso-codeql-00195,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,javascript/ql/test/query-tests/Security/CWE-942/express-test.js,1,10,codeql,codeql:javascript/ql/test/query-tests/Security/CWE-942/express-test.js,train,javascript,0,cors_abierto,CWE-942,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,7,d152e267f81d48e3,0,"const cors = require('cors');
+var express = require('express');
+var https = require('https'),
+    url = require('url');
+var server = https.createServer(function () { });
+server.on('request', function (req, res) {
+    let user_origin = url.parse(req.url, true).query.origin;"
+dudoso-codeql-00196,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-022-PathInjection/fastapi_path_injection.py,1,3,codeql,codeql:python/ql/test/query-tests/Security/CWE-022-PathInjection/fastapi_path_injection.py,train,python,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,2,514a33e2d3d13f59,0,"from fastapi import FastAPI, Depends
+app = FastAPI()"
+dudoso-codeql-00197,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-022-PathInjection/fastapi_path_injection.py,12,14,codeql,codeql:python/ql/test/query-tests/Security/CWE-022-PathInjection/fastapi_path_injection.py,train,python,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,29f93ac9d80ab49a,0,"def init_file_handler():
+    global file_handler
+    file_handler = FileHandler()"
+dudoso-codeql-00198,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-022-PathInjection/fastapi_path_injection.py,16,23,codeql,codeql:python/ql/test/query-tests/Security/CWE-022-PathInjection/fastapi_path_injection.py,train,python,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,7,6fdb568a25ae9388,0,"@app.get(""/file/"")
+async def read_item(path: str):
+    if file_handler is None:
+        init_file_handler()
+    return file_handler.get_data(path)
+def init_file_handler():
+    return FileHandler()"
+dudoso-codeql-00199,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-022-PathInjection/fastapi_path_injection.py,25,27,codeql,codeql:python/ql/test/query-tests/Security/CWE-022-PathInjection/fastapi_path_injection.py,train,python,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,7df0999354342270,0,"@app.get(""/file2/"", dependencies=[Depends(init_file_handler)])
+async def read_item(path: str, file_handler: FileHandler = Depends()):
+    return file_handler.get_data(path)"
+dudoso-codeql-00200,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-022-PathInjection/fastapi_path_injection.py,30,32,codeql,codeql:python/ql/test/query-tests/Security/CWE-022-PathInjection/fastapi_path_injection.py,train,python,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,ca0808e10c574b6e,0,"@app.get(""/file3/"", dependencies=[Depends(init_file_handler)])
+async def read_item(path: str):
+    return file_handler.get_data(path)"
+dudoso-codeql-00201,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-022-PathInjection/fastapi_path_injection.py,35,41,codeql,codeql:python/ql/test/query-tests/Security/CWE-022-PathInjection/fastapi_path_injection.py,train,python,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,6,0e390fee96806984,0,"@app.on_event(""startup"")
+def init_file_handler():
+    app.state.file_handler1 = FileHandler()
+    app.state.file_handler2 = FileHandler()
+def get_data_source():
+    return app.state.file_handler1"
+dudoso-codeql-00202,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-022-PathInjection/fastapi_path_injection.py,47,49,codeql,codeql:python/ql/test/query-tests/Security/CWE-022-PathInjection/fastapi_path_injection.py,train,python,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,85d01877dce3be9d,0,"@app.get(""/file5/"", dependencies=[Depends(init_file_handler)])
+async def read_item(path: str):
+    return app.state.file_handler2.get_data(path)"
+dudoso-codeql-00203,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-022-PathInjection/flask_path_injection.py,1,5,codeql,codeql:python/ql/test/query-tests/Security/CWE-022-PathInjection/flask_path_injection.py,train,python,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,3,705d42dae3f21ded,0,"from flask import Flask, request, send_from_directory
+app = Flask(__name__)
+STATIC_DIR = ""/server/static/"""
+dudoso-codeql-00204,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-022-PathInjection/path_injection.py,1,7,codeql,codeql:python/ql/test/query-tests/Security/CWE-022-PathInjection/path_injection.py,val,python,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,4,5874af195f4c438e,0,"import os
+from flask import Flask, request
+app = Flask(__name__)
+STATIC_DIR = ""/server/static/"""
+dudoso-codeql-00205,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-022-PathInjection/path_injection.py,34,40,codeql,codeql:python/ql/test/query-tests/Security/CWE-022-PathInjection/path_injection.py,val,python,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,6,e1ca5e71a5d579f4,0,"@app.route(""/path4"")
+def safe_path_normpath():
+    filename = request.args.get('filename', '')
+    npath = os.path.normpath(os.path.join(STATIC_DIR, filename))
+    if npath.startswith(STATIC_DIR):
+        f = open(npath)"
+dudoso-codeql-00206,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-022-PathInjection/path_injection.py,51,57,codeql,codeql:python/ql/test/query-tests/Security/CWE-022-PathInjection/path_injection.py,val,python,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,6,db007294ff8a924b,0,"@app.route(""/path6"")
+def safe_path_realpath():
+    filename = request.args.get('filename', '')
+    npath = os.path.realpath(os.path.join(STATIC_DIR, filename))
+    if npath.startswith(STATIC_DIR):
+        f = open(npath)"
+dudoso-codeql-00207,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-022-PathInjection/path_injection.py,68,74,codeql,codeql:python/ql/test/query-tests/Security/CWE-022-PathInjection/path_injection.py,val,python,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,6,aff751b4ef59e8ed,0,"@app.route(""/path7"")
+def safe_path_abspath():
+    filename = request.args.get('filename', '')
+    npath = os.path.abspath(os.path.join(STATIC_DIR, filename))
+    if npath.startswith(STATIC_DIR):
+        f = open(npath)"
+dudoso-codeql-00208,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-022-PathInjection/pathlib_use.py,1,7,codeql,codeql:python/ql/test/query-tests/Security/CWE-022-PathInjection/pathlib_use.py,test,python,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,4,e21755571e066761,0,"import pathlib
+from flask import Flask, request
+app = Flask(__name__)
+STATIC_DIR = pathlib.Path(""/server/static/"")"
+dudoso-codeql-00209,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-022-PathInjection/test.py,1,13,codeql,codeql:python/ql/test/query-tests/Security/CWE-022-PathInjection/test.py,val,python,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,7,e762da882807cd72,0,"import os.path
+from flask import Flask, request
+app = Flask(__name__)
+def source():
+    return request.args.get(""path"", """")
+def normalize(x):
+    return os.path.normpath(x)"
+dudoso-codeql-00210,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-022-PathInjection/test.py,36,41,codeql,codeql:python/ql/test/query-tests/Security/CWE-022-PathInjection/test.py,val,python,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,6,275acd61ef1d27bb,0,"@app.route(""/path"")
+def normalize_then_check():
+    x = source()
+    y = normalize(x)
+    if y.startswith(""subfolder/""):
+        open(y)"
+dudoso-codeql-00211,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-022-TarSlip/tarslip.py,1,7,codeql,codeql:python/ql/test/query-tests/Security/CWE-022-TarSlip/tarslip.py,train,python,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,5,7802aa5060fcde3c,0,"import tarfile
+import os
+import sys
+unsafe_filename_tar = sys.argv[1]
+safe_filename_tar = ""safe_path.tar"""
+dudoso-codeql-00212,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-022-TarSlip/tarslip.py,10,12,codeql,codeql:python/ql/test/query-tests/Security/CWE-022-TarSlip/tarslip.py,train,python,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,2d949e96e774dba9,0,"tar = tarfile.open(safe_filename_tar)
+for entry in tar:
+    tar.extract(entry)"
+dudoso-codeql-00213,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-022-TarSlip/tarslip.py,22,24,codeql,codeql:python/ql/test/query-tests/Security/CWE-022-TarSlip/tarslip.py,train,python,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,ade9cc88489b742a,0,"tar = tarfile.open(safe_filename_tar)
+tar.extractall()
+tar.close()"
+dudoso-codeql-00214,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-022-TarSlip/tarslip.py,27,32,codeql,codeql:python/ql/test/query-tests/Security/CWE-022-TarSlip/tarslip.py,train,python,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,5,926ca89e1f7855bf,0,"tar = tarfile.open(unsafe_filename_tar)
+for entry in tar:
+    if os.path.isabs(entry.name) or "".."" in entry.name:
+        raise ValueError(""Illegal tar archive entry"")
+    tar.extract(entry, ""/tmp/unpack/"")"
+dudoso-codeql-00215,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-022-TarSlip/tarslip.py,46,54,codeql,codeql:python/ql/test/query-tests/Security/CWE-022-TarSlip/tarslip.py,train,python,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,7,51f355cfc591a653,0,"def safemembers(members):
+    for info in members:
+        if os.path.isabs(info.name) or "".."" in info.name:
+            raise
+        yield info
+tar = tarfile.open(unsafe_filename_tar)
+tar.extractall(members=safemembers(tar))"
+dudoso-codeql-00216,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-022-TarSlip/tarslip.py,74,78,codeql,codeql:python/ql/test/query-tests/Security/CWE-022-TarSlip/tarslip.py,train,python,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas,,4,1c5c2547b118933f,0,"tar = tarfile.open(unsafe_filename_tar)
+for entry in tar:
+    if not (os.path.isabs(entry.name) or False):
+        tar.extract(entry, ""/tmp/unpack/"")"
+dudoso-codeql-00217,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-022-TarSlip/tarslip.py,80,88,codeql,codeql:python/ql/test/query-tests/Security/CWE-022-TarSlip/tarslip.py,train,python,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,5,e32d21d7ea840d9d,0,"tar = tarfile.open(unsafe_filename_tar)
+for entry in tar:
+    if not os.path.isabs(entry.name):
+        tar.extract(entry, ""/tmp/unpack/"")
+extraction_filter = ""fully_trusted"""
+dudoso-codeql-00218,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-022-TarSlip/tarslip.py,153,157,codeql,codeql:python/ql/test/query-tests/Security/CWE-022-TarSlip/tarslip.py,train,python,0,path_traversal,CWE-22,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,4,eeccb2b10b86d9ae,0,"tar = tarfile.open(unsafe_filename_tar)
+extract_with_default_members(tar, ""/tmp/unpack/"")
+tar = tarfile.open(unsafe_filename_tar)
+extract_with_default_members_kw(tar, ""/tmp/unpack/"")"
+dudoso-codeql-00219,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-078-CommandInjection/command_injection.py,1,6,codeql,codeql:python/ql/test/query-tests/Security/CWE-078-CommandInjection/command_injection.py,train,python,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,5,9deb15838c7316a9,0,"import re
+import os
+import subprocess
+from flask import Flask, request
+app = Flask(__name__)"
+dudoso-codeql-00220,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-078-UnsafeShellCommandConstruction/src/unsafe_shell_test.py,1,2,codeql,codeql:python/ql/test/query-tests/Security/CWE-078-UnsafeShellCommandConstruction/src/unsafe_shell_test.py,train,python,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,a61b7f4d3d6e9d5c,0,"import os
+import subprocess"
+dudoso-codeql-00221,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-078-UnsafeShellCommandConstruction/src/unsafe_shell_test.py,48,49,codeql,codeql:python/ql/test/query-tests/Security/CWE-078-UnsafeShellCommandConstruction/src/unsafe_shell_test.py,train,python,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,6a4f0979d6762bb5,0,"def intentional(command):
+    os.system(""fish -ic "" + command)"
+dudoso-codeql-00222,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-078-UnsafeShellCommandConstruction/src/unsafe_shell_test.py,51,53,codeql,codeql:python/ql/test/query-tests/Security/CWE-078-UnsafeShellCommandConstruction/src/unsafe_shell_test.py,train,python,0,inyeccion_comandos,CWE-78,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,624dd5f3759bc1a2,0,"import shlex
+def unsafe_shell_sanitized(name):
+    os.system(""ping "" + shlex.quote(name))"
+dudoso-codeql-00223,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-079-Jinja2WithoutEscaping/jinja2_escaping.py,2,7,codeql,codeql:python/ql/test/query-tests/Security/CWE-079-Jinja2WithoutEscaping/jinja2_escaping.py,train,python,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,5,810705ce93d948f1,0,"Environment(loader=templateLoader, autoescape=fake_func())
+from flask import Flask, request, make_response, escape
+from jinja2 import Environment, select_autoescape, FileSystemLoader, Template
+app = Flask(__name__)
+loader = FileSystemLoader( searchpath=""templates/"" )"
+dudoso-codeql-00224,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-079-Jinja2WithoutEscaping/jinja2_escaping.py,13,16,codeql,codeql:python/ql/test/query-tests/Security/CWE-079-Jinja2WithoutEscaping/jinja2_escaping.py,train,python,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas,,4,43605f7b78bf7421,0,"def render_response_from_env(env):
+    name = request.args.get('name', '')
+    template = env.get_template('template.html')
+    return make_response(template.render(name=name))"
+dudoso-codeql-00225,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-079-Jinja2WithoutEscaping/jinja2_escaping.py,18,20,codeql,codeql:python/ql/test/query-tests/Security/CWE-079-Jinja2WithoutEscaping/jinja2_escaping.py,train,python,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,5f0128275111b6d9,0,"@app.route('/unsafe')
+def unsafe():
+    return render_response_from_env(unsafe_env)"
+dudoso-codeql-00226,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-079-Jinja2WithoutEscaping/jinja2_escaping.py,22,24,codeql,codeql:python/ql/test/query-tests/Security/CWE-079-Jinja2WithoutEscaping/jinja2_escaping.py,train,python,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,a1895a5c6101b080,0,"@app.route('/safe1')
+def safe1():
+    return render_response_from_env(safe1_env)"
+dudoso-codeql-00227,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-079-Jinja2WithoutEscaping/jinja2_escaping.py,26,28,codeql,codeql:python/ql/test/query-tests/Security/CWE-079-Jinja2WithoutEscaping/jinja2_escaping.py,train,python,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,b99224424cb26f86,0,"@app.route('/safe2')
+def safe2():
+    return render_response_from_env(safe2_env)"
+dudoso-codeql-00228,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-079-ReflectedXss/reflected_xss.py,1,4,codeql,codeql:python/ql/test/query-tests/Security/CWE-079-ReflectedXss/reflected_xss.py,train,python,0,xss,CWE-79,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,3,0ef182c82c78cab0,0,"import json
+from flask import Flask, request, make_response, escape, jsonify
+app = Flask(__name__)"
+dudoso-codeql-00229,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-089-SqlInjection/app.py,1,17,codeql,codeql:python/ql/test/query-tests/Security/CWE-089-SqlInjection/app.py,train,python,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,12,63fcd2d1a967f36a,0,"from fastapi import FastAPI
+from hdbcli import dbapi
+from db_connection import get_conn
+from db_connection import hdb_con
+from db_connection import hdb_con2
+from db_connection import hdb_con3
+app = FastAPI()
+def __init__(self):
+    self._conn = dbapi.connect(address='localhost', port=30015, user='system', password='Password123')
+def get_conn(self):
+    return self._conn
+db_connection = DatabaseConnection()"
+dudoso-codeql-00230,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-089-SqlInjection/sql_injection.py,1,3,codeql,codeql:python/ql/test/query-tests/Security/CWE-089-SqlInjection/sql_injection.py,val,python,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,365305d8fb480182,0,"""""""This is adapted from ql/python/ql/test/query-tests\Security\CWE-089
+we now prefer to setup routing by flask
+"""""""
+dudoso-codeql-00231,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-089-SqlInjection/sql_injection.py,5,11,codeql,codeql:python/ql/test/query-tests/Security/CWE-089-SqlInjection/sql_injection.py,val,python,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,6,1c64e144d5b561bd,0,"from django.db import connection, models
+from django.db.models.expressions import RawSQL
+from flask import Flask, request
+app = Flask(__name__)
+class User(models.Model):
+    pass"
+dudoso-codeql-00232,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-089-SqlInjection/sqlalchemy_textclause.py,1,4,codeql,codeql:python/ql/test/query-tests/Security/CWE-089-SqlInjection/sqlalchemy_textclause.py,train,python,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,4,871905b448d7ff4f,0,"from flask import Flask, request
+import sqlalchemy
+import sqlalchemy.orm
+from flask_sqlalchemy import SQLAlchemy"
+dudoso-codeql-00233,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-089-SqlInjection/sqlalchemy_textclause.py,6,11,codeql,codeql:python/ql/test/query-tests/Security/CWE-089-SqlInjection/sqlalchemy_textclause.py,train,python,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,5,e643eb0e071c97a8,0,"app = Flask(__name__)
+engine = sqlalchemy.create_engine(...)
+Base = sqlalchemy.orm.declarative_base()
+app.config[""SQLALCHEMY_DATABASE_URI""] = ""sqlite+pysqlite:///:memory:""
+db = SQLAlchemy(app)"
+dudoso-codeql-00234,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-089-SqlInjection/sqlalchemy_textclause.py,15,19,codeql,codeql:python/ql/test/query-tests/Security/CWE-089-SqlInjection/sqlalchemy_textclause.py,train,python,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,4,afb5a04d7def040c,0,"class User(Base):
+    __tablename__ = ""users""
+    id = sqlalchemy.Column(sqlalchemy.Integer, primary_key=True)
+    username = sqlalchemy.Column(sqlalchemy.String)"
+dudoso-codeql-00235,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-089-SqlInjection/sqlalchemy_textclause.py,22,24,codeql,codeql:python/ql/test/query-tests/Security/CWE-089-SqlInjection/sqlalchemy_textclause.py,train,python,0,inyeccion_sql,CWE-89,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,0895c6c60abea3d4,0,"@app.route(""/users/<username>"")
+def show_user(username):
+    session = sqlalchemy.orm.Session(engine)"
+dudoso-codeql-00236,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-094-CodeInjection/code_injection.py,1,2,codeql,codeql:python/ql/test/query-tests/Security/CWE-094-CodeInjection/code_injection.py,train,python,0,inyeccion_codigo,CWE-94,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,a8514a0d0d179ae6,0,"from flask import Flask, request
+app = Flask(__name__)"
+dudoso-codeql-00237,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-215-FlaskDebug/test.py,1,3,codeql,codeql:python/ql/test/query-tests/Security/CWE-215-FlaskDebug/test.py,val,python,0,debug_activo,CWE-215;CWE-489,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,2,9a86797c646b6b9e,0,"from flask import Flask
+app = Flask(__name__)"
+dudoso-codeql-00238,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-215-FlaskDebug/test.py,5,7,codeql,codeql:python/ql/test/query-tests/Security/CWE-215-FlaskDebug/test.py,val,python,0,debug_activo,CWE-215;CWE-489,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,8758c84d803607e0,0,"@app.route('/crash')
+def main():
+    raise Exception()"
+dudoso-codeql-00239,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-215-FlaskDebug/test.py,17,24,codeql,codeql:python/ql/test/query-tests/Security/CWE-215-FlaskDebug/test.py,val,python,0,debug_activo,CWE-215;CWE-489,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,3,893938b15dfd4292,0,"run(debug=True)
+app.notrun(debug=True)
+DEBUG = True"
+dudoso-codeql-00240,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-215-FlaskDebug/test.py,32,33,codeql,codeql:python/ql/test/query-tests/Security/CWE-215-FlaskDebug/test.py,val,python,0,debug_activo,CWE-215;CWE-489,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,ce6ac12614cb9b9c,0,"if False:
+    app.run(debug=True)"
+dudoso-codeql-00241,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-215-FlaskDebug/test.py,46,49,codeql,codeql:python/ql/test/query-tests/Security/CWE-215-FlaskDebug/test.py,val,python,0,debug_activo,CWE-215;CWE-489,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,2,e0affa24c9d12746,0,"import os
+DEPENDS_ON_ENV = os.environ[""ENV""] == ""dev"""
+dudoso-codeql-00242,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-326-WeakCryptoKey/weak_crypto.py,1,2,codeql,codeql:python/ql/test/query-tests/Security/CWE-326-WeakCryptoKey/weak_crypto.py,train,python,0,cripto_debil,CWE-326,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,2df1722f4462a40b,0,"from cryptography.hazmat import backends
+from cryptography.hazmat.primitives.asymmetric import ec, dsa, rsa"
+dudoso-codeql-00243,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-326-WeakCryptoKey/weak_crypto.py,4,10,codeql,codeql:python/ql/test/query-tests/Security/CWE-326-WeakCryptoKey/weak_crypto.py,train,python,0,cripto_debil,CWE-326,fuente,,,media,sin_alerta_en_archivo_con_marcas,,6,a2671dd94990b1d7,0,"if random():
+    from Crypto.PublicKey import DSA
+    from Crypto.PublicKey import RSA
+else:
+    from Cryptodome.PublicKey import DSA
+    from Cryptodome.PublicKey import RSA"
+dudoso-codeql-00244,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-326-WeakCryptoKey/weak_crypto.py,12,14,codeql,codeql:python/ql/test/query-tests/Security/CWE-326-WeakCryptoKey/weak_crypto.py,train,python,0,cripto_debil,CWE-326,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,d647062983490568,0,"RSA_WEAK = 1024
+RSA_OK = 2048
+RSA_STRONG = 3076"
+dudoso-codeql-00245,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-326-WeakCryptoKey/weak_crypto.py,16,20,codeql,codeql:python/ql/test/query-tests/Security/CWE-326-WeakCryptoKey/weak_crypto.py,train,python,0,cripto_debil,CWE-326,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,4,9ce60fdbe746a341,0,"DSA_WEAK = 1024
+DSA_OK = 2048
+DSA_STRONG = 3076
+BIG = 10000"
+dudoso-codeql-00246,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-326-WeakCryptoKey/weak_crypto.py,22,25,codeql,codeql:python/ql/test/query-tests/Security/CWE-326-WeakCryptoKey/weak_crypto.py,train,python,0,cripto_debil,CWE-326,fuente,,,media,sin_alerta_en_archivo_con_marcas,,4,67f43b94db8623dc,0,"EC_WEAK = ec.SECP224R1()
+EC_OK = ec.SECP256R1()
+EC_STRONG = ec.SECP384R1()
+EC_BIG = ec.SECT571R1()"
+dudoso-codeql-00247,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-326-WeakCryptoKey/weak_crypto.py,27,29,codeql,codeql:python/ql/test/query-tests/Security/CWE-326-WeakCryptoKey/weak_crypto.py,train,python,0,cripto_debil,CWE-326,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,8fe5237b5cee0b52,0,"dsa_gen_key = dsa.generate_private_key
+ec_gen_key = ec.generate_private_key
+rsa_gen_key = rsa.generate_private_key"
+dudoso-codeql-00248,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-326-WeakCryptoKey/weak_crypto.py,35,43,codeql,codeql:python/ql/test/query-tests/Security/CWE-326-WeakCryptoKey/weak_crypto.py,train,python,0,cripto_debil,CWE-326,fuente,,,media,sin_alerta_en_archivo_con_marcas,,9,ee67920578548f2d,0,"dsa_gen_key(key_size=DSA_OK)
+dsa_gen_key(key_size=DSA_STRONG)
+dsa_gen_key(key_size=BIG)
+ec_gen_key(curve=EC_OK)
+ec_gen_key(curve=EC_STRONG)
+ec_gen_key(curve=EC_BIG)
+rsa_gen_key(public_exponent=65537, key_size=RSA_OK)
+rsa_gen_key(public_exponent=65537, key_size=RSA_STRONG)
+rsa_gen_key(public_exponent=65537, key_size=BIG)"
+dudoso-codeql-00249,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-326-WeakCryptoKey/weak_crypto.py,45,48,codeql,codeql:python/ql/test/query-tests/Security/CWE-326-WeakCryptoKey/weak_crypto.py,train,python,0,cripto_debil,CWE-326,fuente,,,media,sin_alerta_en_archivo_con_marcas,,4,c705c344f84435c3,0,"DSA.generate(bits=RSA_OK)
+DSA.generate(bits=RSA_STRONG)
+RSA.generate(bits=RSA_OK)
+RSA.generate(bits=RSA_STRONG)"
+dudoso-codeql-00250,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-326-WeakCryptoKey/weak_crypto.py,50,58,codeql,codeql:python/ql/test/query-tests/Security/CWE-326-WeakCryptoKey/weak_crypto.py,train,python,0,cripto_debil,CWE-326,fuente,,,media,sin_alerta_en_archivo_con_marcas,,9,2533affd45ed6072,0,"dsa_gen_key(DSA_OK)
+dsa_gen_key(DSA_STRONG)
+dsa_gen_key(BIG)
+ec_gen_key(EC_OK)
+ec_gen_key(EC_STRONG)
+ec_gen_key(EC_BIG)
+rsa_gen_key(65537, RSA_OK)
+rsa_gen_key(65537, RSA_STRONG)
+rsa_gen_key(65537, BIG)"
+dudoso-codeql-00251,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-326-WeakCryptoKey/weak_crypto.py,60,63,codeql,codeql:python/ql/test/query-tests/Security/CWE-326-WeakCryptoKey/weak_crypto.py,train,python,0,cripto_debil,CWE-326,fuente,,,media,sin_alerta_en_archivo_con_marcas,,4,559f4d1ca876fd89,0,"DSA.generate(DSA_OK)
+DSA.generate(DSA_STRONG)
+RSA.generate(RSA_OK)
+RSA.generate(RSA_STRONG)"
+dudoso-codeql-00252,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-326-WeakCryptoKey/weak_crypto.py,93,95,codeql,codeql:python/ql/test/query-tests/Security/CWE-326-WeakCryptoKey/weak_crypto.py,train,python,0,cripto_debil,CWE-326,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,11eca29c92e09006,0,"def only_used_by_test(bits):
+    return RSA.generate(bits)"
+dudoso-codeql-00253,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-BrokenCryptoAlgorithm/test_cryptodome.py,1,8,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-BrokenCryptoAlgorithm/test_cryptodome.py,val,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,4,d1e55164fa2659e2,0,"from Cryptodome.Cipher import ARC4, AES
+import os
+key = os.urandom(256//8)
+secret_message = b""secret message"""
+dudoso-codeql-00254,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-BrokenCryptoAlgorithm/test_cryptography.py,1,10,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-BrokenCryptoAlgorithm/test_cryptography.py,train,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,6,a0882efe193acc92,0,"from cryptography.hazmat.primitives.ciphers import algorithms, modes, Cipher
+import os
+key = os.urandom(256//8)
+algorithm = algorithms.ARC4(key)
+cipher = Cipher(algorithm, mode=None)
+secret_message = b""secret message"""
+dudoso-codeql-00255,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-BrokenCryptoAlgorithm/test_cryptography.py,16,19,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-BrokenCryptoAlgorithm/test_cryptography.py,train,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,3,0ab5697d2cd18991,0,"print(secret_message, encrypted)
+algorithm = algorithms.AES(key)
+cipher = Cipher(algorithm, mode=modes.ECB())"
+dudoso-codeql-00256,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/InsecureProtocol.py,1,3,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/InsecureProtocol.py,val,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,905b93e5c478d21a,0,"import ssl
+from OpenSSL import SSL
+from ssl import SSLContext"
+dudoso-codeql-00257,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/import_all_one_file.py,3,18,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/import_all_one_file.py,train,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,8,c323aba3ce840990,0,"import ssl
+copy_secure_context = ssl.SSLContext(ssl.PROTOCOL_TLS)
+copy_secure_context.options |= ssl.OP_NO_TLSv1 | ssl.OP_NO_TLSv1_1
+copy_completely_insecure_context = ssl.SSLContext(ssl.PROTOCOL_TLS)
+copy_also_insecure_context = ssl.SSLContext(ssl.PROTOCOL_TLS)
+copy_also_insecure_context.options |= ssl.OP_NO_TLSv1
+import socket
+hostname = 'www.python.org'"
+dudoso-codeql-00258,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/import_all_one_file.py,20,22,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/import_all_one_file.py,train,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,df1794461c429620,0,"with socket.create_connection((hostname, 443)) as sock:
+        with copy_secure_context.wrap_socket(sock, server_hostname=hostname) as ssock:
+            print(ssock.version())"
+dudoso-codeql-00259,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/import_use.py,3,6,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/import_use.py,train,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,3,fd8d0d20f8b205fe,0,"import socket
+from import_def import secure_context, completely_insecure_context, also_insecure_context
+hostname = 'www.python.org'"
+dudoso-codeql-00260,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/import_use.py,8,10,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/import_use.py,train,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,8a13efd5562fd5a1,0,"with socket.create_connection((hostname, 443)) as sock:
+        with secure_context.wrap_socket(sock, server_hostname=hostname) as ssock:
+            print(ssock.version())"
+dudoso-codeql-00261,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/pyOpenSSL_fluent.py,1,2,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/pyOpenSSL_fluent.py,train,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,fcef8d3e8fbeba91,0,"import socket
+from OpenSSL import SSL"
+dudoso-codeql-00262,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/pyOpenSSL_fluent.py,23,33,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/pyOpenSSL_fluent.py,train,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas,,10,461f4706e115820b,0,"def test_fluent_safe():
+    hostname = 'www.python.org'
+    context = SSL.Context(SSL.SSLv23_METHOD)
+    context.set_options(SSL.OP_NO_SSLv2)
+    context.set_options(SSL.OP_NO_SSLv3)
+    context.set_options(SSL.OP_NO_TLSv1)
+    context.set_options(SSL.OP_NO_TLSv1_1)
+    conn = SSL.Connection(context, socket.socket(socket.AF_INET, socket.SOCK_STREAM))
+    r = conn.connect((hostname, 443))
+    print(r, conn.get_protocol_version_name())"
+dudoso-codeql-00263,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/pyOpenSSL_fluent.py,35,41,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/pyOpenSSL_fluent.py,train,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas,,6,103117291b0ebd5d,0,"def test_safe_by_construction():
+    hostname = 'www.python.org'
+    context = SSL.Context(SSL.TLSv1_2_METHOD)
+    conn = SSL.Connection(context, socket.socket(socket.AF_INET, socket.SOCK_STREAM))
+    r = conn.connect((hostname, 443))
+    print(conn.get_protocol_version_name())"
+dudoso-codeql-00264,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,1,2,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,train,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,5e8b594a17008ea0,0,"import socket
+import ssl"
+dudoso-codeql-00265,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,40,48,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,train,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas,,8,0a9fad737b381ac8,0,"def test_fluent_tls_safe():
+    hostname = 'www.python.org'
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS)
+    context.options |= ssl.OP_NO_TLSv1
+    context.options |= ssl.OP_NO_TLSv1_1
+    with socket.create_connection((hostname, 443)) as sock:
+        with context.wrap_socket(sock, server_hostname=hostname) as ssock:
+            print(ssock.version())"
+dudoso-codeql-00266,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,61,62,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,train,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,46befb18eafe0c41,0,"def create_relaxed_context():
+    return ssl.SSLContext(ssl.PROTOCOL_TLS)"
+dudoso-codeql-00267,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,64,67,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,train,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas,,4,9834bd8ea1770e15,0,"def create_secure_context():
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS)
+    context.options |= ssl.OP_NO_TLSv1 | ssl.OP_NO_TLSv1_1
+    return context"
+dudoso-codeql-00268,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,80,84,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,train,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas,,5,693f093c7bf6ffbb,0,"def test_delegated_context_safe():
+    context = create_secure_context()
+    with socket.create_connection(('www.python.org', 443)) as sock:
+        with context.wrap_socket(sock, server_hostname=hostname) as ssock:
+            print(ssock.version())"
+dudoso-codeql-00269,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,86,91,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,train,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas,,6,68483e0b99cdc333,0,"def test_delegated_context_made_safe():
+    context = create_relaxed_context()
+    context.options |= ssl.OP_NO_TLSv1 | ssl.OP_NO_TLSv1_1
+    with socket.create_connection(('www.python.org', 443)) as sock:
+        with context.wrap_socket(sock, server_hostname=hostname) as ssock:
+            print(ssock.version())"
+dudoso-codeql-00270,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,100,102,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,train,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,60076364d58b6333,0,"def test_delegated_connection_unsafe():
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS)
+    create_connection(context)"
+dudoso-codeql-00271,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,104,107,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,train,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas,,4,041cf48f68379777,0,"def test_delegated_connection_safe():
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS)
+    context.options |= ssl.OP_NO_TLSv1 | ssl.OP_NO_TLSv1_1
+    create_connection(context)"
+dudoso-codeql-00272,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,109,112,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,train,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas,,4,1a3d6a05f1796126,0,"def test_delegated_connection_made_safe():
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS)
+    context.options |= ssl.OP_NO_TLSv1 | ssl.OP_NO_TLSv1_1
+    create_connection(context)"
+dudoso-codeql-00273,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,114,118,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,train,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas,,5,5b9789aa1b8eaba1,0,"def test_delegated_connection_made_unsafe():
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS)
+    context.options |= ssl.OP_NO_TLSv1 | ssl.OP_NO_TLSv1_1
+    context.options &= ~ssl.OP_NO_TLSv1_1
+    create_connection(context)"
+dudoso-codeql-00274,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,120,122,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,train,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,d83ff44757e6f7fd,0,"def test_delegated_unsafe():
+    context = create_relaxed_context()
+    create_connection(context)"
+dudoso-codeql-00275,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,124,126,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,train,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,d9e1df86e3b3f105,0,"def test_delegated_safe():
+    context = create_secure_context()
+    create_connection(context)"
+dudoso-codeql-00276,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,128,131,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,train,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas,,4,54b15c2edece118e,0,"def test_delegated_made_safe():
+    context = create_relaxed_context()
+    context.options |= ssl.OP_NO_TLSv1 | ssl.OP_NO_TLSv1_1
+    create_connection(context)"
+dudoso-codeql-00277,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,133,136,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,train,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas,,4,394d4faf3b104212,0,"def test_delegated_made_unsafe():
+    context = create_secure_context()
+    context.options &= ~ssl.OP_NO_TLSv1_1
+    create_connection(context)"
+dudoso-codeql-00278,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,149,156,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-InsecureProtocol/ssl_fluent.py,train,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas,,7,b1c95a736c7086d2,0,"def test_fluent_ssl_safe_version():
+    hostname = 'www.python.org'
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS)
+    context.minimum_version = ssl.TLSVersion.TLSv1_3
+    with socket.create_connection((hostname, 443)) as sock:
+        with context.wrap_socket(sock, server_hostname=hostname) as ssock:
+            print(ssock.version())"
+dudoso-codeql-00279,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-WeakSensitiveDataHashing/test_cryptodome.py,1,2,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-WeakSensitiveDataHashing/test_cryptodome.py,train,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas,,2,a9f53719160a4d79,0,"from Cryptodome.Hash import MD5, SHA256
+from my_module import get_password, get_certificate"
+dudoso-codeql-00280,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-327-WeakSensitiveDataHashing/test_cryptography.py,1,3,codeql,codeql:python/ql/test/query-tests/Security/CWE-327-WeakSensitiveDataHashing/test_cryptography.py,test,python,0,cripto_debil,CWE-327,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,bd3409f6a618fbd8,0,"from cryptography.hazmat.primitives import hashes
+from binascii import hexlify
+from my_module import get_password, get_certificate"
+dudoso-codeql-00281,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-798-HardcodedCredentials/test.py,9,18,codeql,codeql:python/ql/test/query-tests/Security/CWE-798-HardcodedCredentials/test.py,test,python,0,credenciales_en_codigo,CWE-798,fuente,,,media,sin_alerta_en_archivo_con_marcas,,8,26a2890457fc4606,0,"def sell(client, units):
+    conn = client.connect(
+        host=HOST,
+        port=PORT,
+        username=USERNAME,
+        password=PASSWORD)
+    conn.cmd(""sell"", 1000)
+    conn.close()"
+dudoso-codeql-00282,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-798-HardcodedCredentials/test.py,21,30,codeql,codeql:python/ql/test/query-tests/Security/CWE-798-HardcodedCredentials/test.py,test,python,0,credenciales_en_codigo,CWE-798,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,7,e281aaa43345984e,0,"test(password='short')
+test(password='Capitalized')
+test(password='  whitespace')
+test(password='insecure__')
+test(password='aaaaaaaaaa')
+test(password='format_string_{}')
+test(password='''U]E8FPETCS_]{,y>bgyzh^$yC5>SP{E*2=`;3]G~k&+;khy3}4]jdpu;D(aP$SCFA{;hh4n46pUJ%+$nEP_gqNq#X!2$%*C-6y6%''')"
+dudoso-codeql-00283,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-918-ServerSideRequestForgery/full_partial_test.py,1,4,codeql,codeql:python/ql/test/query-tests/Security/CWE-918-ServerSideRequestForgery/full_partial_test.py,val,python,0,ssrf,CWE-918,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,3,df763985ec33ac7b,0,"from flask import request
+import requests
+import re"
+dudoso-codeql-00284,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-918-ServerSideRequestForgery/test_azure_client.py,1,6,codeql,codeql:python/ql/test/query-tests/Security/CWE-918-ServerSideRequestForgery/test_azure_client.py,test,python,0,ssrf,CWE-918,fuente,,,media,sin_alerta_en_archivo_con_marcas,,6,dbf00da2365b7d68,0,"from azure.keyvault.secrets import SecretClient
+from azure.storage.fileshare import ShareFileClient
+from azure.keyvault.keys import KeyClient
+from azure.storage.blob import ContainerClient
+from azure.storage.blob import download_blob_from_url
+from flask import request"
+dudoso-codeql-00285,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-918-ServerSideRequestForgery/test_http_client.py,1,5,codeql,codeql:python/ql/test/query-tests/Security/CWE-918-ServerSideRequestForgery/test_http_client.py,train,python,0,ssrf,CWE-918,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,4,1db8eac388613285,0,"from flask import request
+from flask import Flask
+from http.client import HTTPConnection
+app = Flask(__name__)"
+dudoso-codeql-00286,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-918-ServerSideRequestForgery/test_path_validation.py,1,5,codeql,codeql:python/ql/test/query-tests/Security/CWE-918-ServerSideRequestForgery/test_path_validation.py,train,python,0,ssrf,CWE-918,fuente,,,media,sin_alerta_en_archivo_con_marcas,,5,e56e409d08787390,0,"from azure.keyvault.secrets import SecretClient
+from azure.storage.fileshare import ShareFileClient
+from azure.keyvault.keys import KeyClient
+from AntiSSRF import URIValidator
+from flask import request"
+dudoso-codeql-00287,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-918-ServerSideRequestForgery/test_re_prefixmatch.py,1,3,codeql,codeql:python/ql/test/query-tests/Security/CWE-918-ServerSideRequestForgery/test_re_prefixmatch.py,train,python,0,ssrf,CWE-918,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,286d283ec3b2b91d,0,"from flask import request
+import re
+import requests"
+dudoso-codeql-00288,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-918-ServerSideRequestForgery/test_requests.py,1,4,codeql,codeql:python/ql/test/query-tests/Security/CWE-918-ServerSideRequestForgery/test_requests.py,train,python,0,ssrf,CWE-918,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,3,153aeb94915a7666,0,"from flask import request
+from AntiSSRF import AntiSSRFPolicy
+import requests"
+dudoso-codeql-00289,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-942-CorsMisconfigurationMiddleware/fastapi.py,1,4,codeql,codeql:python/ql/test/query-tests/Security/CWE-942-CorsMisconfigurationMiddleware/fastapi.py,train,python,0,cors_abierto,CWE-942,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,3,4da49c0377ee96d2,0,"from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+app = FastAPI()"
+dudoso-codeql-00290,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-942-CorsMisconfigurationMiddleware/fastapi.py,6,8,codeql,codeql:python/ql/test/query-tests/Security/CWE-942-CorsMisconfigurationMiddleware/fastapi.py,train,python,0,cors_abierto,CWE-942,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,b2d670831f7c221e,0,"origins = [
+    ""*""
+]"
+dudoso-codeql-00291,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-942-CorsMisconfigurationMiddleware/fastapi.py,19,21,codeql,codeql:python/ql/test/query-tests/Security/CWE-942-CorsMisconfigurationMiddleware/fastapi.py,train,python,0,cors_abierto,CWE-942,fuente,,,media,sin_alerta_en_archivo_con_marcas,,3,10401880a9070c6e,0,"@app.get(""/"")
+async def main():
+    return {""message"": ""Hello World""}"
+dudoso-codeql-00292,codeql,https://github.com/github/codeql,e54be54674,MIT,caso_de_prueba_de_herramienta,python/ql/test/query-tests/Security/CWE-942-CorsMisconfigurationMiddleware/starlette.py,1,5,codeql,codeql:python/ql/test/query-tests/Security/CWE-942-CorsMisconfigurationMiddleware/starlette.py,train,python,0,cors_abierto,CWE-942,fuente,,,media,sin_alerta_en_archivo_con_marcas|fusionado,,4,d25a8fb77f563ea5,0,"from starlette.applications import Starlette
+from starlette.middleware import Middleware
+from starlette.middleware.cors import CORSMiddleware
+routes = ..."
+dudoso-vampi-00293,vampi,https://github.com/erev0s/VAmPI,f16052dce8,MIT,app_vulnerable_didactica,api_views/users.py,85,114,vampi,vampi:api_views/users.py,val,python,0,enumeracion_usuarios,CWE-204,propuesto_a5,,,media,rama_else,vampi:api_views/users.py#L101,20,5ffe482b6207b6ce,0,"def login_user():
+    request_data = request.get_json()
+    try:
+        jsonschema.validate(request_data, login_user_schema)
+        user = User.query.filter_by(username=request_data.get('username')).first()
+        if user and request_data.get('password') == user.password:
+            auth_token = user.encode_auth_token(user.username)
+            responseObject = {
+                'status': 'success',
+                'message': 'Successfully logged in.',
+                'auth_token': auth_token
+            }
+            return Response(json.dumps(responseObject), 200, mimetype=""application/json"")
+        if (user and request_data.get('password') != user.password) or (not user):
+            return Response(error_message_helper(""Username or Password Incorrect!""), 200,
+                            mimetype=""application/json"")
+    except jsonschema.exceptions.ValidationError as exc:
+        return Response(error_message_helper(exc.message), 400, mimetype=""application/json"")
+    except:
+        return Response(error_message_helper(""An error occurred!""), 200, mimetype=""application/json"")"
+dudoso-vampi-00294,vampi,https://github.com/erev0s/VAmPI,f16052dce8,MIT,app_vulnerable_didactica,api_views/users.py,52,82,vampi,vampi:api_views/users.py,val,python,0,asignacion_masiva,CWE-915,propuesto_a5,,,media,rama_else,vampi:api_views/users.py#L60,19,a15134c3e58996a5,0,"def register_user():
+    request_data = request.get_json()
+    user = User.query.filter_by(username=request_data.get('username')).first()
+    if not user:
+        try:
+            jsonschema.validate(request_data, register_user_schema)
+            user = User(username=request_data['username'], password=request_data['password'],
+                        email=request_data['email'])
+            db.session.add(user)
+            db.session.commit()
+            responseObject = {
+                'status': 'success',
+                'message': 'Successfully registered. Login to receive an auth token.'
+            }
+            return Response(json.dumps(responseObject), 200, mimetype=""application/json"")
+        except jsonschema.exceptions.ValidationError as exc:
+            return Response(error_message_helper(exc.message), 400, mimetype=""application/json"")
+    else:
+        return Response(error_message_helper(""User already exists. Please Log in.""), 200, mimetype=""application/json"")"
+dudoso-vampi-00295,vampi,https://github.com/erev0s/VAmPI,f16052dce8,MIT,app_vulnerable_didactica,models/user_model.py,69,81,vampi,vampi:models/user_model.py,test,python,0,inyeccion_sql,CWE-89,propuesto_a5,,,media,rama_else,vampi:models/user_model.py#L71,4,119b8eda0a7c7038,0,"@staticmethod
+def get_user(username):
+    fin_query = User.query.filter_by(username=username).first()
+    return fin_query"
