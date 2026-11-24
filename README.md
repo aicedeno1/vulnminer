@@ -9,6 +9,28 @@ Avance: martes 24-nov-2026 · Entrega y demo: jueves 26-nov-2026.
 > El nombre `vulnminer` es el referencial del enunciado; se puede cambiar (tarea S1).
 > Instalación y uso de la CLI: pendiente (tarea S8).
 
+## Instalación y uso de la CLI
+
+Instala las dependencias del proyecto:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Desde la raíz del repositorio, ejecuta un análisis inicial:
+
+```bash
+PYTHONPATH=src python -m vulnminer scan . \
+  --standards owasp2025,api2023 \
+  --format json \
+  --output ./reportes
+```
+
+La orden descubre archivos Python, JavaScript/TypeScript y configuraciones soportadas, reutiliza la misma
+fragmentación del dataset y genera `reportes/reporte.json`. En esta primera versión los fragmentos se reportan
+como evidencia de prueba con estado `pendiente de revisión`; la predicción real se conectará cuando exista el
+modelo serializado del equipo de Model.
+
 ## Estructura
 
 | Carpeta | Contenido | Fase / responsable |
