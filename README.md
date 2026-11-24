@@ -72,6 +72,14 @@ Detalle en `docs/fuentes.md` (fuentes y licencias), `docs/seleccion_a3.md` (qué
 `docs/dataset_v0.md` (el dataset, sus columnas y sus límites). `src/vulnminer/fragmentos.py` corta y limpia el código y
 **lo deben usar tanto el dataset como la CLI**.
 
+## Fase Model (Z1 y Z2)
+
+`docs/model_algoritmos.md` describe los algoritmos comparados (regresión logística, SVM lineal en dos variantes y Random
+Forest) y sus hiperparámetros. `notebooks/04_model.ipynb` los entrena y compara con el dataset v0 y comprueba que
+reproduce `models/vulnminer_baseline.joblib` (abrirlo en Jupyter o VS Code y «Ejecutar todo», un par de minutos). El
+código está en `src/vulnminer/modelos.py` y `src/vulnminer/evaluacion.py`, con pruebas en `tests/`. La partición `test`
+no se usa hasta la comparación final (Z4) y el notebook no modifica `models/`.
+
 ## Acuerdos del equipo (E1 y E2)
 
 - Un registro del dataset = un fragmento de código, representado con TF-IDF.
