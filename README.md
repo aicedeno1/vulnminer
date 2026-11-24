@@ -6,24 +6,20 @@ OWASP Top 10:2025 y OWASP API Security Top 10:2023.
 Laboratorio 1 · Desarrollo de Software Seguro · ESPE. Metodología SEMMA.
 Avance: martes 24-nov-2026 · Entrega y demo: jueves 26-nov-2026.
 
-> El nombre `vulnminer` es el referencial del enunciado; se puede cambiar (tarea S1).
-> Instalación y uso de la CLI: pendiente (tarea S8).
+> `vulnminer` es el nombre de la CLI y del proyecto.
 
 ## Instalación y uso de la CLI
 
-Instala las dependencias del proyecto:
+Instala el proyecto y sus dependencias:
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install -e .
 ```
 
-Desde la raíz del repositorio, ejecuta un análisis inicial:
+Desde cualquier directorio, ejecuta un análisis:
 
 ```bash
-PYTHONPATH=src python -m vulnminer scan . \
-  --standards owasp2025,api2023 \
-  --format json \
-  --output ./reportes
+vulnminer scan . --standards owasp2025,api2023 --format json,html --output ./reportes
 ```
 
 La orden descubre archivos Python, JavaScript/TypeScript y configuraciones soportadas, reutiliza la misma
