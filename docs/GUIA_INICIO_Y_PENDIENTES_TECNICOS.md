@@ -56,28 +56,34 @@ python -m unittest discover -s tests -v
 La suite actual valida fragmentación, limpieza de comentarios, catálogo,
 predicción, estructura de hallazgos y reporte HTML.
 
-## 4. Entrenar nuevamente el baseline
+## 4. Reconstruir el modelo
 
-El modelo baseline ya está versionado en:
+El modelo está versionado en:
 
 ```text
 models/vulnminer_baseline.joblib
 ```
 
-Para reconstruirlo desde el dataset:
+Es la versión `0.2.0-evaluado` (SVM lineal entrenado con train + validación, 522 registros). Para
+reconstruirlo desde el dataset y regenerar `docs/informe/evaluacion_modelos.*`:
 
 ```bash
-python scripts/entrenar_modelo.py
+python scripts/evaluar_modelos.py
 ```
+
+> **No uses `python scripts/entrenar_modelo.py` para esto:** guarda en la misma ruta la regresión
+> logística `0.1.0` (el baseline inicial, entrenado con los 619 registros) y pisaría el modelo
+> evaluado; además `tests/test_cli.py` espera la versión `0.2.0-evaluado`. Sirve solo para volver
+> al baseline.
 
 El script usa `data/processed/dataset_v0.csv` y genera un pipeline compuesto por:
 
 - `TfidfVectorizer` para representar el código.
-- Regresión logística balanceada.
+- `LinearSVC` balanceado (SVM lineal).
 - `OneVsRestClassifier` para clasificación multilabel.
 - `MultiLabelBinarizer` para las categorías OWASP.
 
-El artefacto actual fue entrenado con 619 registros y las categorías:
+El artefacto actual cubre las categorías:
 
 ```text
 A01:2025, A02:2025, A04:2025, A05:2025, A07:2025,
@@ -142,35 +148,24 @@ y generó el artefacto `0.2.0-evaluado` entrenado con train + validación.
 La evidencia está en `docs/informe/evaluacion_modelos.md` y se puede reproducir con
 `python scripts/evaluar_modelos.py`.
 
-### Z1 — Algoritmos e hiperparámetros
+### Z1 — Algoritmos e hiperparámetros — hecho
 
-Formalizar en el informe la descripción de los dos algoritmos ya ejecutados:
+Descritos en `docs/model_algoritmos.md`: regresión logística, SVM lineal (`LinearSVC` y `SVC`
+calibrado) y Random Forest, con sus hiperparámetros y una propuesta para Z3. Falta solo trasladar
+un resumen al informe.
 
-- regresión logística;
-- SVM.
+### Z2 — Notebook de Model — hecho
 
-Debe explicar sus hiperparámetros y justificar por qué son adecuados para la
-representación TF-IDF y la clasificación multilabel.
-
-### Z2 — Notebook de Model
-
-Crear el notebook de Model, usando el script reproducible como referencia, con:
-
-- carga del dataset;
-- separación de variables y etiquetas;
-- entrenamiento del baseline;
-- entrenamiento de al menos otro algoritmo;
-- resultados reproducibles;
-- guardado del modelo seleccionado.
-
-El notebook debe poder reproducir el artefacto que usa la CLI.
+`notebooks/04_model.ipynb` carga el dataset, entrena y compara cuatro modelos (validación y
+validación cruzada agrupada por archivo, sin tocar `test`) y comprueba que reproduce el artefacto
+de la CLI. No guarda ningún modelo: `models/` solo cambia al decidir el modelo final (Z4).
 
 ### Z3 — Partición y ajuste de hiperparámetros
 
-La comparación ya separa validación y prueba, pero la partición actual tiene una
-limitación que debe corregirse: `API3:2023` no aparece en train. Por tanto, se debe
-reconstruir una partición por grupos que garantice representación de las nueve
-categorías en entrenamiento y registrar:
+`API3:2023` no tiene ejemplos en train, y tampoco se arregla repartiendo de nuevo: el dataset v0
+tiene **un solo** fragmento de API3, así que ninguna partición lo pone en train y a la vez lo
+evalúa. Hacen falta más ejemplos (casos controlados, tarea A7). Con la partición definitiva (A9),
+registrar:
 
 - parámetros evaluados;
 - estrategia de validación;
@@ -235,8 +230,7 @@ categorías cubiertas por el modelo.
 
 ## 8. Entregables que aún faltan
 
-- Notebook de Model versionado.
-- Repartición por grupos que incluya API3 en entrenamiento.
+- Más ejemplos de API3 (casos controlados, A7) y partición definitiva (A9).
 - Ajuste de hiperparámetros con la nueva partición.
 - Justificación formal de la selección del modelo.
 - Calibración o explicación más rigurosa de la confianza del SVM.

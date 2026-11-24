@@ -22,10 +22,15 @@ Desde cualquier directorio, ejecuta un análisis:
 vulnminer scan . --standards owasp2025,api2023 --format json,html --output ./reportes
 ```
 
-La orden descubre archivos Python, JavaScript/TypeScript y configuraciones soportadas, reutiliza la misma
-fragmentación del dataset y genera `reportes/reporte.json`. En esta primera versión los fragmentos se reportan
-como evidencia de prueba con estado `pendiente de revisión`; la predicción real se conectará cuando exista el
-modelo serializado del equipo de Model.
+La orden descubre los microservicios (una carpeta con `Dockerfile`, `package.json`, `requirements.txt`..., o
+`services/<nombre>`) y sus archivos Python, JavaScript/TypeScript, Dockerfile y docker-compose, divide cada archivo con
+la misma fragmentación del dataset, aplica el modelo serializado de `models/` (sin reentrenar) y escribe
+`reportes/reporte.json` y `reportes/reporte.html`. En consola imprime un resumen con los hallazgos más severos
+(`--max-console` cambia cuántos; el reporte los trae todos). Cada hallazgo es **potencial**: queda como
+`pendiente de revisión` y la severidad es una priorización por categoría, no un CVSS.
+
+Las dependencias (`requirements.txt`, `package.json`) y los `openapi.yml` se descubren y se cuentan, pero **no se
+clasifican**: el dataset de entrenamiento no tiene ejemplos de ese tipo.
 
 ## Estructura
 

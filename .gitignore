@@ -6,6 +6,15 @@ __pycache__/
 venv/
 .pytest_cache/
 
+# Empaquetado (pip install -e .)
+build/
+dist/
+
+# Salida por defecto de `vulnminer scan` (reportes/reporte.json y .html). Para guardar un ejemplo en git,
+# cópialo con otro nombre.
+reportes/reporte.json
+reportes/reporte.html
+
 # Jupyter
 .ipynb_checkpoints/
 

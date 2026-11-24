@@ -61,10 +61,17 @@ scripts versionados y no manualmente.
 
 ### 3.4 Model
 
-El baseline actual combina `TfidfVectorizer` con `OneVsRestClassifier` y regresión
-logística balanceada. Se serializa en `models/vulnminer_baseline.joblib` y la CLI lo
-carga sin reentrenar. El artefacto fue entrenado con 619 registros y las nueve
-categorías evaluadas: A01, A02, A04, A05, A07, API2, API3, API7 y API8.
+El modelo que usa la CLI combina `TfidfVectorizer` con `OneVsRestClassifier` y un SVM
+lineal (`LinearSVC`) balanceado, versión `0.2.0-evaluado`. Se serializa en
+`models/vulnminer_baseline.joblib` y la CLI lo carga sin reentrenar. Se entrenó con
+522 registros (entrenamiento + validación; la partición de prueba no participa) y las nueve
+categorías evaluadas: A01, A02, A04, A05, A07, API2, API3, API7 y API8. Lo seleccionó
+`scripts/evaluar_modelos.py` por mayor F1 macro en validación frente a la regresión logística, que fue
+el punto de partida (baseline `0.1.0`, entrenado con los 619 registros).
+Los algoritmos, sus hiperparámetros y la comparación están en `docs/model_algoritmos.md` y en
+`notebooks/04_model.ipynb`. **Limitaciones ya conocidas:** API3 tiene un solo ejemplo en todo el
+dataset (no se puede entrenar ni evaluar), el código no vulnerable casi no se reconoce y A07/API2 no
+generalizan a archivos nuevos.
 
 **Pendiente de anexar:** comparación con otros algoritmos, ajuste de hiperparámetros,
 selección experimental y métricas de Zaith.
