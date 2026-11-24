@@ -1,10 +1,31 @@
-"""Carga y ejecuta el modelo baseline serializado."""
+"""Carga y ejecuta el modelo serializado (el que guarda `scripts/evaluar_modelos.py`)."""
 from __future__ import annotations
 
 from pathlib import Path
 
 import joblib
 import numpy as np
+
+
+def puntuar(pipeline, textos) -> np.ndarray:
+    """Puntuación en [0, 1] por categoría (una fila por texto). `>= umbral` es «categoría asignada».
+
+    Con `predict_proba` es la probabilidad. Sin ella (LinearSVC) es la sigmoide del margen: una confianza
+    aproximada, no una probabilidad calibrada; `>= 0,5` equivale a «margen >= 0».
+
+    Una categoría que no tuvo **ningún** ejemplo positivo al entrenar queda en OneVsRest como predictor constante
+    con margen 0, y `sigmoide(0) = 0,5` la daría como positiva en TODOS los fragmentos. Se le da su puntuación
+    constante real (0). Con `predict_proba` esto ya sale bien (probabilidad 0).
+    """
+    if hasattr(pipeline, "predict_proba"):
+        return np.asarray(pipeline.predict_proba(textos))
+    margenes = np.asarray(pipeline.decision_function(textos), dtype=float)
+    puntos = 1 / (1 + np.exp(-np.clip(margenes, -500, 500)))
+    final = pipeline.steps[-1][1] if hasattr(pipeline, "steps") else pipeline
+    for i, estimador in enumerate(getattr(final, "estimators_", [])):
+        if type(estimador).__name__ == "_ConstantPredictor":
+            puntos[:, i] = float(np.ravel(estimador.y_)[0])
+    return puntos
 
 
 class Predictor:
@@ -16,13 +37,7 @@ class Predictor:
         self.umbral = umbral
 
     def predecir(self, codigo: str) -> tuple[list[str], float]:
-        if hasattr(self.pipeline, "predict_proba"):
-            probabilidades = self.pipeline.predict_proba([codigo])[0]
-        else:
-            # LinearSVC no expone probabilidades; se transforma su margen a una
-            # escala [0, 1] solo para reportar una confianza aproximada.
-            margen = self.pipeline.decision_function([codigo])[0]
-            probabilidades = 1 / (1 + np.exp(-np.asarray(margen)))
+        probabilidades = puntuar(self.pipeline, [codigo])[0]
         etiquetas = [
             clase for clase, probabilidad in zip(self.binarizador.classes_, probabilidades)
             if probabilidad >= self.umbral

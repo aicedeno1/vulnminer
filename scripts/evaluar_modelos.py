@@ -23,6 +23,9 @@ from sklearn.preprocessing import MultiLabelBinarizer
 from sklearn.svm import LinearSVC
 
 RAIZ = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RAIZ / "src"))
+from vulnminer.predictor import puntuar  # noqa: E402  (la misma regla que usa la CLI)
+
 CSV = RAIZ / "data" / "processed" / "dataset_v0.csv"
 JSON_SALIDA = RAIZ / "docs" / "informe" / "evaluacion_modelos.json"
 MD_SALIDA = RAIZ / "docs" / "informe" / "evaluacion_modelos.md"
@@ -52,11 +55,13 @@ def modelo(nombre: str) -> Pipeline:
     ])
 
 
-def predicciones(pipeline: Pipeline, textos: pd.Series, nombre: str) -> tuple:
-    if nombre == "logistic_regression":
-        probabilidades = pipeline.predict_proba(textos)
-        return (probabilidades >= 0.5).astype(int)
-    return (pipeline.decision_function(textos) >= 0).astype(int)
+def predicciones(pipeline: Pipeline, textos: pd.Series) -> tuple:
+    """Misma decisión que la CLI (umbral 0,5 sobre `puntuar`).
+
+    Antes el SVM decidía con `decision_function >= 0` directo: una categoría sin positivos en `train` (API3) queda
+    como predictor constante con margen 0 y se asignaba a TODOS los fragmentos, lo que hundía su precisión.
+    """
+    return (puntuar(pipeline, textos) >= 0.5).astype(int)
 
 
 def medir(real, pred, binarizador: MultiLabelBinarizer) -> dict:
@@ -96,6 +101,9 @@ def evaluar(csv: Path = CSV, guardar: bool = True) -> dict:
                                "grupos": datos["grupo_particion"].nunique()},
                   "categorias": list(binarizador.classes_), "modelos": {}}
     conjuntos = {p: datos[datos["particion_v0"] == p] for p in ("train", "val", "test")}
+    y_train = binarizador.transform(conjuntos["train"].apply(etiquetas, axis=1).tolist())
+    resultados["dataset"]["ejemplos_train_por_categoria"] = {
+        categoria: int(n) for categoria, n in zip(binarizador.classes_, y_train.sum(axis=0))}
     for nombre in ("logistic_regression", "linear_svm"):
         pipeline = modelo(nombre)
         train = conjuntos["train"]
@@ -104,7 +112,7 @@ def evaluar(csv: Path = CSV, guardar: bool = True) -> dict:
         for nombre_particion in ("val", "test"):
             conjunto = conjuntos[nombre_particion]
             reales = binarizador.transform(conjunto.apply(etiquetas, axis=1).tolist())
-            predichas = predicciones(pipeline, conjunto["codigo"], nombre)
+            predichas = predicciones(pipeline, conjunto["codigo"])
             por_particion[nombre_particion] = medir(reales, predichas, binarizador)
         resultados["modelos"][nombre] = por_particion
 
@@ -117,7 +125,7 @@ def evaluar(csv: Path = CSV, guardar: bool = True) -> dict:
         joblib.dump({"pipeline": final, "binarizador": binarizador, "version": "0.2.0-evaluado",
                      "columnas_entrada": ["codigo"], "categorias": list(binarizador.classes_),
                      "registros_entrenamiento": len(combinado), "modelo": mejor}, MODELO_SALIDA)
-        resultados["artefacto_final"] = {"ruta": str(MODELO_SALIDA), "registros": len(combinado)}
+        resultados["artefacto_final"] = {"ruta": MODELO_SALIDA.relative_to(RAIZ).as_posix(), "registros": len(combinado)}
     return resultados
 
 
@@ -134,9 +142,14 @@ def markdown(resultados: dict) -> str:
             lineas.append(f"| {nombre} | {particion} | {m['precision_micro']:.4f} | {m['recall_micro']:.4f} | "
                           f"{m['f1_micro']:.4f} | {m['f1_macro']:.4f} |")
     lineas += ["", "Las métricas de prueba se muestran solo después de seleccionar por validación.",
-               "El artefacto final se reentrena con train + validación; test no participa en el ajuste.",
-               "La partición usada no contiene ejemplos de API3:2023 en train; su desempeño no puede estimarse "
-               "de forma válida hasta corregir la partición."]
+               "El artefacto final se reentrena con train + validación; test no participa en el ajuste."]
+    sin_train = [c for c, n in resultados["dataset"]["ejemplos_train_por_categoria"].items() if n == 0]
+    if sin_train:
+        lineas += ["", f"Categorías sin ejemplos en train: {', '.join(sin_train)}. Reciben puntuación 0 "
+                   "(`vulnminer.predictor.puntuar`) y su desempeño no puede estimarse con esta partición; si tienen muy "
+                   "pocos ejemplos en todo el dataset, ninguna partición lo arregla y hacen falta más datos. "
+                   "Una versión anterior de este informe asignaba esas categorías a todos los fragmentos con "
+                   "`linear_svm`, y su precisión salía artificialmente baja."]
     return "\n".join(lineas) + "\n"
 
 
