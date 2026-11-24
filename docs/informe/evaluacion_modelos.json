@@ -1,0 +1,248 @@
+{
+  "dataset": {
+    "registros": 619,
+    "particiones": {
+      "train": 430,
+      "test": 97,
+      "val": 92
+    },
+    "grupos": 235
+  },
+  "categorias": [
+    "A01:2025",
+    "A02:2025",
+    "A04:2025",
+    "A05:2025",
+    "A07:2025",
+    "API2:2023",
+    "API3:2023",
+    "API7:2023",
+    "API8:2023"
+  ],
+  "modelos": {
+    "logistic_regression": {
+      "val": {
+        "precision_micro": 0.766,
+        "recall_micro": 0.75,
+        "f1_micro": 0.7579,
+        "f1_macro": 0.5833,
+        "por_categoria": {
+          "A01:2025": {
+            "precision": 0.9048,
+            "recall": 0.8261,
+            "f1": 0.8636
+          },
+          "A02:2025": {
+            "precision": 0.4167,
+            "recall": 0.7143,
+            "f1": 0.5263
+          },
+          "A04:2025": {
+            "precision": 0.5,
+            "recall": 0.1,
+            "f1": 0.1667
+          },
+          "A05:2025": {
+            "precision": 0.8857,
+            "recall": 0.8857,
+            "f1": 0.8857
+          },
+          "A07:2025": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6667
+          },
+          "API2:2023": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6667
+          },
+          "API3:2023": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "API7:2023": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1": 0.9474
+          },
+          "API8:2023": {
+            "precision": 0.4167,
+            "recall": 0.7143,
+            "f1": 0.5263
+          }
+        }
+      },
+      "test": {
+        "precision_micro": 0.8558,
+        "recall_micro": 0.9368,
+        "f1_micro": 0.8945,
+        "f1_macro": 0.586,
+        "por_categoria": {
+          "A01:2025": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.8889
+          },
+          "A02:2025": {
+            "precision": 0.6667,
+            "recall": 1.0,
+            "f1": 0.8
+          },
+          "A04:2025": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571
+          },
+          "A05:2025": {
+            "precision": 0.8767,
+            "recall": 0.9846,
+            "f1": 0.9275
+          },
+          "A07:2025": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "API2:2023": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "API3:2023": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "API7:2023": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "API8:2023": {
+            "precision": 0.6667,
+            "recall": 1.0,
+            "f1": 0.8
+          }
+        }
+      }
+    },
+    "linear_svm": {
+      "val": {
+        "precision_micro": 0.3846,
+        "recall_micro": 0.7292,
+        "f1_micro": 0.5036,
+        "f1_macro": 0.6114,
+        "por_categoria": {
+          "A01:2025": {
+            "precision": 0.8947,
+            "recall": 0.7391,
+            "f1": 0.8095
+          },
+          "A02:2025": {
+            "precision": 0.5,
+            "recall": 0.8571,
+            "f1": 0.6316
+          },
+          "A04:2025": {
+            "precision": 1.0,
+            "recall": 0.2,
+            "f1": 0.3333
+          },
+          "A05:2025": {
+            "precision": 0.8182,
+            "recall": 0.7714,
+            "f1": 0.7941
+          },
+          "A07:2025": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6667
+          },
+          "API2:2023": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6667
+          },
+          "API3:2023": {
+            "precision": 0.0109,
+            "recall": 1.0,
+            "f1": 0.0215
+          },
+          "API7:2023": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1": 0.9474
+          },
+          "API8:2023": {
+            "precision": 0.5,
+            "recall": 0.8571,
+            "f1": 0.6316
+          }
+        }
+      },
+      "test": {
+        "precision_micro": 0.44,
+        "recall_micro": 0.9263,
+        "f1_micro": 0.5966,
+        "f1_macro": 0.5759,
+        "por_categoria": {
+          "A01:2025": {
+            "precision": 0.9,
+            "recall": 0.9,
+            "f1": 0.9
+          },
+          "A02:2025": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571
+          },
+          "A04:2025": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571
+          },
+          "A05:2025": {
+            "precision": 0.8732,
+            "recall": 0.9538,
+            "f1": 0.9118
+          },
+          "A07:2025": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "API2:2023": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "API3:2023": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "API7:2023": {
+            "precision": 0.6667,
+            "recall": 1.0,
+            "f1": 0.8
+          },
+          "API8:2023": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571
+          }
+        }
+      }
+    }
+  },
+  "seleccion": {
+    "modelo": "linear_svm",
+    "criterio": "mayor F1 macro en validación"
+  },
+  "artefacto_final": {
+    "ruta": "/home/effy/8vo Semestre/DevSecSW/taller2P/vulnminer/models/vulnminer_baseline.joblib",
+    "registros": 522
+  }
+}

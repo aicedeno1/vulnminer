@@ -40,6 +40,16 @@ class CliBase(unittest.TestCase):
         self.assertIn("A05:2025", html)
         self.assertNotIn("<proyecto>", html)
 
+    def test_modelo_seleccionado_por_evaluacion_sigue_funcionando(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "servicio_a"
+            root.mkdir()
+            (root / "app.py").write_text("def login(user, password):\n    return password\n", encoding="utf-8")
+            args = parser().parse_args(["scan", str(root)])
+            reporte = escanear(args)
+            self.assertGreaterEqual(reporte["fragmentos_analizados"], 1)
+            self.assertEqual(reporte["modelo"], "0.2.0-evaluado")
+
 
 if __name__ == "__main__":
     unittest.main()
