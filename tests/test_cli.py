@@ -17,8 +17,10 @@ class CliBase(unittest.TestCase):
             args = parser().parse_args(["scan", str(root), "--standards", "owasp2025,api2023"])
             reporte = escanear(args)
             self.assertEqual(reporte["archivos_analizados"], 1)
-            self.assertEqual(len(reporte["hallazgos"][0]), 13)
-            self.assertEqual(reporte["hallazgos"][0]["microservicio"], ".")
+            self.assertEqual(reporte["fragmentos_analizados"], 1)
+            self.assertIn("modelo", reporte)
+            for hallazgo in reporte["hallazgos"]:
+                self.assertEqual(len(hallazgo), 13)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""CLI base de vulnminer (S1-S4)."""
+"""CLI de vulnminer."""
 from __future__ import annotations
 
 import argparse
@@ -8,6 +8,9 @@ from pathlib import Path
 from .catalogo import cargar_catalogo, seleccionar_estandares
 from .descubrimiento import descubrir, microservicio_de
 from .fragmentos import fragmentar, quitar_comentarios
+from .predictor import Predictor
+
+MODELO_POR_DEFECTO = Path(__file__).resolve().parents[2] / "models" / "vulnminer_baseline.joblib"
 
 
 def parser() -> argparse.ArgumentParser:
@@ -18,6 +21,9 @@ def parser() -> argparse.ArgumentParser:
     scan.add_argument("--standards", default="owasp2025,api2023")
     scan.add_argument("--format", dest="formatos", default="json")
     scan.add_argument("--output", default="./reportes")
+    scan.add_argument("--model", type=Path, default=MODELO_POR_DEFECTO)
+    scan.add_argument("--threshold", type=float, default=0.5,
+                      help="probabilidad mínima para aceptar una etiqueta (0-1)")
     return p
 
 
@@ -25,7 +31,12 @@ def escanear(args: argparse.Namespace) -> dict:
     raiz = Path(args.ruta).resolve()
     catalogo = cargar_catalogo()
     categorias = seleccionar_estandares(catalogo, {x.strip().lower() for x in args.standards.split(",") if x.strip()})
+    if not 0 <= args.threshold <= 1:
+        raise ValueError("--threshold debe estar entre 0 y 1")
+    predictor = Predictor(args.model, args.threshold)
+    permitidas = {item["id"] for item in categorias}
     hallazgos = []
+    fragmentos_analizados = 0
     archivos = descubrir(raiz)
     for item in archivos:
         texto = item["ruta"].read_text(encoding="utf-8", errors="replace")
@@ -33,7 +44,13 @@ def escanear(args: argparse.Namespace) -> dict:
             codigo = quitar_comentarios(fr.texto, item["lenguaje"])
             if not codigo:
                 continue
-            # S4: evidencia de prueba explícita, sin afirmar una predicción inexistente.
+            fragmentos_analizados += 1
+            etiquetas, confianza = predictor.predecir(codigo)
+            etiquetas = [etiqueta for etiqueta in etiquetas if etiqueta in permitidas]
+            if not etiquetas:
+                continue
+            owasp = sorted(x for x in etiquetas if x.startswith("A"))
+            api = sorted(x for x in etiquetas if x.startswith("API"))
             hallazgos.append({
                 "id": f"{item['relativa']}:{fr.inicio}-{fr.fin}",
                 "microservicio": microservicio_de(item["relativa"]),
@@ -41,17 +58,19 @@ def escanear(args: argparse.Namespace) -> dict:
                 "linea_inicio": fr.inicio,
                 "linea_fin": fr.fin,
                 "lenguaje": item["lenguaje"],
-                "categorias_owasp_2025": [],
-                "categorias_api_2023": [],
+                "categorias_owasp_2025": owasp,
+                "categorias_api_2023": api,
                 "cwe": [],
                 "severidad": "pendiente",
-                "confianza_modelo": None,
+                "confianza_modelo": round(confianza, 4),
                 "evidencia": codigo[:500],
                 "estado_verificacion": "pendiente de revisión",
             })
-    return {"herramienta": "vulnminer", "version": "0.1.0", "raiz": str(raiz),
+    return {"herramienta": "vulnminer", "version": "0.1.0", "modelo": predictor.version,
+            "raiz": str(raiz),
             "estandares": args.standards, "categorias_disponibles": categorias,
-            "archivos_analizados": len(archivos), "hallazgos": hallazgos}
+            "archivos_analizados": len(archivos), "fragmentos_analizados": fragmentos_analizados,
+            "hallazgos": hallazgos}
 
 
 def main() -> int:
@@ -64,7 +83,8 @@ def main() -> int:
             destino = salida / "reporte.json"
             destino.write_text(json.dumps(reporte, ensure_ascii=False, indent=2), encoding="utf-8")
             print(f"Reporte JSON: {destino}")
-        print(f"Archivos analizados: {reporte['archivos_analizados']} | Hallazgos: {len(reporte['hallazgos'])}")
+        print(f"Archivos analizados: {reporte['archivos_analizados']} | "
+              f"Fragmentos: {reporte['fragmentos_analizados']} | Hallazgos: {len(reporte['hallazgos'])}")
     return 0
 
 
