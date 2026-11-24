@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .catalogo import cargar_catalogo, seleccionar_estandares
 from .descubrimiento import LENGUAJES_SIN_MODELO, descubrir, listar_microservicios
-from .fragmentos import fragmentar, quitar_comentarios
+from .fragmentos import fragmentar, lineas_sin_comentarios
 from .hallazgos import completar
 from .predictor import Predictor
 from .reportes import renderizar_html, resumen_consola
@@ -32,36 +32,70 @@ def parser() -> argparse.ArgumentParser:
     return p
 
 
+class SinMicroservicios(Exception):
+    """La ruta no tiene microservicios: no se analiza nada."""
+
+
+def ubicar(predictor, numeradas: list[tuple[int, str]], etiquetas: list[str], inicio: int) -> tuple[int, list[int]]:
+    """Línea del archivo que más pesó en la predicción y las que pesaron al menos la mitad que ella (máx. 3).
+
+    `numeradas` son las líneas con código del fragmento, con su número en el archivo. Si el predictor no sabe
+    explicar (p. ej. un predictor de prueba), se toma la primera línea con código.
+    """
+    if not numeradas:
+        return inicio, [inicio]
+    if not hasattr(predictor, "explicar_lineas"):
+        return numeradas[0][0], [numeradas[0][0]]
+    pesos = predictor.explicar_lineas([texto for _, texto in numeradas], etiquetas)
+    orden = sorted(range(len(numeradas)), key=lambda k: (-pesos[k], k))
+    maximo = pesos[orden[0]]
+    relevantes = [numeradas[k][0] for k in orden if maximo > 0 and pesos[k] >= 0.5 * maximo][:3]
+    return numeradas[orden[0]][0], relevantes or [numeradas[orden[0]][0]]
+
+
 def escanear(args: argparse.Namespace) -> dict:
     raiz = Path(args.ruta).resolve()
     catalogo = cargar_catalogo()
     categorias = seleccionar_estandares(catalogo, {x.strip().lower() for x in args.standards.split(",") if x.strip()})
     if not 0 <= args.threshold <= 1:
         raise ValueError("--threshold debe estar entre 0 y 1")
+    archivos = descubrir(raiz)
+    servicios = listar_microservicios(archivos)
+    if not servicios:
+        raise SinMicroservicios(raiz)
     predictor = Predictor(args.model, args.threshold)
     permitidas = {item["id"] for item in categorias}
     hallazgos = []
     fragmentos_analizados = 0
-    archivos = descubrir(raiz)
+    de_servicios = [a for a in archivos if a["microservicio"]]
     # Dependencias y OpenAPI se cuentan pero no se clasifican: el modelo no vio ese tipo de archivos al entrenar.
-    clasificables = [a for a in archivos if a["lenguaje"] not in LENGUAJES_SIN_MODELO]
+    clasificables = [a for a in de_servicios if a["lenguaje"] not in LENGUAJES_SIN_MODELO]
     for item in clasificables:
         texto = item["ruta"].read_text(encoding="utf-8", errors="replace")
         for fr in fragmentar(texto, item["lenguaje"]):
-            codigo = quitar_comentarios(fr.texto, item["lenguaje"])
-            if not codigo:
+            originales = fr.texto.split("\n")
+            limpias = lineas_sin_comentarios(fr.texto, item["lenguaje"])
+            numeradas = [(fr.inicio + k, linea) for k, linea in enumerate(limpias) if linea.strip()]
+            if len(limpias) != len(originales) and numeradas:  # no debería pasar: sin correspondencia de líneas,
+                numeradas = [(fr.inicio, "\n".join(linea for _, linea in numeradas))]  # todo a la 1.ª línea
+            if not numeradas:
                 continue
+            codigo = "\n".join(linea for _, linea in numeradas)  # igual que quitar_comentarios(fr.texto)
             fragmentos_analizados += 1
             etiquetas, confianza = predictor.predecir(codigo)
             etiquetas = [etiqueta for etiqueta in etiquetas if etiqueta in permitidas]
             if not etiquetas:
                 continue
+            linea, relevantes = ubicar(predictor, numeradas, etiquetas, fr.inicio)
             owasp = sorted(x for x in etiquetas if x.startswith("A") and not x.startswith("API"))
             api = sorted(x for x in etiquetas if x.startswith("API"))
             hallazgo = {
                 "id": f"{item['relativa']}:{fr.inicio}-{fr.fin}",
                 "microservicio": item["microservicio"],
                 "archivo": item["relativa"],
+                "linea": linea,
+                "linea_codigo": originales[linea - fr.inicio].strip(),
+                "lineas_relevantes": relevantes,
                 "linea_inicio": fr.inicio,
                 "linea_fin": fr.fin,
                 "lenguaje": item["lenguaje"],
@@ -70,7 +104,8 @@ def escanear(args: argparse.Namespace) -> dict:
                 "cwe": [],
                 "severidad": "pendiente",
                 "confianza_modelo": round(confianza, 4),
-                "evidencia": codigo[:500],
+                "evidencia": "\n".join(f"{n}: {originales[n - fr.inicio].strip()}" for n in relevantes),
+                "fragmento": fr.texto,
                 "estado_verificacion": "pendiente de revisión",
             }
             completar(hallazgo, etiquetas, catalogo)
@@ -78,8 +113,9 @@ def escanear(args: argparse.Namespace) -> dict:
     return {"herramienta": "vulnminer", "version": "0.1.0", "modelo": predictor.version,
             "raiz": str(raiz), "proyecto": raiz.name,
             "estandares": args.standards, "categorias_disponibles": categorias,
-            "microservicios": listar_microservicios(archivos),
-            "archivos_analizados": len(clasificables), "archivos_sin_modelo": len(archivos) - len(clasificables),
+            "microservicios": servicios,
+            "archivos_analizados": len(clasificables), "archivos_sin_modelo": len(de_servicios) - len(clasificables),
+            "archivos_fuera_de_microservicios": len(archivos) - len(de_servicios),
             "fragmentos_analizados": fragmentos_analizados,
             "hallazgos": hallazgos}
 
@@ -89,7 +125,15 @@ def main() -> int:
         sys.stdout.reconfigure(errors="replace")   # una consola con otra codificación no debe romper el resumen
     args = parser().parse_args()
     if args.comando == "scan":
-        reporte = escanear(args)
+        try:
+            reporte = escanear(args)
+        except SinMicroservicios as error:
+            print(f"vulnminer: no se encontraron microservicios en {error.args[0]}.\n"
+                  "Un microservicio es una subcarpeta con Dockerfile, package.json, requirements.txt, "
+                  "pyproject.toml..., una carpeta que un docker-compose construye (build/context) o una carpeta "
+                  "dentro de services/ o apps/.\nEjecuta vulnminer desde la raíz del proyecto de microservicios.",
+                  file=sys.stderr)
+            return 2
         salida = Path(args.output)
         salida.mkdir(parents=True, exist_ok=True)
         formatos = {f.strip().lower() for f in args.formatos.split(",")}

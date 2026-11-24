@@ -1,12 +1,27 @@
-"""Descubrimiento estático y seguro de microservicios y archivos analizables."""
+"""Descubrimiento estático y seguro de microservicios y archivos analizables.
+
+Solo se analizan los archivos que pertenecen a un microservicio. Un microservicio es una SUBCARPETA del proyecto
+(nunca la raíz) que cumple al menos una de estas condiciones:
+
+1. tiene un marcador de servicio (Dockerfile, package.json, requirements.txt, pyproject.toml...);
+2. un docker-compose del proyecto la usa como `build` o `context`;
+3. cuelga directamente de una carpeta contenedora (`services/<nombre>`, `apps/<nombre>`...).
+
+Los Dockerfile y docker-compose sueltos en la raíz describen el despliegue de los servicios y se analizan como
+`RAIZ_SERVICIO`. El resto de archivos (scripts, pruebas, el código de una herramienta que no está organizada en
+servicios, como el propio repositorio de vulnminer) quedan fuera del análisis y solo se cuentan.
+"""
 from __future__ import annotations
 
+import os
+import re
 from pathlib import Path
 
 EXTENSIONES = {".py": "python", ".js": "javascript", ".jsx": "javascript",
                ".mjs": "javascript", ".ts": "typescript", ".tsx": "typescript"}
 CONFIGURACIONES = {"dockerfile": "dockerfile", "docker-compose.yml": "docker-compose",
-                   "docker-compose.yaml": "docker-compose", "openapi.yml": "openapi",
+                   "docker-compose.yaml": "docker-compose", "compose.yml": "docker-compose",
+                   "compose.yaml": "docker-compose", "openapi.yml": "openapi",
                    "openapi.yaml": "openapi", "requirements.txt": "dependencias",
                    "package.json": "dependencias"}
 # Se descubren y se cuentan, pero NO se mandan al modelo: en el dataset de entrenamiento no hay ningún fragmento de
@@ -15,12 +30,16 @@ CONFIGURACIONES = {"dockerfile": "dockerfile", "docker-compose.yml": "docker-com
 LENGUAJES_SIN_MODELO = {"openapi", "dependencias"}
 IGNORAR = {".git", ".venv", "venv", "node_modules", "__pycache__", "dist", "build"}
 
-# Un archivo de esta lista en una carpeta indica que esa carpeta es la raíz de un servicio.
+# Un archivo de esta lista en una subcarpeta indica que esa carpeta es la raíz de un servicio.
 MARCADORES = {"dockerfile", "package.json", "requirements.txt", "pyproject.toml", "setup.py", "pom.xml",
               "build.gradle", "go.mod"}
 # Carpetas que suelen agrupar varios servicios: `services/user-service/...` es el servicio «services/user-service».
 CONTENEDORES = {"services", "microservices", "servicios", "apps", "packages"}
-RAIZ_SERVICIO = "(raíz)"  # archivos sueltos en la raíz del proyecto (docker-compose.yml, etc.)
+RAIZ_SERVICIO = "(raíz)"  # Dockerfile y docker-compose sueltos en la raíz del proyecto
+LENGUAJES_DE_RAIZ = {"dockerfile", "docker-compose"}  # lo único de la raíz que se analiza
+COMPOSE = {"docker-compose.yml", "docker-compose.yaml", "compose.yml", "compose.yaml"}
+# `build: ./user-service` o, en forma larga, `context: ./user-service` (no se ejecuta ni se importa nada).
+_RE_CONTEXTO = re.compile(r"^[ \t]*(?:build|context)[ \t]*:[ \t]*['\"]?([^'\"\s#{}]+)", re.M)
 
 
 def detectar_raiz(ruta: Path) -> Path:
@@ -28,51 +47,79 @@ def detectar_raiz(ruta: Path) -> Path:
     return ruta if ruta.is_dir() else ruta.parent
 
 
+def _contextos_compose(raiz: Path, composes: list[Path]) -> set[tuple[str, ...]]:
+    """Carpetas que los docker-compose del proyecto construyen como servicios (relativas a la raíz)."""
+    carpetas: set[tuple[str, ...]] = set()
+    for compose in composes:
+        try:
+            texto = compose.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        for valor in _RE_CONTEXTO.findall(texto):
+            if "://" in valor or valor.startswith("$"):  # contextos remotos o con variables: no se resuelven
+                continue
+            destino = Path(os.path.normpath(compose.parent / valor))
+            try:
+                partes = destino.relative_to(raiz).parts
+            except ValueError:  # fuera del proyecto
+                continue
+            if partes and not any(parte in IGNORAR for parte in partes):
+                carpetas.add(partes)
+    return carpetas
+
+
 def descubrir(ruta: Path) -> list[dict]:
-    """Archivos analizables del proyecto. Cada uno trae `ruta`, `relativa` (con «/»), `lenguaje` y `microservicio`."""
+    """Archivos del proyecto. Cada uno trae `ruta`, `relativa` (con «/»), `lenguaje` y `microservicio`.
+
+    `microservicio` es None en los archivos que no pertenecen a ningún microservicio: se cuentan pero no se
+    analizan.
+    """
     raiz = detectar_raiz(ruta)
     archivos: list[dict] = []
-    con_marcador: set[tuple[str, ...]] = set()
-    for archivo in sorted(raiz.rglob("*")):
-        if not archivo.is_file():
-            continue
-        partes = archivo.relative_to(raiz).parts
-        if any(parte in IGNORAR for parte in partes):
-            continue
-        nombre = archivo.name.lower()
-        if nombre in MARCADORES:
-            con_marcador.add(partes[:-1])
-        lenguaje = EXTENSIONES.get(archivo.suffix.lower()) or CONFIGURACIONES.get(nombre)
-        if lenguaje:
-            archivos.append({"ruta": archivo, "relativa": "/".join(partes), "lenguaje": lenguaje})
+    servicios: set[tuple[str, ...]] = set()
+    composes: list[Path] = []
+    for carpeta, subcarpetas, nombres in os.walk(raiz):
+        subcarpetas[:] = sorted(d for d in subcarpetas if d not in IGNORAR)  # no se recorre node_modules, .git...
+        base = Path(carpeta)
+        partes_carpeta = base.relative_to(raiz).parts
+        for nombre_archivo in sorted(nombres):
+            archivo = base / nombre_archivo
+            if not archivo.is_file():
+                continue
+            nombre = nombre_archivo.lower()
+            if nombre in MARCADORES and partes_carpeta:
+                servicios.add(partes_carpeta)
+            if len(partes_carpeta) >= 2 and partes_carpeta[0].lower() in CONTENEDORES:
+                servicios.add(partes_carpeta[:2])
+            if nombre in COMPOSE:
+                composes.append(archivo)
+            lenguaje = EXTENSIONES.get(archivo.suffix.lower()) or CONFIGURACIONES.get(nombre)
+            if lenguaje:
+                archivos.append({"ruta": archivo, "relativa": "/".join(partes_carpeta + (nombre_archivo,)),
+                                 "lenguaje": lenguaje})
+    servicios |= _contextos_compose(raiz, composes)
     for item in archivos:
-        item["microservicio"] = microservicio_de(item["relativa"], con_marcador, raiz.name)
+        item["microservicio"] = microservicio_de(item["relativa"], servicios, item["lenguaje"])
+    archivos.sort(key=lambda a: a["relativa"])
     return archivos
 
 
-def microservicio_de(relativa: str, con_marcador=frozenset(), nombre_raiz: str = ".") -> str:
-    """Nombre del microservicio al que pertenece un archivo.
+def microservicio_de(relativa: str, servicios=frozenset(), lenguaje: str | None = None) -> str | None:
+    """Microservicio al que pertenece un archivo, o None si no pertenece a ninguno.
 
-    1. La carpeta más profunda que lo contiene y tiene un marcador (Dockerfile, package.json, requirements.txt...).
-    2. Si solo la raíz tiene marcador, todo el proyecto es un único servicio (se llama como la carpeta del proyecto).
-    3. Si cuelga de una carpeta contenedora (`services/`, `apps/`...): `contenedor/nombre`.
-    4. Si no, la carpeta de primer nivel; los archivos sueltos de la raíz son `RAIZ_SERVICIO`.
+    1. La carpeta de servicio más profunda que lo contiene (`servicios`, ver `descubrir`).
+    2. Un Dockerfile o docker-compose suelto en la raíz es `RAIZ_SERVICIO` (el despliegue de los servicios).
+    3. Cualquier otro archivo queda fuera.
     """
     carpetas = tuple(relativa.split("/")[:-1])
-    en_subcarpetas = {m for m in con_marcador if m}
     for n in range(len(carpetas), 0, -1):
-        if carpetas[:n] in en_subcarpetas:
+        if carpetas[:n] in servicios:
             return "/".join(carpetas[:n])
-    if not en_subcarpetas and () in con_marcador:
-        return nombre_raiz or "."
-    if len(carpetas) >= 2 and carpetas[0].lower() in CONTENEDORES:
-        return "/".join(carpetas[:2])
-    return carpetas[0] if carpetas else RAIZ_SERVICIO
+    if not carpetas and lenguaje in LENGUAJES_DE_RAIZ:
+        return RAIZ_SERVICIO
+    return None
 
 
 def listar_microservicios(archivos: list[dict]) -> list[str]:
-    """Microservicios distintos. Los archivos sueltos de la raíz solo cuentan como servicio si no hay otro."""
-    servicios = sorted({a["microservicio"] for a in archivos})
-    if len(servicios) > 1 and RAIZ_SERVICIO in servicios:
-        servicios.remove(RAIZ_SERVICIO)
-    return servicios
+    """Microservicios distintos. Ni los archivos de la raíz ni los que quedan fuera cuentan como servicio."""
+    return sorted({a["microservicio"] for a in archivos if a.get("microservicio")} - {RAIZ_SERVICIO})

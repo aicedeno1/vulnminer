@@ -8,11 +8,12 @@ from vulnminer.descubrimiento import (LENGUAJES_SIN_MODELO, RAIZ_SERVICIO, descu
                                       microservicio_de)
 
 
-def crear(raiz: Path, archivos: list[str]) -> None:
-    for ruta in archivos:
+def crear(raiz: Path, archivos) -> None:
+    contenidos = archivos if isinstance(archivos, dict) else {ruta: "x = 1\n" for ruta in archivos}
+    for ruta, texto in contenidos.items():
         destino = raiz / ruta
         destino.parent.mkdir(parents=True, exist_ok=True)
-        destino.write_text("x = 1\n", encoding="utf-8")
+        destino.write_text(texto, encoding="utf-8")
 
 
 def por_archivo(archivos: list[dict]) -> dict:
@@ -25,7 +26,7 @@ class Microservicios(unittest.TestCase):
             raiz = Path(tmp) / "tienda"
             crear(raiz, ["services/user-service/requirements.txt", "services/user-service/src/app.py",
                          "services/product-service/package.json", "services/product-service/server.js",
-                         "gateway/index.js", "docker-compose.yml"])
+                         "gateway/package.json", "gateway/index.js", "docker-compose.yml"])
             servicios = por_archivo(descubrir(raiz))
             self.assertEqual(servicios["services/user-service/src/app.py"], "services/user-service")
             self.assertEqual(servicios["services/product-service/server.js"], "services/product-service")
@@ -40,33 +41,61 @@ class Microservicios(unittest.TestCase):
             crear(raiz, ["services/auth/app.py", "services/catalog/main.js"])
             self.assertEqual(listar_microservicios(descubrir(raiz)), ["services/auth", "services/catalog"])
 
-    def test_carpetas_de_primer_nivel_sin_marcadores(self):
+    def test_carpetas_que_construye_el_docker_compose(self):
         with tempfile.TemporaryDirectory() as tmp:
             raiz = Path(tmp) / "tienda"
-            crear(raiz, ["auth_service/app.py", "auth_service/models/user.py", "catalog_service/utils.py"])
+            crear(raiz, {"docker-compose.yml": ("services:\n  gateway:\n    build: ./api-gateway\n"
+                                                "  orders:\n    build:\n      context: \"./order-service\"\n"
+                                                "      dockerfile: Dockerfile.dev\n"
+                                                "  db:\n    image: postgres\n"),
+                         "api-gateway/index.js": "x = 1\n", "order-service/app/main.py": "x = 1\n",
+                         "docs/ejemplo.py": "x = 1\n"})
             servicios = por_archivo(descubrir(raiz))
-            self.assertEqual(set(servicios.values()), {"auth_service", "catalog_service"})
+            self.assertEqual(servicios["api-gateway/index.js"], "api-gateway")
+            self.assertEqual(servicios["order-service/app/main.py"], "order-service")
+            self.assertIsNone(servicios["docs/ejemplo.py"])
+            self.assertEqual(listar_microservicios(descubrir(raiz)), ["api-gateway", "order-service"])
 
-    def test_proyecto_de_un_solo_servicio_con_marcador_en_la_raiz(self):
+    def test_la_raiz_nunca_es_un_microservicio(self):
+        # Como el propio repositorio de vulnminer: marcadores en la raíz y código suelto en scripts/, src/, tests/.
         with tempfile.TemporaryDirectory() as tmp:
-            raiz = Path(tmp) / "mi-api"
-            crear(raiz, ["requirements.txt", "app.py", "src/util.py", "src/db/conexion.py"])
-            self.assertEqual(set(por_archivo(descubrir(raiz)).values()), {"mi-api"})
+            raiz = Path(tmp) / "vulnminer"
+            crear(raiz, ["requirements.txt", "pyproject.toml", "scripts/inventario.py", "src/vulnminer/cli.py",
+                         "tests/test_cli.py", "setup_local.py"])
+            archivos = descubrir(raiz)
+            self.assertEqual(listar_microservicios(archivos), [])
+            self.assertTrue(all(a["microservicio"] is None for a in archivos))
 
-    def test_un_marcador_en_node_modules_no_crea_un_servicio(self):
+    def test_carpetas_sin_marcador_no_son_microservicios(self):
         with tempfile.TemporaryDirectory() as tmp:
             raiz = Path(tmp) / "tienda"
-            crear(raiz, ["api/server.js", "node_modules/lib/package.json", "node_modules/lib/index.js"])
-            self.assertEqual(set(por_archivo(descubrir(raiz)).values()), {"api"})
+            crear(raiz, ["auth_service/requirements.txt", "auth_service/app.py", "scripts/migrar.py"])
+            servicios = por_archivo(descubrir(raiz))
+            self.assertEqual(servicios["auth_service/app.py"], "auth_service")
+            self.assertIsNone(servicios["scripts/migrar.py"])
 
-    def test_archivos_sueltos_de_la_raiz_no_inflan_el_conteo(self):
-        archivos = [{"microservicio": RAIZ_SERVICIO}, {"microservicio": "a"}, {"microservicio": "b"}]
+    def test_node_modules_no_se_recorre(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp) / "tienda"
+            crear(raiz, ["api/package.json", "api/server.js", "node_modules/lib/package.json",
+                         "node_modules/lib/index.js", "api/node_modules/dep/index.js"])
+            archivos = descubrir(raiz)
+            self.assertEqual(listar_microservicios(archivos), ["api"])
+            self.assertFalse(any("node_modules" in a["relativa"] for a in archivos))
+
+    def test_la_raiz_y_lo_que_queda_fuera_no_inflan_el_conteo(self):
+        archivos = [{"microservicio": RAIZ_SERVICIO}, {"microservicio": "a"}, {"microservicio": "b"},
+                    {"microservicio": None}]
         self.assertEqual(listar_microservicios(archivos), ["a", "b"])
-        self.assertEqual(listar_microservicios([{"microservicio": RAIZ_SERVICIO}]), [RAIZ_SERVICIO])
+        self.assertEqual(listar_microservicios([{"microservicio": RAIZ_SERVICIO}]), [])
 
-    def test_microservicio_de_sin_marcadores_usa_la_carpeta_de_primer_nivel(self):
-        self.assertEqual(microservicio_de("api/app.py"), "api")
-        self.assertEqual(microservicio_de("app.py"), RAIZ_SERVICIO)
+    def test_microservicio_de(self):
+        self.assertEqual(microservicio_de("api/src/app.py", {("api",)}), "api")
+        self.assertEqual(microservicio_de("api/front/x.js", {("api",), ("api", "front")}), "api/front")
+        self.assertIsNone(microservicio_de("scripts/x.py", {("api",)}))
+        self.assertEqual(microservicio_de("docker-compose.yml", set(), "docker-compose"), RAIZ_SERVICIO)
+        self.assertEqual(microservicio_de("Dockerfile", set(), "dockerfile"), RAIZ_SERVICIO)
+        self.assertIsNone(microservicio_de("setup.py", set(), "python"))
 
 
 class Archivos(unittest.TestCase):

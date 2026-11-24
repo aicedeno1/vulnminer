@@ -1,20 +1,24 @@
+import contextlib
+import io
 import json
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from vulnminer.__main__ import escanear, parser
+from vulnminer.__main__ import SinMicroservicios, escanear, main, parser
 from vulnminer.reportes import renderizar_html
 
 
 class CliBase(unittest.TestCase):
     def test_descubre_y_emite_los_13_campos(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp) / "servicio_a"
-            root.mkdir()
-            (root / "app.py").write_text("def health():\n    return 'ok'\n", encoding="utf-8")
+            root = Path(tmp) / "proyecto"
+            (root / "servicio_a").mkdir(parents=True)
+            (root / "servicio_a" / "requirements.txt").write_text("flask\n", encoding="utf-8")
+            (root / "servicio_a" / "app.py").write_text("def health():\n    return 'ok'\n", encoding="utf-8")
             args = parser().parse_args(["scan", str(root), "--standards", "owasp2025,api2023"])
             reporte = escanear(args)
             self.assertEqual(reporte["archivos_analizados"], 1)
@@ -42,13 +46,29 @@ class CliBase(unittest.TestCase):
 
     def test_modelo_seleccionado_por_evaluacion_sigue_funcionando(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp) / "servicio_a"
-            root.mkdir()
-            (root / "app.py").write_text("def login(user, password):\n    return password\n", encoding="utf-8")
+            root = Path(tmp) / "proyecto"
+            (root / "services" / "servicio_a").mkdir(parents=True)
+            (root / "services" / "servicio_a" / "app.py").write_text("def login(user, password):\n    return password\n",
+                                                                     encoding="utf-8")
             args = parser().parse_args(["scan", str(root)])
             reporte = escanear(args)
             self.assertGreaterEqual(reporte["fragmentos_analizados"], 1)
             self.assertEqual(reporte["modelo"], "0.2.0-evaluado")
+
+    def test_sin_microservicios_no_analiza_y_lo_dice(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "herramienta"
+            (root / "scripts").mkdir(parents=True)
+            (root / "requirements.txt").write_text("pandas\n", encoding="utf-8")
+            (root / "scripts" / "x.py").write_text("import os\nos.system('ls ' + x)\n", encoding="utf-8")
+            with self.assertRaises(SinMicroservicios):
+                escanear(parser().parse_args(["scan", str(root)]))
+            error = io.StringIO()
+            with mock.patch.object(sys, "argv", ["vulnminer", "scan", str(root), "--output", str(Path(tmp) / "r")]), \
+                    contextlib.redirect_stderr(error):
+                self.assertEqual(main(), 2)
+            self.assertIn("no se encontraron microservicios", error.getvalue())
+            self.assertFalse((Path(tmp) / "r").exists())
 
 
 if __name__ == "__main__":

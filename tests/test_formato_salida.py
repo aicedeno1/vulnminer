@@ -80,8 +80,9 @@ class Hallazgo(unittest.TestCase):
 
     def test_las_dependencias_no_se_mandan_al_modelo(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch("vulnminer.__main__.Predictor", FalsoPredictor):
-            raiz = proyecto(Path(tmp) / "tienda", {"requirements.txt": "flask\n", "package.json": "{}\n",
-                                                   "openapi.yml": "openapi: 3.0.0\n"})
+            raiz = proyecto(Path(tmp) / "tienda", {"services/api/requirements.txt": "flask\n",
+                                                   "services/api/package.json": "{}\n",
+                                                   "services/api/openapi.yml": "openapi: 3.0.0\n"})
             reporte = escanear(parser().parse_args(["scan", str(raiz)]))
             self.assertEqual(FalsoPredictor.llamadas, 0)
         self.assertEqual(reporte["hallazgos"], [])

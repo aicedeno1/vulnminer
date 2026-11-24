@@ -208,8 +208,9 @@ def _quitar_python(texto: str) -> list[str]:
     return lineas
 
 
-def quitar_comentarios(texto: str, lenguaje: str) -> str:
-    """Devuelve el código sin comentarios, sin líneas vacías y sin espacios al final de línea."""
+def lineas_sin_comentarios(texto: str, lenguaje: str) -> list[str]:
+    """Cada línea del texto sin comentarios y sin espacios al final. Devuelve TANTAS líneas como el texto original
+    (las que solo tenían comentarios quedan vacías), así la CLI puede ubicar cada línea en el archivo."""
     texto = texto.replace("\r\n", "\n").replace("\r", "\n")
     if lenguaje == "python":
         lineas = _quitar_python(texto)
@@ -217,7 +218,12 @@ def quitar_comentarios(texto: str, lenguaje: str) -> str:
         lineas = _escanear_c(texto)[0].split("\n")
     else:
         lineas = _quitar_hash(texto.split("\n"))
-    return "\n".join(l.rstrip() for l in lineas if l.strip())
+    return [l.rstrip() for l in lineas]
+
+
+def quitar_comentarios(texto: str, lenguaje: str) -> str:
+    """Devuelve el código sin comentarios, sin líneas vacías y sin espacios al final de línea."""
+    return "\n".join(l for l in lineas_sin_comentarios(texto, lenguaje) if l.strip())
 
 
 # ----------------------------------------------------------------------------------------- fragmentación

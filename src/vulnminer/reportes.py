@@ -14,6 +14,28 @@ def _lista(valores: list[str]) -> str:
     return escape(", ".join(valores) if valores else "—")
 
 
+def _ubicacion_html(h: dict) -> str:
+    """Archivo y línea señalada, el código de esa línea y el fragmento completo con la línea resaltada."""
+    rango = f"{h['linea_inicio']}-{h['linea_fin']}"
+    if "linea" not in h:
+        return f"<code>{escape(h['archivo'])}:{rango}</code>"
+    partes = [f"<code>{escape(h['archivo'])}:{h['linea']}</code>",
+              f"<pre class=\"linea\">{escape(h.get('linea_codigo', ''))}</pre>"]
+    if h.get("fragmento"):
+        filas = []
+        tambien = set(h.get("lineas_relevantes", [])) - {h["linea"]}
+        for n, texto in enumerate(h["fragmento"].split("\n"), start=h["linea_inicio"]):
+            fila = f"{n:>4} | {escape(texto)}"
+            if n == h["linea"]:
+                fila = f"<mark>{fila}</mark>"
+            elif n in tambien:
+                fila = f'<mark class="tambien">{fila}</mark>'
+            filas.append(fila)
+        partes.append(f"<details><summary>Fragmento analizado (líneas {rango})</summary>"
+                      f"<pre>{chr(10).join(filas)}</pre></details>")
+    return "".join(partes)
+
+
 def renderizar_html(reporte: dict) -> str:
     por_servicio = defaultdict(list)
     for hallazgo in reporte.get("hallazgos", []):
@@ -27,7 +49,7 @@ def renderizar_html(reporte: dict) -> str:
         for h in sorted(por_servicio[servicio], key=lambda x: (x["archivo"], x["linea_inicio"])):
             filas.append(
                 "<tr>"
-                f"<td><code>{escape(h['archivo'])}:{h['linea_inicio']}-{h['linea_fin']}</code></td>"
+                f"<td>{_ubicacion_html(h)}</td>"
                 f"<td>{escape(h.get('descripcion') or '—')}</td>"
                 f"<td>{_lista(h['categorias_owasp_2025'])}</td>"
                 f"<td>{_lista(h['categorias_api_2023'])}</td>"
@@ -46,6 +68,9 @@ def renderizar_html(reporte: dict) -> str:
     sin_modelo = reporte.get("archivos_sin_modelo", 0)
     nota_sin_modelo = (f"<p>{sin_modelo} archivo(s) de dependencias u OpenAPI se descubrieron pero no se clasificaron: "
                        "el modelo no se entrenó con ese tipo de archivos.</p>") if sin_modelo else ""
+    fuera = reporte.get("archivos_fuera_de_microservicios", 0)
+    if fuera:
+        nota_sin_modelo += (f"<p>{fuera} archivo(s) no pertenecen a ningún microservicio y no se analizaron.</p>")
     return f"""<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><title>Reporte vulnminer</title>
 <style>
@@ -54,6 +79,9 @@ header {{ border-bottom: 2px solid #34495e; margin-bottom: 1.5rem; }}
 table {{ border-collapse: collapse; width: 100%; margin-bottom: 2rem; font-size: .9rem; }}
 th, td {{ border: 1px solid #d5d8dc; padding: .55rem; text-align: left; vertical-align: top; }}
 th {{ background: #ecf0f1; }} code {{ white-space: nowrap; }}
+pre {{ margin: .3rem 0; font-size: .8rem; white-space: pre; overflow-x: auto; }}
+pre.linea {{ background: #fdf2e9; padding: .2rem .4rem; white-space: pre-wrap; }}
+mark {{ background: #fad7a0; font-weight: 700; }} mark.tambien {{ background: #fdf2e9; font-weight: 400; }}
 .sev-alta {{ color: #922b21; font-weight: 700; }}
 .sev-media {{ color: #9a7d0a; font-weight: 700; }}
 .sev-baja {{ color: #1e8449; font-weight: 700; }}
@@ -70,6 +98,33 @@ def _ordenar(hallazgos: list[dict]) -> list[dict]:
                                             -float(h.get("confianza_modelo", 0)), h["archivo"], h["linea_inicio"]))
 
 
+def _codigo_consola(h: dict, contexto: int = 3, ancho: int = 110) -> list[str]:
+    """Código del fragmento con número de línea; «>» marca la línea que más pesó para el modelo y «*» las que
+    también pesaron (al menos la mitad que ella).
+
+    Si el fragmento es largo, se muestran solo `contexto` líneas antes y después de la señalada (el reporte JSON y
+    el HTML traen el fragmento completo).
+    """
+    texto = h.get("fragmento")
+    if not texto:
+        return [f"> {h['linea']:>4} | {h.get('linea_codigo', '')}"]
+    filas = list(enumerate(texto.split("\n"), start=h["linea_inicio"]))
+    if len(filas) > 2 * contexto + 3:
+        filas = [(n, t) for n, t in filas if abs(n - h["linea"]) <= contexto]
+    tambien = set(h.get("lineas_relevantes", [])) - {h["linea"]}
+    salida = []
+    if filas and filas[0][0] > h["linea_inicio"]:
+        salida.append("       ...")
+    for n, t in filas:
+        t = t.rstrip()
+        t = t if len(t) <= ancho else t[:ancho - 3] + "..."
+        marca = ">" if n == h["linea"] else ("*" if n in tambien else " ")
+        salida.append(f"{marca} {n:>4} | {t}")
+    if filas and filas[-1][0] < h["linea_fin"]:
+        salida.append("       ...")
+    return salida
+
+
 def resumen_consola(reporte: dict, generados=(), max_hallazgos: int = 20) -> str:
     """Resumen de resultados con el formato de ejemplo del enunciado (sección 8.3.1).
 
@@ -84,15 +139,25 @@ def resumen_consola(reporte: dict, generados=(), max_hallazgos: int = 20) -> str
               f"Archivos analizados: {reporte.get('archivos_analizados', 0)}"]
     if reporte.get("archivos_sin_modelo"):
         lineas.append(f"Archivos sin cobertura del modelo (dependencias, OpenAPI): {reporte['archivos_sin_modelo']}")
+    if reporte.get("archivos_fuera_de_microservicios"):
+        lineas.append("Archivos fuera de microservicios (no analizados): "
+                      f"{reporte['archivos_fuera_de_microservicios']}")
     lineas.append(f"Hallazgos potenciales: {len(hallazgos)}")
     if not hallazgos:
         lineas += ["", "No se detectaron hallazgos con el umbral configurado."]
     mostrados = hallazgos if max_hallazgos <= 0 else hallazgos[:max_hallazgos]
     for numero, h in enumerate(mostrados, start=1):
-        ubicacion = (str(h["linea_inicio"]) if h["linea_fin"] <= h["linea_inicio"]
-                     else f"{h['linea_inicio']}-{h['linea_fin']}")
+        rango = (str(h["linea_inicio"]) if h["linea_fin"] <= h["linea_inicio"]
+                 else f"{h['linea_inicio']}-{h['linea_fin']}")
         lineas += ["", _LINEA, f"HALLAZGO {numero:03d}", _LINEA, "",
-                   f"Servicio: {h['microservicio']}", f"Archivo: {h['archivo']}", f"Linea: {ubicacion}", "",
+                   f"Servicio: {h['microservicio']}", f"Archivo: {h['archivo']}"]
+        if "linea" in h:
+            leyenda = " (> linea señalada, * tambien pesó)" if len(h.get("lineas_relevantes", [])) > 1 else ""
+            lineas += [f"Linea: {h['linea']}", f"Fragmento analizado: lineas {rango}{leyenda}", ""]
+            lineas += _codigo_consola(h)
+        else:
+            lineas.append(f"Linea: {rango}")
+        lineas += ["",
                    f"OWASP Top 10: {', '.join(h['categorias_owasp_2025']) or '-'}",
                    f"OWASP API: {', '.join(h['categorias_api_2023']) or '-'}", "",
                    "Problema potencial:", h.get("descripcion") or "-", "",

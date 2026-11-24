@@ -43,3 +43,22 @@ class Predictor:
             if probabilidad >= self.umbral
         ]
         return etiquetas, float(max(probabilidades, default=0.0))
+
+    def explicar_lineas(self, lineas: list[str], etiquetas: list[str]) -> list[float]:
+        """Peso de cada línea del fragmento en la predicción de `etiquetas` (mayor = pesó más para el modelo).
+
+        Se calcula por oclusión: se vuelve a puntuar el fragmento quitando una línea a la vez y se mide cuánto baja
+        la puntuación de las categorías asignadas. No reentrena ni usa reglas, y sirve para cualquier modelo del
+        artefacto. Si ninguna línea baja la puntuación (p. ej. un fragmento de una sola línea), el peso es la
+        puntuación de cada línea por separado.
+        """
+        buscadas = set(etiquetas)
+        indices = [i for i, clase in enumerate(self.binarizador.classes_) if clase in buscadas]
+        if not indices or not lineas:
+            return [0.0] * len(lineas)
+        textos = ["\n".join(lineas)] + ["\n".join(lineas[:k] + lineas[k + 1:]) for k in range(len(lineas))]
+        puntos = puntuar(self.pipeline, textos)[:, indices]
+        caidas = (puntos[0] - puntos[1:]).sum(axis=1)
+        if len(lineas) > 1 and float(caidas.max()) > 1e-9:
+            return [float(c) for c in caidas]
+        return [float(c) for c in puntuar(self.pipeline, lineas)[:, indices].sum(axis=1)]

@@ -22,10 +22,20 @@ Desde cualquier directorio, ejecuta un análisis:
 vulnminer scan . --standards owasp2025,api2023 --format json,html --output ./reportes
 ```
 
-La orden descubre los microservicios (una carpeta con `Dockerfile`, `package.json`, `requirements.txt`..., o
-`services/<nombre>`) y sus archivos Python, JavaScript/TypeScript, Dockerfile y docker-compose, divide cada archivo con
-la misma fragmentación del dataset, aplica el modelo serializado de `models/` (sin reentrenar) y escribe
-`reportes/reporte.json` y `reportes/reporte.html`. En consola imprime un resumen con los hallazgos más severos
+La orden descubre los microservicios y sus archivos Python, JavaScript/TypeScript, Dockerfile y docker-compose, divide
+cada archivo con la misma fragmentación del dataset, aplica el modelo serializado de `models/` (sin reentrenar) y
+escribe `reportes/reporte.json` y `reportes/reporte.html`.
+
+Un microservicio es una **subcarpeta** (nunca la raíz) con un marcador (`Dockerfile`, `package.json`,
+`requirements.txt`, `pyproject.toml`...), una carpeta que un docker-compose construye (`build` o `context`) o una
+carpeta dentro de `services/`, `apps/`... Los Dockerfile y docker-compose de la raíz también se analizan. Lo que no
+pertenece a ningún microservicio (scripts, pruebas, este mismo repositorio) solo se cuenta; si no hay ningún
+microservicio, la CLI no analiza nada y termina con código 2.
+
+Cada hallazgo indica el fragmento analizado (`linea_inicio`-`linea_fin`, y su código en `fragmento`) y la `linea` que
+más pesó en la predicción: la que, al quitarla del fragmento, más baja la puntuación del modelo (oclusión, sin reglas).
+`lineas_relevantes` son las que pesaron al menos la mitad que ella. Es la línea en la que se apoya el modelo, que
+suele ser la vulnerable pero no siempre: por eso el hallazgo sigue siendo potencial. En consola imprime un resumen con los hallazgos más severos
 (`--max-console` cambia cuántos; el reporte los trae todos). Cada hallazgo es **potencial**: queda como
 `pendiente de revisión` y la severidad es una priorización por categoría, no un CVSS.
 
