@@ -133,17 +133,20 @@ Un umbral mayor produce menos hallazgos y exige mayor confianza del modelo.
 La severidad no es CVSS y los hallazgos tienen estado potencial; requieren revisión
 humana antes de considerarse vulnerabilidades confirmadas.
 
-## 7. Pendientes técnicos del modelo
+## 7. Estado y pendientes técnicos del modelo
 
-El baseline funcional ya existe, pero todavía debe validarse y mejorarse la parte
-de Model. Los pendientes concretos son los siguientes.
+El baseline ya fue ejecutado y conectado con la CLI. La evaluación comparó
+regresión logística y SVM lineal, seleccionó SVM lineal por F1 macro en validación
+y generó el artefacto `0.2.0-evaluado` entrenado con train + validación.
+
+La evidencia está en `docs/informe/evaluacion_modelos.md` y se puede reproducir con
+`python scripts/evaluar_modelos.py`.
 
 ### Z1 — Algoritmos e hiperparámetros
 
-Documentar al menos dos algoritmos supervisados, por ejemplo:
+Formalizar en el informe la descripción de los dos algoritmos ya ejecutados:
 
 - regresión logística;
-- Random Forest;
 - SVM.
 
 Debe explicar sus hiperparámetros y justificar por qué son adecuados para la
@@ -151,7 +154,7 @@ representación TF-IDF y la clasificación multilabel.
 
 ### Z2 — Notebook de Model
 
-Crear el notebook de entrenamiento con:
+Crear el notebook de Model, usando el script reproducible como referencia, con:
 
 - carga del dataset;
 - separación de variables y etiquetas;
@@ -162,10 +165,12 @@ Crear el notebook de entrenamiento con:
 
 El notebook debe poder reproducir el artefacto que usa la CLI.
 
-### Z3 — Ajuste de hiperparámetros
+### Z3 — Partición y ajuste de hiperparámetros
 
-Realizar validación adecuada usando el conjunto de entrenamiento/validación, sin
-usar el conjunto de prueba para elegir parámetros. Registrar:
+La comparación ya separa validación y prueba, pero la partición actual tiene una
+limitación que debe corregirse: `API3:2023` no aparece en train. Por tanto, se debe
+reconstruir una partición por grupos que garantice representación de las nueve
+categorías en entrenamiento y registrar:
 
 - parámetros evaluados;
 - estrategia de validación;
@@ -173,27 +178,28 @@ usar el conjunto de prueba para elegir parámetros. Registrar:
 - mejor configuración;
 - semilla y versión de las dependencias.
 
-### Z4 — Comparación y selección
+### Z4 — Comparación y selección — avanzado
 
-Comparar al menos dos algoritmos con las mismas particiones y métricas. La selección
-debe justificar el equilibrio entre desempeño, interpretabilidad, tiempo de ejecución
-y facilidad de serialización para la CLI.
+Ya se compararon dos algoritmos con las mismas particiones y métricas. La selección
+actual es SVM lineal por mayor F1 macro en validación. Falta completar la justificación
+formal frente a interpretabilidad, tiempo de ejecución y facilidad de serialización.
 
-### Z5 — Etiquetas OWASP y confianza
+### Z5 — Etiquetas OWASP y confianza — parcialmente avanzado
 
 Verificar que las salidas del modelo correspondan únicamente a las nueve categorías
 evaluadas. Documentar:
 
 - cómo se transforma la salida multilabel;
 - el umbral de aceptación;
-- cómo se calcula la confianza;
+- cómo se calcula la confianza; para SVM se usa una transformación logística del margen,
+  por lo que debe documentarse como confianza aproximada y no como probabilidad calibrada;
 - cuándo un resultado queda como `pendiente de revisión`;
 - qué categorías quedan explícitamente como no evaluadas.
 
 Si cambia los nombres o el formato del artefacto, debe actualizar
 `src/vulnminer/predictor.py` y agregar pruebas de compatibilidad.
 
-### Z6 — Serialización y contrato con la CLI
+### Z6 — Serialización y contrato con la CLI — avanzado
 
 Validar que el artefacto contenga, como mínimo:
 
@@ -205,8 +211,8 @@ categorias
 registros_entrenamiento
 ```
 
-La función de predicción debe recibir una lista de textos de código y devolver
-probabilidades compatibles con `predict_proba`. No debe reentrenar durante una
+El contrato ya está integrado y probado. La función recibe textos de código y admite
+tanto `predict_proba` como `decision_function`; en ningún caso reentrena durante la
 ejecución de la CLI.
 
 Debe probarse la secuencia completa:
@@ -215,7 +221,7 @@ Debe probarse la secuencia completa:
 fragmento → pipeline → etiquetas → confianza → hallazgo JSON/HTML
 ```
 
-### Z7 — Alcance de categorías
+### Z7 — Alcance de categorías — documentado, pendiente de confirmar con la nueva partición
 
 Confirmar con evidencia del dataset y del modelo que las categorías evaluadas son:
 
@@ -227,14 +233,14 @@ API Security Top 10:2023: API2, API3, API7, API8
 Las demás categorías deben aparecer en la documentación como `no evaluadas`, no como
 categorías cubiertas por el modelo.
 
-## 8. Entregables pendientes
+## 8. Entregables que aún faltan
 
 - Notebook de Model versionado.
-- Comparación de algoritmos y ajuste de hiperparámetros.
-- Métricas y justificación del modelo final.
-- Modelo y pipeline serializados.
-- Documentación del contrato de predicción.
-- Confirmación de que la CLI funciona con el artefacto final.
+- Repartición por grupos que incluya API3 en entrenamiento.
+- Ajuste de hiperparámetros con la nueva partición.
+- Justificación formal de la selección del modelo.
+- Calibración o explicación más rigurosa de la confianza del SVM.
+- Confirmación final de categorías evaluadas y no evaluadas después de la nueva partición.
 
 ## 9. Coordinación recomendada
 
