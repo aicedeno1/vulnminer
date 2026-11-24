@@ -10,6 +10,7 @@ from .descubrimiento import descubrir, microservicio_de
 from .fragmentos import fragmentar, quitar_comentarios
 from .hallazgos import completar
 from .predictor import Predictor
+from .reportes import renderizar_html
 
 MODELO_POR_DEFECTO = Path(__file__).resolve().parents[2] / "models" / "vulnminer_baseline.joblib"
 
@@ -86,6 +87,10 @@ def main() -> int:
             destino = salida / "reporte.json"
             destino.write_text(json.dumps(reporte, ensure_ascii=False, indent=2), encoding="utf-8")
             print(f"Reporte JSON: {destino}")
+        if "html" in {f.strip().lower() for f in args.formatos.split(",")}:
+            destino = salida / "reporte.html"
+            destino.write_text(renderizar_html(reporte), encoding="utf-8")
+            print(f"Reporte HTML: {destino}")
         print(f"Archivos analizados: {reporte['archivos_analizados']} | "
               f"Fragmentos: {reporte['fragmentos_analizados']} | Hallazgos: {len(reporte['hallazgos'])}")
     return 0

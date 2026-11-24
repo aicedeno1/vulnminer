@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from vulnminer.__main__ import escanear, parser
+from vulnminer.reportes import renderizar_html
 
 
 class CliBase(unittest.TestCase):
@@ -25,6 +26,19 @@ class CliBase(unittest.TestCase):
                 self.assertTrue(hallazgo["justificacion_severidad"])
                 self.assertTrue(hallazgo["recomendacion"])
                 self.assertTrue(hallazgo["cwe"])
+
+    def test_reporte_html_agrupa_por_microservicio_y_escapa_html(self):
+        reporte = {"modelo": "test", "raiz": "/tmp/<proyecto>", "archivos_analizados": 1,
+                   "fragmentos_analizados": 1, "hallazgos": [{
+                       "microservicio": "api<1", "archivo": "app.py", "linea_inicio": 1, "linea_fin": 2,
+                       "categorias_owasp_2025": ["A05:2025"], "categorias_api_2023": [], "cwe": ["CWE-89"],
+                       "severidad": "alta", "confianza_modelo": 0.9,
+                       "estado_verificacion": "potencial", "recomendacion": "Usar consultas parametrizadas.",
+                   }]}
+        html = renderizar_html(reporte)
+        self.assertIn("Microservicio: api&lt;1", html)
+        self.assertIn("A05:2025", html)
+        self.assertNotIn("<proyecto>", html)
 
 
 if __name__ == "__main__":
