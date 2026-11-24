@@ -14,9 +14,34 @@ RECOMENDACION = {
     "A05:2025": "Validar entradas con listas permitidas y usar consultas parametrizadas o APIs seguras contra inyección.",
     "A07:2025": "Reforzar autenticación, gestión de sesiones, MFA y políticas de credenciales.",
     "API2:2023": "Validar tokens, expiración, audiencia e issuer; revocar credenciales comprometidas.",
-    "API3:2023": "Aplicar autorización a nivel de objeto y comprobar que el objeto pertenece al usuario autenticado.",
-    "API7:2023": "Aplicar límites de consumo, paginación, cuotas y protección contra abuso.",
-    "API8:2023": "Validar flujos de negocio en el servidor y exigir estados y transiciones autorizadas.",
+    "API3:2023": "Asignar campos explícitos (lista permitida) en vez de volcar el cuerpo de la petición en el objeto, "
+                 "y devolver solo los campos que el usuario puede ver.",
+    "API7:2023": "Validar el host de destino contra una lista permitida antes de hacer la petición del lado del servidor "
+                 "y bloquear direcciones internas.",
+    "API8:2023": "Usar configuraciones seguras: orígenes CORS explícitos, modo debug desactivado y contenedores sin privilegios.",
+}
+
+_CONFIGURACION = ("Posible configuración de seguridad incorrecta: opciones inseguras activadas, como CORS abierto, "
+                  "modo debug o contenedores con privilegios.")
+_AUTENTICACION = ("Posible falla de autenticación: credenciales o secretos escritos en el código, o tokens que "
+                  "no se verifican.")
+
+# Qué patrón sugiere cada categoría, en general (no describe el código concreto). Textos iguales cuando dos categorías
+# comparten fragmentos (A02/API8, A07/API2), para que no se repitan en el hallazgo.
+DESCRIPCION = {
+    "A01:2025": "Posible pérdida de control de acceso: el código usa rutas o URLs controladas por el usuario sin "
+                "comprobar que le correspondan (path traversal, SSRF).",
+    "A02:2025": _CONFIGURACION,
+    "A04:2025": "Posible falla criptográfica: algoritmos débiles, aleatoriedad predecible o claves mal gestionadas.",
+    "A05:2025": "Posible inyección: datos externos usados para armar consultas, comandos o contenido sin validarlos "
+                "ni escaparlos.",
+    "A07:2025": _AUTENTICACION,
+    "API2:2023": _AUTENTICACION,
+    "API3:2023": "Posible autorización incorrecta a nivel de propiedades del objeto: se asigna o se devuelve el objeto "
+                 "completo sin filtrar sus campos (asignación masiva).",
+    "API7:2023": "Posible falsificación de solicitudes del lado del servidor (SSRF): el servidor hace una petición a "
+                 "una URL controlada por el usuario.",
+    "API8:2023": _CONFIGURACION,
 }
 
 
@@ -29,8 +54,10 @@ def completar(hallazgo: dict, etiquetas: list[str], catalogo: dict[str, dict]) -
     for dato in datos:
         cwes.extend(dato["cwe"][:3])
     recomendaciones = [RECOMENDACION[e] for e in etiquetas if e in RECOMENDACION]
+    descripciones = [DESCRIPCION[e] for e in etiquetas if e in DESCRIPCION]
     nombres = ", ".join(e for e in etiquetas)
     hallazgo.update({
+        "descripcion": " ".join(dict.fromkeys(descripciones)),
         "cwe": sorted(set(cwes)),
         "severidad": severidad,
         "justificacion_severidad": (

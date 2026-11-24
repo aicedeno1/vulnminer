@@ -3,14 +3,15 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from .catalogo import cargar_catalogo, seleccionar_estandares
-from .descubrimiento import descubrir, microservicio_de
+from .descubrimiento import LENGUAJES_SIN_MODELO, descubrir, listar_microservicios
 from .fragmentos import fragmentar, quitar_comentarios
 from .hallazgos import completar
 from .predictor import Predictor
-from .reportes import renderizar_html
+from .reportes import renderizar_html, resumen_consola
 
 MODELO_POR_DEFECTO = Path(__file__).resolve().parents[2] / "models" / "vulnminer_baseline.joblib"
 
@@ -26,6 +27,8 @@ def parser() -> argparse.ArgumentParser:
     scan.add_argument("--model", type=Path, default=MODELO_POR_DEFECTO)
     scan.add_argument("--threshold", type=float, default=0.5,
                       help="probabilidad mínima para aceptar una etiqueta (0-1)")
+    scan.add_argument("--max-console", type=int, default=20,
+                      help="máximo de hallazgos que se detallan en consola (0 = todos); los reportes los incluyen todos")
     return p
 
 
@@ -40,7 +43,9 @@ def escanear(args: argparse.Namespace) -> dict:
     hallazgos = []
     fragmentos_analizados = 0
     archivos = descubrir(raiz)
-    for item in archivos:
+    # Dependencias y OpenAPI se cuentan pero no se clasifican: el modelo no vio ese tipo de archivos al entrenar.
+    clasificables = [a for a in archivos if a["lenguaje"] not in LENGUAJES_SIN_MODELO]
+    for item in clasificables:
         texto = item["ruta"].read_text(encoding="utf-8", errors="replace")
         for fr in fragmentar(texto, item["lenguaje"]):
             codigo = quitar_comentarios(fr.texto, item["lenguaje"])
@@ -55,7 +60,7 @@ def escanear(args: argparse.Namespace) -> dict:
             api = sorted(x for x in etiquetas if x.startswith("API"))
             hallazgo = {
                 "id": f"{item['relativa']}:{fr.inicio}-{fr.fin}",
-                "microservicio": microservicio_de(item["relativa"]),
+                "microservicio": item["microservicio"],
                 "archivo": item["relativa"],
                 "linea_inicio": fr.inicio,
                 "linea_fin": fr.fin,
@@ -71,28 +76,33 @@ def escanear(args: argparse.Namespace) -> dict:
             completar(hallazgo, etiquetas, catalogo)
             hallazgos.append(hallazgo)
     return {"herramienta": "vulnminer", "version": "0.1.0", "modelo": predictor.version,
-            "raiz": str(raiz),
+            "raiz": str(raiz), "proyecto": raiz.name,
             "estandares": args.standards, "categorias_disponibles": categorias,
-            "archivos_analizados": len(archivos), "fragmentos_analizados": fragmentos_analizados,
+            "microservicios": listar_microservicios(archivos),
+            "archivos_analizados": len(clasificables), "archivos_sin_modelo": len(archivos) - len(clasificables),
+            "fragmentos_analizados": fragmentos_analizados,
             "hallazgos": hallazgos}
 
 
 def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="replace")   # una consola con otra codificación no debe romper el resumen
     args = parser().parse_args()
     if args.comando == "scan":
         reporte = escanear(args)
         salida = Path(args.output)
         salida.mkdir(parents=True, exist_ok=True)
-        if "json" in {f.strip().lower() for f in args.formatos.split(",")}:
+        formatos = {f.strip().lower() for f in args.formatos.split(",")}
+        generados = []
+        if "json" in formatos:
             destino = salida / "reporte.json"
             destino.write_text(json.dumps(reporte, ensure_ascii=False, indent=2), encoding="utf-8")
-            print(f"Reporte JSON: {destino}")
-        if "html" in {f.strip().lower() for f in args.formatos.split(",")}:
+            generados.append(destino.as_posix())
+        if "html" in formatos:
             destino = salida / "reporte.html"
             destino.write_text(renderizar_html(reporte), encoding="utf-8")
-            print(f"Reporte HTML: {destino}")
-        print(f"Archivos analizados: {reporte['archivos_analizados']} | "
-              f"Fragmentos: {reporte['fragmentos_analizados']} | Hallazgos: {len(reporte['hallazgos'])}")
+            generados.append(destino.as_posix())
+        print(resumen_consola(reporte, generados, args.max_console))
     return 0
 
 
