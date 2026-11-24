@@ -8,6 +8,7 @@ from pathlib import Path
 from .catalogo import cargar_catalogo, seleccionar_estandares
 from .descubrimiento import descubrir, microservicio_de
 from .fragmentos import fragmentar, quitar_comentarios
+from .hallazgos import completar
 from .predictor import Predictor
 
 MODELO_POR_DEFECTO = Path(__file__).resolve().parents[2] / "models" / "vulnminer_baseline.joblib"
@@ -49,9 +50,9 @@ def escanear(args: argparse.Namespace) -> dict:
             etiquetas = [etiqueta for etiqueta in etiquetas if etiqueta in permitidas]
             if not etiquetas:
                 continue
-            owasp = sorted(x for x in etiquetas if x.startswith("A"))
+            owasp = sorted(x for x in etiquetas if x.startswith("A") and not x.startswith("API"))
             api = sorted(x for x in etiquetas if x.startswith("API"))
-            hallazgos.append({
+            hallazgo = {
                 "id": f"{item['relativa']}:{fr.inicio}-{fr.fin}",
                 "microservicio": microservicio_de(item["relativa"]),
                 "archivo": item["relativa"],
@@ -65,7 +66,9 @@ def escanear(args: argparse.Namespace) -> dict:
                 "confianza_modelo": round(confianza, 4),
                 "evidencia": codigo[:500],
                 "estado_verificacion": "pendiente de revisión",
-            })
+            }
+            completar(hallazgo, etiquetas, catalogo)
+            hallazgos.append(hallazgo)
     return {"herramienta": "vulnminer", "version": "0.1.0", "modelo": predictor.version,
             "raiz": str(raiz),
             "estandares": args.standards, "categorias_disponibles": categorias,

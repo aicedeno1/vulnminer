@@ -20,7 +20,11 @@ class CliBase(unittest.TestCase):
             self.assertEqual(reporte["fragmentos_analizados"], 1)
             self.assertIn("modelo", reporte)
             for hallazgo in reporte["hallazgos"]:
-                self.assertEqual(len(hallazgo), 13)
+                self.assertGreaterEqual(len(hallazgo), 13)
+                self.assertIn(hallazgo["severidad"], {"alta", "media", "baja"})
+                self.assertTrue(hallazgo["justificacion_severidad"])
+                self.assertTrue(hallazgo["recomendacion"])
+                self.assertTrue(hallazgo["cwe"])
 
 
 if __name__ == "__main__":
