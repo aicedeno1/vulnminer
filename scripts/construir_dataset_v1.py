@@ -57,8 +57,9 @@ TOPE_CATEGORIA = 450      # filas vulnerables por categoría (incluido v0)
 TOPE_CWE = 180            # filas vulnerables por CWE nuevo (≈ 40 % del tope de categoría)
 TOPE_REPO = 25            # filas vulnerables nuevas por repositorio
 PROPORCION_NO_VUL = 0.40  # objetivo por familia de lenguaje (python, javascript)
-MAX_CAMBIOS_CROSSVUL = 3  # archivos con más fragmentos cambiados son refactorizaciones: no se sabe cuál es el vulnerable
+MAX_CAMBIOS_CROSSVUL = 3  # más cambios (fragmentos de CrossVul o métodos de un CVE) = refactorización: no se sabe cuál es el vulnerable
 COMUNES_POR_ARCHIVO = 3
+MAX_METODOS_CVE = 3        # probado 3, 5 y 10 (docs/dataset_v1.md): con más, entra el ruido de commits grandes
 POR_PAQUETE = 40          # fragmentos por librería: un grupo grande desequilibra los pliegues de la partición
 MIN_LINEAS = 2
 MAX_CHARS = 6000
@@ -187,6 +188,12 @@ def leer_cvefixes(ruta: Path, lenguaje: str, mapa) -> tuple[list[dict], list[dic
         descartes[f"cvefixes_{lenguaje}_{motivo}"] += int((mascara & ~quitar).sum())
         quitar |= mascara
     d = d[~quitar].copy()
+    # Como en CrossVul: si la corrección toca más de MAX_METODOS_CVE métodos (sin contar tests), es una refactorización y
+    # no se sabe cuál es el vulnerable. Ej.: CVE-2022-0939 de calibre-web toca 112 métodos, todos con CWE-918.
+    metodos = d.groupby(["repo_url", "cve_id"]).method_name.transform("nunique")
+    grande = metodos > MAX_METODOS_CVE
+    descartes[f"cvefixes_{lenguaje}_commit_con_demasiados_metodos"] += int(grande.sum())
+    d = d[~grande]
     if lenguaje == "python":
         sucio = d.vul_code.map(tiene_comentario_python)
         descartes["cvefixes_python_comentario_no_limpiable"] += int(sucio.sum())
