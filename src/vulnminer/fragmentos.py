@@ -67,6 +67,46 @@ def contar_marcas(texto: str) -> dict:
     return {"alerta": alerta, "seguro": seguro, "especial": especial}
 
 
+# ------------------------------------------------------------------------------- normalización para el modelo
+# Partes de identificador que regalan la etiqueta en las fuentes (bad1, goodPath, vuln_app, unsafeQuery…). Se compara
+# PARTE a parte (snake_case y camelCase), no por prefijo: «badge» o «goodbye» no se tocan.
+PALABRAS_DELATORAS = {"bad", "good", "weak", "vuln", "vulnerable", "vulnerability", "dangerous", "unsafe", "insecure",
+                      "exploit", "evil", "malicious", "attacker", "hardcoded"}
+# APIs reales que contienen esas palabras y SÍ son señal legítima (no se enmascaran).
+_NO_ENMASCARAR = ("badrequest", "weakmap", "weakset", "weakref", "weakkey", "weakvalue", "unsafe_load", "unsafeloader")
+_RE_IDENT = re.compile(r"[A-Za-z_$][\w$]*")
+_RE_PARTES = re.compile(r"[A-Z]?[a-z]+|[A-Z]+(?![a-z])")
+
+
+def _delata(ident: str) -> bool:
+    bajo = ident.lower()
+    return (not any(n in bajo for n in _NO_ENMASCARAR)
+            and any(p.lower() in PALABRAS_DELATORAS for p in _RE_PARTES.findall(ident)))
+
+
+def tiene_nombre_delator(texto: str) -> bool:
+    return any(_delata(m.group()) for m in _RE_IDENT.finditer(texto))
+
+
+def enmascarar(texto: str) -> str:
+    """Quita los identificadores con una parte delatora (`bad_input`, `goodPath`, `isVuln`).
+
+    Se BORRAN en vez de cambiarse por un marcador: medido en el dataset v1, un marcador fijo aparecía sobre todo en
+    fragmentos vulnerables y el modelo lo aprendía como señal (la fuga solo cambiaba de nombre).
+    """
+    return _RE_IDENT.sub(lambda m: "" if _delata(m.group()) else m.group(), texto)
+
+
+def normalizar_codigo(texto: str) -> str:
+    """Entrada del modelo: enmascara nombres delatores, pasa a minúsculas y reduce todo espacio a uno solo.
+
+    Es el `preprocessor` del TF-IDF del artefacto, así que entrenamiento y CLI aplican EXACTAMENTE lo mismo sin
+    tocar la CLI. Reducir espacios hace equivalentes los métodos aplanados en una línea (CVEfixes) y los fragmentos
+    multilínea que corta la CLI. Debe seguir siendo una función de módulo (joblib la guarda por referencia).
+    """
+    return re.sub(r"\s+", " ", enmascarar(texto)).strip().lower()
+
+
 # ------------------------------------------------------------------------------------- comentarios (C-like)
 _ANTES_DE_REGEX = set("(,=:[!&|?{};+-*%~^")  # sin «<» ni «>»: «</script>» y «/>» de JSX no son regex
 _PALABRAS_ANTES_DE_REGEX = {"return", "typeof", "case", "in", "of", "new", "delete", "void", "throw", "else", "do",

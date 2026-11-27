@@ -4,8 +4,21 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from vulnminer.fragmentos import (contar_marcas, fragmentar, partir_por_blancos,  # noqa: E402
-                                  quitar_comentarios)
+from vulnminer.fragmentos import (contar_marcas, enmascarar, fragmentar, normalizar_codigo,  # noqa: E402
+                                  partir_por_blancos, quitar_comentarios)
+
+
+class Normalizacion(unittest.TestCase):
+    def test_enmascara_nombres_delatores_por_partes(self):
+        self.assertEqual(enmascarar("def bad_query(goodPath, isVuln, x): unsafeEval(x) + myHardcodedKey"),
+                         "def (, , x): (x) + ")
+
+    def test_no_toca_apis_legitimas_ni_prefijos(self):
+        texto = "HttpResponseBadRequest(); new WeakMap(); yaml.unsafe_load(s); badge; goodbye; dangerouslySetInnerHTML"
+        self.assertEqual(enmascarar(texto), texto)
+
+    def test_aplanado_y_multilinea_dan_lo_mismo(self):
+        self.assertEqual(normalizar_codigo("def F(a):\n    return  a"), normalizar_codigo("def f(a): return a"))
 
 
 class QuitarComentarios(unittest.TestCase):

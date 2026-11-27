@@ -1,0 +1,150 @@
+{
+  "semilla_muestreo": 0,
+  "semilla_particion": 32,
+  "filas": 2114,
+  "vulnerables": 1268,
+  "no_vulnerables": 846,
+  "descartes": {
+    "corregido_de_un_par_no_elegido": 166,
+    "crossvul_cambios_fuera_de_1_a_3": 63,
+    "crossvul_sin_categoria_evaluada": 200,
+    "cvefixes_javascript_comentario_no_limpiable": 0,
+    "cvefixes_javascript_cwe_nvd_sin_informacion": 56,
+    "cvefixes_javascript_igual_a_un_patch": 33,
+    "cvefixes_javascript_longitud_fuera_de_rango": 504,
+    "cvefixes_javascript_minificado": 37342,
+    "cvefixes_javascript_sin_categoria_evaluada": 222,
+    "cvefixes_javascript_test": 168,
+    "cvefixes_python_comentario_no_limpiable": 638,
+    "cvefixes_python_cwe_nvd_sin_informacion": 103,
+    "cvefixes_python_igual_a_un_patch": 42,
+    "cvefixes_python_longitud_fuera_de_rango": 6,
+    "cvefixes_python_minificado": 0,
+    "cvefixes_python_sin_categoria_evaluada": 130,
+    "cvefixes_python_test": 803,
+    "duplicado_exacto": 23,
+    "mismo_codigo_con_etiquetas_distintas": 6,
+    "tope_categoria": 1438,
+    "tope_repo": 4,
+    "v0_api3_fuera_de_alcance": 1
+  },
+  "por_fuente": {
+    "bandit": {
+      "0": 4,
+      "1": 6
+    },
+    "codeql": {
+      "0": 56,
+      "1": 480
+    },
+    "crossvul": {
+      "0": 293,
+      "1": 168
+    },
+    "cvefixes": {
+      "0": 9,
+      "1": 570
+    },
+    "kics": {
+      "0": 28,
+      "1": 40
+    },
+    "libreria": {
+      "0": 456,
+      "1": 0
+    },
+    "vampi": {
+      "0": 0,
+      "1": 4
+    }
+  },
+  "por_lenguaje": {
+    "docker-compose": {
+      "0": 12,
+      "1": 17
+    },
+    "dockerfile": {
+      "0": 16,
+      "1": 23
+    },
+    "javascript": {
+      "0": 449,
+      "1": 662
+    },
+    "python": {
+      "0": 369,
+      "1": 551
+    },
+    "typescript": {
+      "0": 0,
+      "1": 15
+    }
+  },
+  "por_confianza": {
+    "media": 738,
+    "alta": 618,
+    "comun": 508,
+    "corregida": 250
+  },
+  "por_categoria": {
+    "A01:2025": {
+      "train": 305,
+      "val": 67,
+      "test": 69
+    },
+    "A02:2025": {
+      "train": 53,
+      "val": 11,
+      "test": 12
+    },
+    "A04:2025": {
+      "train": 59,
+      "val": 14,
+      "test": 17
+    },
+    "A05:2025": {
+      "train": 335,
+      "val": 60,
+      "test": 54
+    },
+    "A07:2025": {
+      "train": 92,
+      "val": 20,
+      "test": 21
+    },
+    "API2:2023": {
+      "train": 83,
+      "val": 18,
+      "test": 17
+    },
+    "API4:2023": {
+      "train": 39,
+      "val": 10,
+      "test": 17
+    },
+    "API7:2023": {
+      "train": 49,
+      "val": 23,
+      "test": 12
+    },
+    "API8:2023": {
+      "train": 45,
+      "val": 10,
+      "test": 10
+    }
+  },
+  "por_particion": {
+    "test": {
+      "0": 127,
+      "1": 190
+    },
+    "train": {
+      "0": 587,
+      "1": 893
+    },
+    "val": {
+      "0": 132,
+      "1": 185
+    }
+  }
+}
