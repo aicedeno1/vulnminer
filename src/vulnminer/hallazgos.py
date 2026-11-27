@@ -3,7 +3,7 @@ from __future__ import annotations
 
 SEVERIDAD = {
     "A01:2025": "alta", "A02:2025": "media", "A04:2025": "alta", "A05:2025": "alta",
-    "A07:2025": "alta", "API2:2023": "alta", "API3:2023": "alta", "API7:2023": "media",
+    "A07:2025": "alta", "API2:2023": "alta", "API4:2023": "media", "API7:2023": "media",
     "API8:2023": "media",
 }
 
@@ -14,8 +14,8 @@ RECOMENDACION = {
     "A05:2025": "Validar entradas con listas permitidas y usar consultas parametrizadas o APIs seguras contra inyección.",
     "A07:2025": "Reforzar autenticación, gestión de sesiones, MFA y políticas de credenciales.",
     "API2:2023": "Validar tokens, expiración, audiencia e issuer; revocar credenciales comprometidas.",
-    "API3:2023": "Asignar campos explícitos (lista permitida) en vez de volcar el cuerpo de la petición en el objeto, "
-                 "y devolver solo los campos que el usuario puede ver.",
+    "API4:2023": "Poner límites a lo que controla el cliente: tamaño de página y de cuerpo, número de elementos, "
+                 "tiempo de espera de llamadas salientes e intentos por minuto (rate limiting).",
     "API7:2023": "Validar el host de destino contra una lista permitida antes de hacer la petición del lado del servidor "
                  "y bloquear direcciones internas.",
     "API8:2023": "Usar configuraciones seguras: orígenes CORS explícitos, modo debug desactivado y contenedores sin privilegios.",
@@ -37,8 +37,8 @@ DESCRIPCION = {
                 "ni escaparlos.",
     "A07:2025": _AUTENTICACION,
     "API2:2023": _AUTENTICACION,
-    "API3:2023": "Posible autorización incorrecta a nivel de propiedades del objeto: se asigna o se devuelve el objeto "
-                 "completo sin filtrar sus campos (asignación masiva).",
+    "API4:2023": "Posible consumo ilimitado de recursos: el código acepta tamaños, cantidades o tiempos controlados "
+                 "por el cliente sin un máximo (paginación, cuerpos, archivos, llamadas sin timeout).",
     "API7:2023": "Posible falsificación de solicitudes del lado del servidor (SSRF): el servidor hace una petición a "
                  "una URL controlada por el usuario.",
     "API8:2023": _CONFIGURACION,

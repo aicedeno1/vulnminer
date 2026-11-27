@@ -91,8 +91,9 @@ class Hallazgo(unittest.TestCase):
     def test_cada_categoria_evaluada_tiene_descripcion_y_recomendacion_propias(self):
         self.assertEqual(set(DESCRIPCION), set(SEVERIDAD))
         self.assertEqual(set(RECOMENDACION), set(SEVERIDAD))
-        # Regresión: API3, API7 y API8 tenían la recomendación de otras categorías (API1, API4 y API6).
-        self.assertIn("campos", RECOMENDACION["API3:2023"])
+        # Regresión: API7 y API8 tenían la recomendación de otras categorías (API4 y API6).
+        self.assertIn("límites", RECOMENDACION["API4:2023"])
+        self.assertNotIn("API3:2023", SEVERIDAD)  # no evaluada desde v0.3.0
         self.assertIn("host", RECOMENDACION["API7:2023"])
         self.assertIn("CORS", RECOMENDACION["API8:2023"])
         self.assertNotIn("consumo", RECOMENDACION["API7:2023"])
