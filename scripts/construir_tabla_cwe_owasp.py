@@ -27,7 +27,7 @@ from vulnminer.fragmentos import contar_marcas  # noqa: E402
 
 DOCS = RAIZ / "docs"
 EXT_CODIGO = {".py", ".js", ".jsx", ".mjs", ".ts", ".tsx"}
-EVALUADAS = ["A01:2025", "A02:2025", "A04:2025", "A05:2025", "A07:2025", "API2:2023", "API3:2023", "API7:2023", "API8:2023"]
+EVALUADAS = ["A01:2025", "A02:2025", "A04:2025", "A05:2025", "A07:2025", "API2:2023", "API4:2023", "API7:2023", "API8:2023"]
 URL_T10 = "https://top10.owasp.org/2025/"
 URL_API = "https://api-security.owasp.org/editions/2023/en/"
 
@@ -45,8 +45,8 @@ CATEGORIAS = {
     "A10:2025": ("Mishandling of Exceptional Conditions", "Manejo inadecuado de condiciones excepcionales", "A10_2025-Mishandling_of_Exceptional_Conditions", "no evaluada (reemplazo)"),
     "API1:2023": ("Broken Object Level Authorization", "Autorización incorrecta a nivel de objeto", "0xa1-broken-object-level-authorization", "no evaluada"),
     "API2:2023": ("Broken Authentication", "Autenticación incorrecta", "0xa2-broken-authentication", "evaluada"),
-    "API3:2023": ("Broken Object Property Level Authorization", "Autorización incorrecta a nivel de propiedades del objeto", "0xa3-broken-object-property-level-authorization", "evaluada"),
-    "API4:2023": ("Unrestricted Resource Consumption", "Consumo ilimitado de recursos", "0xa4-unrestricted-resource-consumption", "no evaluada (reemplazo)"),
+    "API3:2023": ("Broken Object Property Level Authorization", "Autorización incorrecta a nivel de propiedades del objeto", "0xa3-broken-object-property-level-authorization", "no evaluada (sin datos)"),
+    "API4:2023": ("Unrestricted Resource Consumption", "Consumo ilimitado de recursos", "0xa4-unrestricted-resource-consumption", "evaluada"),
     "API5:2023": ("Broken Function Level Authorization", "Autorización incorrecta a nivel de función", "0xa5-broken-function-level-authorization", "no evaluada"),
     "API6:2023": ("Unrestricted Access to Sensitive Business Flows", "Acceso ilimitado a flujos de negocio sensibles", "0xa6-unrestricted-access-to-sensitive-business-flows", "no evaluada"),
     "API7:2023": ("Server Side Request Forgery", "Falsificación de solicitudes del lado del servidor", "0xa7-server-side-request-forgery", "evaluada"),

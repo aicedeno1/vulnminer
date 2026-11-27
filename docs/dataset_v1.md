@@ -12,7 +12,7 @@ python scripts/validar_dataset_v1.py
 
 | Archivo | Qué es |
 |---|---|
-| `data/processed/dataset_v1.csv` | **1845 filas** (~1,5 MB). Es el que se entrena. |
+| `data/processed/dataset_v1.csv` | **1919 filas** (~1,5 MB). Es el que se entrena. |
 | `data/processed/dataset_v1_resumen.json` | Semillas, cifras y cuántas filas se descartaron por cada motivo. |
 
 Semillas: muestreo `SEMILLA = 0` y búsqueda local de la partición con la misma semilla. El punto de partida de la
@@ -22,7 +22,9 @@ partición (la semilla de `StratifiedGroupKFold`) queda anotado en el resumen.
 
 - **API3:2023 pasa a «no evaluada».** El v0 tenía un solo fragmento y los datos nuevos no traen ningún CWE-915 ni
   CWE-213. Ese fragmento se quita (`v0_api3_fuera_de_alcance`).
-- **API4:2023 pasa a «evaluada»** (en el Excel figuraba como reemplazo). Tiene datos reales de CWE-400 y CWE-770.
+- **API4:2023 pasa a «evaluada»** (en el Excel figuraba como reemplazo). Los datos reales de CWE-400/770 casi
+  desaparecen al quitar los commits ruidosos (quedan 28 filas), así que en el CHECKPOINT 3 (27-nov) se aprobó
+  completarla con **40 pares de casos controlados** (`data/controlados/api4.py`, sección 4b).
 - **API2 = A07 salvo validación de certificados** (CWE-295 a 299). Es criterio del equipo, como en el v0: la página
   de API2 solo cita CWE-204 y CWE-307, y ninguno aparece en los datos nuevos.
 
@@ -39,6 +41,7 @@ Las carpetas `data/python`, `data/javascript`, `data/dataset_files` y `data/vul4
 | CrossVul | `data/python/final_expanded_python_dataset_5124.csv` (filas con `source = crossvul`) | CrossVul (Nikitopoulos et al., 2021), réplica en Hugging Face `hitoshura25/crossvul` (ver `data/python/__huggingface_repos__.json`) | CC BY 4.0 |
 | Librerías | Paquetes instalados: Flask, Werkzeug, Jinja2, FastAPI, Starlette, Requests (Python) y Express, router, send, serve-static, finalhandler, body-parser, cors, morgan, compression, jsonwebtoken, axios, undici, pg, ws, qs (JS, desde `npm root -g`) | La versión exacta va en la columna `commit` (p. ej. `express@5.2.1`) | MIT, BSD-3-Clause o Apache-2.0 (columna `licencia`) |
 | v0 | `data/processed/dataset_v0.csv` (solo confianza alta) | `docs/dataset_v0.md` | MIT / Apache-2.0 |
+| Casos controlados | `data/controlados/api4.py` (versionado) | Escritos por el equipo | Propia |
 
 `vulneribilty_python_dataset_2808.csv` no aporta nada: sus filas únicas son las mismas 476 de CrossVul. C, C++, Go,
 Java, PHP, Ruby y `vul4j_*` quedan fuera de alcance (solo se cubren Python y JavaScript).
@@ -91,6 +94,25 @@ común (340 filas) es JS de librerías.
 | `corregida` | Versión **después** de la corrección. Es «corregida», no «código seguro» en general. | 325 |
 | `comun` | Código de librerías que no tocó ninguna corrección. No está revisado. | 340 |
 
+### 4b. Casos controlados de API4
+
+40 pares escritos por el equipo (20 en Python con Flask, FastAPI y Django, y 20 en JS con Express, Fastify y Apollo).
+Cada par es la versión sin límite y su corrección:
+
+- paginación o `limit` sin tope;
+- consultas sin `LIMIT`;
+- cuerpos y archivos sin tamaño máximo (`express.json`, `multer`, `MAX_CONTENT_LENGTH`);
+- llamadas HTTP sin `timeout`;
+- login sin límite de intentos;
+- cachés y colas sin máximo;
+- descompresión y ZIP sin tope;
+- `Promise.all` o hilos por cada elemento de la petición;
+- WebSocket sin `maxPayload` y GraphQL sin límite de profundidad.
+
+Entran todos (no se muestrean), con `confianza_etiqueta = controlado`. Cada par es su propio grupo, así que el
+vulnerable y su corrección caen siempre en la misma partición. Son **sintéticos**: el F1 de API4 en test mide sobre
+todo estos casos, y así se declara en el informe.
+
 ## 5. Partición 70/15/15
 
 - **Grupos:**
@@ -112,10 +134,10 @@ común (340 filas) es JS de librerías.
 
 | | No vulnerable | Vulnerable | Total |
 |---|---|---|---|
-| **Total** | **753 (41 %)** | 1092 | 1845 |
-| train / val / test | 527 / 112 / 114 | 757 / 165 / 170 | 1284 / 277 / 284 |
-| Python | 341 | 474 | 815 |
-| JavaScript (+15 TypeScript) | 384 | 578 | 962 |
+| **Total** | **787 (41 %)** | 1132 | 1919 |
+| train / val / test | 549 / 118 / 120 | 788 / 170 / 174 | 1337 / 288 / 294 |
+| Python | 361 | 494 | 855 |
+| JavaScript (+15 TypeScript) | 398 | 598 | 996 |
 | Dockerfile y docker-compose | 28 | 40 | 68 |
 
 La proporción de no vulnerables es del 42 % en cada partición de Python y del 40 % en cada partición de JavaScript.
@@ -125,25 +147,27 @@ La proporción de no vulnerables es del 42 % en cada partición de Python y del 
 | CodeQL / KICS / Bandit / VAmPI (v0) | 88 | 530 |
 | CVEfixes | 4 | 319 |
 | CrossVul | 321 | 243 |
-| Librerías (JS) | 340 | 0 |
+| Casos controlados (API4) | 40 | 40 |
+| Librerías (JS) | 334 | 0 |
+
+Confianza de la etiqueta: `alta` 618 · `media` 562 · `corregida` 325 · `comun` 334 · `controlado` 80.
 
 Fragmentos vulnerables por categoría (uno puede llevar varias):
 
-| Categoría | Total | train / val / test | Python · JS · config | Grupos | Del v0 |
-|---|---|---|---|---|---|
-| A01:2025 | 367 | 257 / 55 / 55 | 211 · 156 · 0 | 190 | 139 |
-| A02:2025 | 70 | 49 / 11 / 10 | 20 · 10 · 40 | 41 | 52 |
-| A04:2025 | 85 | 55 / 13 / 17 | 56 · 29 · 0 | 28 | 62 |
-| A05:2025 | 449 | 314 / 68 / 67 | 119 · 330 · 0 | 222 | 248 |
-| A07:2025 | 84 | 58 / 13 / 13 | 44 · 40 · 0 | 42 | 29 |
-| API2:2023 | 77 | 54 / 12 / 11 | 38 · 39 · 0 | 37 | 29 |
-| **API4:2023** | **28** | 18 / 5 / 5 | 17 · 11 · 0 | 17 | 0 |
-| **API7:2023** | **50** | 32 / 9 / 9 | 28 · 22 · 0 | 19 | 43 |
-| API8:2023 | 61 | 42 / 10 / 9 | 12 · 9 · 40 | 38 | 52 |
+| Categoría | Total | train / val / test | Python · JS · config | Grupos | Del v0 | Controlados |
+|---|---|---|---|---|---|---|
+| A01:2025 | 367 | 257 / 55 / 55 | 211 · 156 · 0 | 190 | 139 | 0 |
+| A02:2025 | 70 | 48 / 11 / 11 | 20 · 10 · 40 | 41 | 52 | 0 |
+| A04:2025 | 85 | 58 / 13 / 14 | 56 · 29 · 0 | 28 | 62 | 0 |
+| A05:2025 | 449 | 314 / 67 / 68 | 119 · 330 · 0 | 222 | 248 | 0 |
+| A07:2025 | 84 | 58 / 13 / 13 | 44 · 40 · 0 | 42 | 29 | 0 |
+| API2:2023 | 77 | 55 / 10 / 12 | 38 · 39 · 0 | 37 | 29 | 0 |
+| API4:2023 | 68 | 48 / 10 / 10 | 37 · 31 · 0 | 57 | 0 | 40 |
+| API7:2023 | 50 | 31 / 9 / 10 | 28 · 22 · 0 | 19 | 43 | 0 |
+| API8:2023 | 61 | 43 / 9 / 9 | 12 · 9 · 40 | 38 | 52 | 0 |
 
-**API4 y API7 quedan por debajo del mínimo de 60 positivos acordado en el CHECKPOINT 1.** API4 se quedó sin datos al
-quitar los commits ruidosos: casi todo su volumen venía de correcciones que tocaban decenas de métodos. Queda pendiente
-decidir su estado (Z7).
+API7 queda por debajo de las 60 filas que se propusieron como mínimo en el CHECKPOINT 1 (50 filas, 19 grupos). Aun así
+tiene soporte en val (9) y en test (10), y se evalúa declarando esa limitación (ver Z7 en el informe).
 
 Formato del código: 341 filas (CVEfixes) son métodos aplanados en una línea, y el resto son fragmentos multilínea con
 una mediana de 9 líneas. El modelo no ve la diferencia: `normalizar_codigo` reduce todo espacio a uno solo.
@@ -167,8 +191,8 @@ token salió entre los de más peso de «vulnerable» y fue el primero de A04: l
 
 ## 8. Fuga medida (`validar_dataset_v1.py`)
 
-- **Sin casi-duplicados entre particiones**: el vecino más parecido en train tiene una mediana de 0,22 a 0,23, y solo
-  el 7 % de val y el 1 % de test tienen alguno ≥ 0,70. En el v0 era el 17 %.
+- **Sin casi-duplicados entre particiones**: el vecino más parecido en train tiene una mediana de 0,20 a 0,22, y solo
+  el 5 % de val y el 2 % de test tienen alguno ≥ 0,70. En el v0 era el 17 %.
 - **Lo que queda (conocido y aceptado), según los tokens con más peso de una regresión logística sobre train:**
   - `hgfedcba` (A07/API2, 11 fragmentos de CodeQL) es memorización, pero es un solo grupo y está entero en train: no
     infla val ni test.
@@ -178,9 +202,10 @@ token salió entre los de más peso de «vulnerable» y fue el primero de A04: l
 
 ## 9. Limitaciones
 
+- API4 sale casi entera de casos controlados (40 de 68 filas).
 - La etiqueta `media` tiene ruido: un método tocado por una corrección no siempre es el vulnerable. La regla de
   ≤ 3 métodos por CVE lo reduce, pero no lo elimina.
-- API4 (28 filas) y API7 (50 filas, 19 grupos) tienen pocos datos y pocos proyectos.
+- API7 (50 filas, 19 grupos) tiene pocos datos y pocos proyectos.
 - A02 y API8 siguen siendo sobre todo Docker del v0 (40 de 70 y de 61).
 - El JS no vulnerable sale casi todo de librerías: no hay código de aplicación JS seguro con licencia clara a mano.
   CrossVul completo (Hugging Face) sí lo traería.

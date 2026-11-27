@@ -99,6 +99,33 @@ class ContratoConLaCli(unittest.TestCase):
                     self.assertEqual(etiquetas, esperadas)
                     self.assertAlmostEqual(confianza, float(puntos.max()), places=6)
 
+    def test_umbrales_por_categoria_y_desplazamiento_de_la_cli(self):
+        """v0.3.0: cada categoría tiene su umbral; `--threshold` lo desplaza (0,5 = sin cambio)."""
+        pipeline = entrenar("lr", Y_COMPLETA)
+        fragmento = "os.system('ping ' + host)"
+        puntos = puntuar(pipeline, [fragmento])[0]
+        umbrales = [float(p) + 0.01 if c == "A04:2025" else 0.0 for c, p in zip(CLASES, puntos)]  # A04 justo debajo
+        with tempfile.TemporaryDirectory() as tmp:
+            ruta = Path(tmp) / "modelo.joblib"
+            artefacto = construir_artefacto(pipeline, BINARIZADOR, "prueba", len(TEXTOS), "lr")
+            joblib.dump({**artefacto, "umbrales": umbrales}, ruta)
+            self.assertEqual(Predictor(ruta, umbral=0.5).predecir(fragmento)[0], [c for c in CLASES if c != "A04:2025"])
+            self.assertEqual(Predictor(ruta, umbral=0.49).predecir(fragmento)[0], CLASES)
+            self.assertEqual(Predictor(ruta, umbral=1.5).predecir(fragmento)[0], [])
+
+    def test_la_compuerta_bloquea_las_categorias(self):
+        pipeline = entrenar("lr", Y_COMPLETA)
+        compuerta = construir_pipeline("lr").fit(TEXTOS, Y_COMPLETA.any(axis=1).astype(int))
+        fragmento = "eval(request.form['x'])"
+        with tempfile.TemporaryDirectory() as tmp:
+            ruta = Path(tmp) / "modelo.joblib"
+            artefacto = construir_artefacto(pipeline, BINARIZADOR, "prueba", len(TEXTOS), "lr")
+            joblib.dump({**artefacto, "umbrales": [0.0] * len(CLASES), "compuerta": compuerta,
+                         "umbral_compuerta": 1.01}, ruta)  # nada supera la compuerta
+            predictor = Predictor(ruta)
+            self.assertEqual(predictor.predecir(fragmento)[0], [])
+            self.assertGreater(predictor.probabilidad_vulnerable(fragmento), 0.5)
+
     def test_artefacto_construido_tiene_las_claves_del_contrato(self):
         artefacto = construir_artefacto(entrenar("lr"), BINARIZADOR, "0.0-prueba", len(TEXTOS), "lr")
         for clave in ("pipeline", "binarizador", "version", "categorias", "registros_entrenamiento"):

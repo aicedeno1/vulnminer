@@ -53,7 +53,7 @@ class CliBase(unittest.TestCase):
             args = parser().parse_args(["scan", str(root)])
             reporte = escanear(args)
             self.assertGreaterEqual(reporte["fragmentos_analizados"], 1)
-            self.assertEqual(reporte["modelo"], "0.2.0-evaluado")
+            self.assertEqual(reporte["modelo"], "0.3.0")
 
     def test_sin_microservicios_no_analiza_y_lo_dice(self):
         with tempfile.TemporaryDirectory() as tmp:

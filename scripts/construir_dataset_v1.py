@@ -39,6 +39,7 @@ from vulnminer.fragmentos import (fragmentar, normalizar_codigo, quitar_comentar
 V0 = RAIZ / "data" / "processed" / "dataset_v0.csv"
 SALIDA = RAIZ / "data" / "processed" / "dataset_v1.csv"
 RESUMEN = RAIZ / "data" / "processed" / "dataset_v1_resumen.json"
+CONTROLADOS = RAIZ / "data" / "controlados"
 TABLA = RAIZ / "docs" / "tabla_cwe_owasp.csv"
 warnings.filterwarnings("ignore", category=SyntaxWarning)  # avisos del código ANALIZADO
 # StratifiedGroupKFold avisa si un estrato tiene menos filas que pliegues; el coste de `particionar` ya lo controla.
@@ -304,6 +305,27 @@ def leer_crossvul(ruta: Path, mapa) -> tuple[list[dict], list[dict], list[dict]]
     return vul, corr, comun
 
 
+def leer_controlados(mapa) -> tuple[list[dict], list[dict]]:
+    """Casos controlados (escritos por el equipo, en pares): `data/controlados/*.py`, variable CASOS. Entran todos."""
+    vul, corr = [], []
+    for archivo in sorted(CONTROLADOS.glob("*.py")):
+        espacio: dict = {}
+        exec(compile(archivo.read_text(encoding="utf-8"), str(archivo), "exec"), espacio)  # dato propio del repo
+        for k, caso in enumerate(espacio["CASOS"], 1):
+            par = f"controlado:{archivo.stem}:{k:02d}"
+            base = dict(fuente="controlado", url_fuente="", commit="", licencia="propia", tipo_origen="caso_controlado",
+                        ruta_original=f"data/controlados/{archivo.name}#{k}", proyecto_origen=par, grupo_particion=par,
+                        lenguaje=caso["lenguaje"], cwe=caso["cwe"], cwe_origen="propuesto_equipo", par_id=par,
+                        confianza_etiqueta="controlado")
+            vul.append(fila(**base, vulnerable=1, tema=TEMA_CWE.get(caso["cwe"], "otro"),
+                            cats=categorias(caso["cwe"], mapa), metodo_etiqueta="caso_controlado_vulnerable",
+                            codigo=quitar_comentarios(caso["vulnerable"].strip("\n"), caso["lenguaje"])))
+            corr.append(fila(**base, vulnerable=0, tema="corregido", metodo_etiqueta="caso_controlado_corregido",
+                             codigo=quitar_comentarios(caso["corregido"].strip("\n"), caso["lenguaje"])))
+    print(f"  Controlados: {len(vul)} pares")
+    return vul, corr
+
+
 def leer_librerias(node_modules: Path | None) -> list[dict]:
     """Código común (no vulnerable, confianza `comun`): librerías de microservicios instaladas en esta máquina."""
     salida = []
@@ -545,9 +567,10 @@ def main():
     libs = leer_librerias(args.node_modules or npm_global())
 
     print("Muestreando…")
-    vul = muestrear_vulnerables(v0, py_v + js_v + cv_v, rng)
+    ctl_v, ctl_c = leer_controlados(mapa)
+    vul = muestrear_vulnerables(v0, py_v + js_v + cv_v, rng) + ctl_v  # los controlados entran todos, como v0
     base = pd.concat([v0, pd.DataFrame(vul)], ignore_index=True)
-    no_vul = muestrear_no_vulnerables(base, py_c + js_c + cv_c, cv_comun + libs, rng)
+    no_vul = muestrear_no_vulnerables(base, py_c + js_c + cv_c + ctl_c, cv_comun + libs, rng)
     df = deduplicar(pd.concat([base, pd.DataFrame(no_vul)], ignore_index=True))
     # Pares cuyo otro miembro se cayó en la deduplicación: el par_id ya no une nada, pero la fila sigue siendo válida.
 

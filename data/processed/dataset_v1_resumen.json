@@ -1,9 +1,9 @@
 {
   "semilla_muestreo": 0,
-  "semilla_particion": 12,
-  "filas": 1845,
-  "vulnerables": 1092,
-  "no_vulnerables": 753,
+  "semilla_particion": 17,
+  "filas": 1919,
+  "vulnerables": 1132,
+  "no_vulnerables": 787,
   "descartes": {
     "corregido_de_un_par_no_elegido": 62,
     "crossvul_cambios_fuera_de_1_a_3": 63,
@@ -38,6 +38,10 @@
       "0": 56,
       "1": 480
     },
+    "controlado": {
+      "0": 40,
+      "1": 40
+    },
     "crossvul": {
       "0": 321,
       "1": 243
@@ -51,7 +55,7 @@
       "1": 40
     },
     "libreria": {
-      "0": 340,
+      "0": 334,
       "1": 0
     },
     "vampi": {
@@ -69,12 +73,12 @@
       "1": 23
     },
     "javascript": {
-      "0": 384,
-      "1": 563
+      "0": 398,
+      "1": 583
     },
     "python": {
-      "0": 341,
-      "1": 474
+      "0": 361,
+      "1": 494
     },
     "typescript": {
       "0": 0,
@@ -84,8 +88,9 @@
   "por_confianza": {
     "alta": 618,
     "media": 562,
-    "comun": 340,
-    "corregida": 325
+    "comun": 334,
+    "corregida": 325,
+    "controlado": 80
   },
   "por_categoria": {
     "A01:2025": {
@@ -94,19 +99,19 @@
       "test": 55
     },
     "A02:2025": {
-      "train": 49,
+      "train": 48,
       "val": 11,
-      "test": 10
+      "test": 11
     },
     "A04:2025": {
-      "train": 55,
+      "train": 58,
       "val": 13,
-      "test": 17
+      "test": 14
     },
     "A05:2025": {
       "train": 314,
-      "val": 68,
-      "test": 67
+      "val": 67,
+      "test": 68
     },
     "A07:2025": {
       "train": 58,
@@ -114,38 +119,38 @@
       "test": 13
     },
     "API2:2023": {
-      "train": 54,
-      "val": 12,
-      "test": 11
+      "train": 55,
+      "val": 10,
+      "test": 12
     },
     "API4:2023": {
-      "train": 18,
-      "val": 5,
-      "test": 5
+      "train": 48,
+      "val": 10,
+      "test": 10
     },
     "API7:2023": {
-      "train": 32,
+      "train": 31,
       "val": 9,
-      "test": 9
+      "test": 10
     },
     "API8:2023": {
-      "train": 42,
-      "val": 10,
+      "train": 43,
+      "val": 9,
       "test": 9
     }
   },
   "por_particion": {
     "test": {
-      "0": 114,
-      "1": 170
+      "0": 120,
+      "1": 174
     },
     "train": {
-      "0": 527,
-      "1": 757
+      "0": 549,
+      "1": 788
     },
     "val": {
-      "0": 112,
-      "1": 165
+      "0": 118,
+      "1": 170
     }
   }
 }
