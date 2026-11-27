@@ -37,6 +37,7 @@ class Predictor:
       umbrales[c] + (umbral − 0,5). Con el valor por defecto se usan los ajustados; subirlo sigue dando menos hallazgos.
     * `compuerta` y `umbral_compuerta`: clasificador binario vulnerable / no vulnerable. Si su probabilidad de
       «vulnerable» es menor que `umbral_compuerta`, el fragmento no recibe categorías.
+    * `media_tfidf`: media de las columnas TF-IDF en el entrenamiento, para la explicación SHAP lineal por tokens.
 
     Un artefacto sin esas claves (v0.2.0) se comporta exactamente igual que antes.
     """
@@ -45,6 +46,7 @@ class Predictor:
     umbrales = None
     compuerta = None
     umbral_compuerta = 0.5
+    media_tfidf = None
 
     def __init__(self, ruta: Path, umbral: float = 0.5):
         artefacto = joblib.load(ruta)
@@ -56,6 +58,7 @@ class Predictor:
         self.umbrales = np.clip(base + (umbral - 0.5), 0.0, 1.0)
         self.compuerta = artefacto.get("compuerta")
         self.umbral_compuerta = float(artefacto.get("umbral_compuerta", 0.5))
+        self.media_tfidf = artefacto.get("media_tfidf")
 
     def probabilidad_vulnerable(self, codigo: str) -> float | None:
         """Probabilidad de «vulnerable» según la compuerta (None si el artefacto no tiene compuerta)."""
@@ -95,3 +98,54 @@ class Predictor:
         if len(lineas) > 1 and float(caidas.max()) > 1e-9:
             return [float(c) for c in caidas]
         return [float(c) for c in puntuar(self.pipeline, lineas)[:, indices].sum(axis=1)]
+
+    def _indices(self, etiquetas: list[str]) -> list[int]:
+        return [i for i, clase in enumerate(self.binarizador.classes_) if clase in set(etiquetas)]
+
+    def explicar_tokens(self, codigo: str, etiquetas: list[str], n: int = 5) -> list[dict]:
+        """Tokens del fragmento que más empujaron hacia `etiquetas`: SHAP lineal exacto del modelo de categorías.
+
+        Para una regresión logística, el valor SHAP de la columna i en log-odds es coef_i · (x_i − media_i) (columnas
+        independientes; es lo mismo que da `shap.LinearExplainer`). Se suman las categorías asignadas y se listan solo
+        columnas presentes en el fragmento con aporte positivo. `media_tfidf` (opcional en el artefacto) es la media
+        de train + val; sin ella se usa 0. Si el modelo no es lineal (sin `coef_`) devuelve [].
+        """
+        vectorizador = getattr(self.pipeline, "named_steps", {}).get("tfidf")
+        clasificador = getattr(self.pipeline, "named_steps", {}).get("clasificador")
+        estimadores = [clasificador.estimators_[i] for i in self._indices(etiquetas)] if clasificador else []
+        if vectorizador is None or not estimadores or not all(hasattr(e, "coef_") for e in estimadores):
+            return []
+        x = vectorizador.transform([codigo]).tocsr()
+        presentes = x.indices
+        coef = sum(np.ravel(e.coef_) for e in estimadores)
+        media = getattr(self, "media_tfidf", None)
+        aporte = coef[presentes] * (x.data - (media[presentes] if media is not None else 0.0))
+        nombres = vectorizador.get_feature_names_out()
+        orden = [k for k in np.argsort(-aporte) if aporte[k] > 0][:n]
+        tokens = []
+        for k in orden:
+            tipo, _, token = str(nombres[presentes[k]]).rpartition("__")
+            tokens.append({"token": token, "tipo": "caracteres" if tipo == "caracteres" else "palabra",
+                           "peso": round(float(aporte[k]), 4)})
+        return tokens
+
+    def explicar_lime(self, codigo: str, etiquetas: list[str], n: int = 5, muestras: int = 500) -> list[dict]:
+        """Lo mismo con LIME (`LimeTextExplainer`, semilla fija): perturba quitando palabras y ajusta un modelo local.
+
+        Es lento (`muestras` predicciones por fragmento) y necesita `lime` instalado; la CLI solo lo usa con
+        `--explain lime`. Los pesos son de probabilidad (no log-odds), sumados sobre las categorías asignadas.
+        """
+        from lime.lime_text import LimeTextExplainer  # import tardío: lime es opcional
+
+        indices = self._indices(etiquetas)
+        if not indices:
+            return []
+        explicador = LimeTextExplainer(class_names=list(self.binarizador.classes_), random_state=0)
+        exp = explicador.explain_instance(codigo, lambda textos: puntuar(self.pipeline, textos), labels=indices,
+                                          num_features=n, num_samples=muestras)
+        pesos: dict[str, float] = {}
+        for i in indices:
+            for token, peso in exp.as_list(label=i):
+                pesos[token] = pesos.get(token, 0.0) + peso
+        orden = sorted((t for t in pesos if pesos[t] > 0), key=lambda t: -pesos[t])[:n]
+        return [{"token": str(t), "tipo": "palabra", "peso": round(pesos[t], 4)} for t in orden]

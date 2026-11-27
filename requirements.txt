@@ -8,4 +8,8 @@ seaborn
 pyyaml
 jupyter
 
+# Explicabilidad (fase Model): SHAP en el notebook 05; LIME en el notebook y en la CLI con --explain lime
+shap
+lime
+
 # Quien agregue una dependencia nueva la anota aquí (la CLI de Stefany, p. ej. un framework de línea de comandos y plantillas HTML).

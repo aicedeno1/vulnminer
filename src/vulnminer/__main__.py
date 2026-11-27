@@ -29,6 +29,8 @@ def parser() -> argparse.ArgumentParser:
                       help="probabilidad mínima para aceptar una etiqueta (0-1)")
     scan.add_argument("--max-console", type=int, default=20,
                       help="máximo de hallazgos que se detallan en consola (0 = todos); los reportes los incluyen todos")
+    scan.add_argument("--explain", choices=("shap", "lime"), default="shap",
+                      help="explicación por tokens de cada hallazgo: shap (SHAP lineal, rápido) o lime (lento)")
     return p
 
 
@@ -65,6 +67,8 @@ def escanear(args: argparse.Namespace) -> dict:
         raise SinMicroservicios(raiz)
     predictor = Predictor(args.model, args.threshold)
     permitidas = {item["id"] for item in categorias}
+    metodo = "lime" if getattr(args, "explain", "shap") == "lime" else "shap-lineal"
+    explicar = getattr(predictor, "explicar_lime" if metodo == "lime" else "explicar_tokens", None)
     hallazgos = []
     fragmentos_analizados = 0
     de_servicios = [a for a in archivos if a["microservicio"]]
@@ -109,6 +113,10 @@ def escanear(args: argparse.Namespace) -> dict:
                 "estado_verificacion": "pendiente de revisión",
             }
             completar(hallazgo, etiquetas, catalogo)
+            # Campo opcional (fuera de los 13 del enunciado): tokens que más pesaron para el modelo.
+            tokens = explicar(codigo, etiquetas) if explicar else []
+            if tokens:
+                hallazgo["explicacion_tokens"] = {"metodo": metodo, "tokens": tokens}
             hallazgos.append(hallazgo)
     return {"herramienta": "vulnminer", "version": "0.1.0", "modelo": predictor.version,
             "raiz": str(raiz), "proyecto": raiz.name,

@@ -126,6 +126,40 @@ class ContratoConLaCli(unittest.TestCase):
             self.assertEqual(predictor.predecir(fragmento)[0], [])
             self.assertGreater(predictor.probabilidad_vulnerable(fragmento), 0.5)
 
+    def test_explicacion_por_tokens_es_shap_lineal(self):
+        """`explicar_tokens` = coef · (x − media), lo mismo que `shap.LinearExplainer`; sin `coef_` (rf) da []."""
+        pipeline = entrenar("lr", Y_COMPLETA)
+        fragmento = "os.system('ping ' + host)"
+        media = np.asarray(pipeline.named_steps["tfidf"].transform(TEXTOS).mean(axis=0)).ravel()
+        with tempfile.TemporaryDirectory() as tmp:
+            ruta = Path(tmp) / "modelo.joblib"
+            artefacto = construir_artefacto(pipeline, BINARIZADOR, "prueba", len(TEXTOS), "lr")
+            joblib.dump({**artefacto, "media_tfidf": media}, ruta)
+            tokens = Predictor(ruta).explicar_tokens(fragmento, ["A04:2025"], n=50)
+        self.assertTrue(tokens)
+        self.assertEqual([t["peso"] for t in tokens], sorted((t["peso"] for t in tokens), reverse=True))
+        vectorizador = pipeline.named_steps["tfidf"]
+        estimador = pipeline.named_steps["clasificador"].estimators_[CLASES.index("A04:2025")]
+        x = vectorizador.transform([fragmento]).toarray().ravel()
+        esperado = np.ravel(estimador.coef_) * (x - media)
+        nombres = list(vectorizador.get_feature_names_out())
+        for t in tokens:
+            self.assertAlmostEqual(t["peso"], esperado[nombres.index(t["token"])], places=4)
+        try:
+            import shap
+        except ImportError:
+            pass
+        else:
+            from scipy import sparse
+            valores = shap.LinearExplainer((estimador.coef_, estimador.intercept_),
+                                           sparse.csr_matrix(media[None, :])).shap_values(
+                vectorizador.transform([fragmento]))
+            np.testing.assert_allclose(np.ravel(valores), esperado, atol=1e-9)
+        with tempfile.TemporaryDirectory() as tmp:
+            ruta = Path(tmp) / "modelo.joblib"
+            joblib.dump(construir_artefacto(entrenar("rf", Y_COMPLETA), BINARIZADOR, "prueba", len(TEXTOS), "rf"), ruta)
+            self.assertEqual(Predictor(ruta).explicar_tokens(fragmento, ["A04:2025"]), [])
+
     def test_artefacto_construido_tiene_las_claves_del_contrato(self):
         artefacto = construir_artefacto(entrenar("lr"), BINARIZADOR, "0.0-prueba", len(TEXTOS), "lr")
         for clave in ("pipeline", "binarizador", "version", "categorias", "registros_entrenamiento"):

@@ -117,6 +117,14 @@ class Consola(unittest.TestCase):
             self.assertIn(esperado, texto)
         self.assertTrue(texto.startswith("=" * 40) and texto.endswith("=" * 40))
 
+    def test_la_explicacion_por_tokens_es_opcional_en_el_html(self):
+        con = {**hallazgo(), "explicacion_tokens": {"metodo": "shap-lineal",
+                                                    "tokens": [{"token": "<os.system>", "tipo": "palabra", "peso": 0.64}]}}
+        html = renderizar_html(self.reporte([con]))
+        self.assertIn("Tokens (shap-lineal)", html)
+        self.assertIn("&lt;os.system&gt;", html)
+        self.assertNotIn("Tokens (", renderizar_html(self.reporte([hallazgo()])))
+
     def test_un_fragmento_de_varias_lineas_muestra_el_rango(self):
         self.assertIn("Linea: 10-18", resumen_consola(self.reporte([hallazgo(inicio=10, fin=18)])))
 

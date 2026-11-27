@@ -156,7 +156,9 @@ def main():
 
     artefacto = construir_artefacto(final, binarizador, VERSION, int(tv.sum()), elegido)
     artefacto.update({"umbrales": [float(x) for x in umbrales], "compuerta": g_final, "umbral_compuerta": UMBRAL_COMPUERTA,
-                      "dataset": "data/processed/dataset_v1.csv", "representacion": rep["nombre"]})
+                      "dataset": "data/processed/dataset_v1.csv", "representacion": rep["nombre"],
+                      # Para la explicación SHAP lineal de la CLI (Predictor.explicar_tokens).
+                      "media_tfidf": np.asarray(final.named_steps["tfidf"].transform(textos[tv]).mean(axis=0)).ravel()})
     joblib.dump(artefacto, MODELO_SALIDA, compress=3)
 
     resultados = {"version": VERSION, "dataset": {"registros": len(df), "train": int(parte["train"].sum()),

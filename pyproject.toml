@@ -15,6 +15,10 @@ dependencies = [
   "scikit-learn",
 ]
 
+[project.optional-dependencies]
+# `vulnminer scan --explain lime` y el notebook 05 (el SHAP lineal de la CLI no las necesita).
+explicabilidad = ["lime", "shap"]
+
 [project.scripts]
 vulnminer = "vulnminer.__main__:main"
 
