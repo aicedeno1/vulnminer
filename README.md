@@ -44,22 +44,37 @@ clasifican**: el dataset de entrenamiento no tiene ejemplos de ese tipo.
 
 ## Estructura
 
+Cada carpeta tiene su propio `README.md` con el detalle.
+
 | Carpeta | Contenido | Fase / responsable |
 |---|---|---|
-| `data/external/` | Fuentes públicas descargadas (no van a git) | Sample · Andrés |
-| `data/raw/` | Fragmentos seleccionados, antes de limpiar | Sample · Andrés |
-| `data/interim/` | Datos limpios, antes de transformar | Modify · Andrés |
-| `data/processed/` | Dataset final, particiones train/val/test y matriz de características | Sample/Modify · Andrés |
-| `docs/` | Fuentes, diccionario de datos, tabla CWE–OWASP, justificación del muestreo | Sample · Andrés |
-| `docs/informe/` | Informe técnico | Stefany |
-| `notebooks/` | Un notebook por fase SEMMA | Andrés (Explore, Assess) · Zaith (Model) |
-| `src/vulnminer/features/` | Extracción de características (la usan los notebooks **y** la CLI) | Modify · Andrés |
-| `src/vulnminer/` | CLI, descubrimiento de microservicios, catálogo OWASP, hallazgos | Stefany |
-| `src/vulnminer/reports/` | Reportes JSON y HTML | Stefany |
-| `models/` | Modelo y pipeline serializados | Model · Zaith |
-| `reportes/` | Salida de ejemplo de la CLI | Stefany |
-| `samples/` | Proyectos de microservicios de prueba, no usados en el entrenamiento | Assess · Andrés |
-| `tests/` | Pruebas | Todos |
+| [`data/`](data/) | Datos: crudos (no versionados), inventario, casos controlados y datasets procesados | Sample/Modify · Andrés |
+| [`data/processed/`](data/processed/) | `dataset_v1.csv` (el del modelo actual, con train/val/test) y `dataset_v0.csv` | Sample/Modify · Andrés |
+| [`data/controlados/`](data/controlados/) | Casos escritos por el equipo (API4) | Sample · Zaith |
+| [`data/raw/`](data/raw/), [`data/external/`](data/external/) | Inventario y fuentes públicas del dataset v0 (las fuentes no van a git) | Sample · Andrés |
+| [`docs/`](docs/) | Guía, fuentes, decisiones de los datasets, diccionario y tabla CWE–OWASP | Sample · Andrés |
+| [`docs/informe/`](docs/informe/) | Informe técnico y resultados de ajuste y evaluación | Stefany · Zaith |
+| [`notebooks/`](notebooks/) | Un notebook por fase SEMMA (Model: 04, 04b y 05) | Andrés (Explore, Assess) · Zaith (Model) |
+| [`scripts/`](scripts/) | Scripts reproducibles: construir datasets, ajustar y evaluar el modelo | Todos |
+| [`src/vulnminer/`](src/vulnminer/) | CLI, fragmentación, predictor, modelos, catálogo OWASP, hallazgos, reportes | Stefany · Zaith |
+| [`models/`](models/) | El modelo serializado (`0.3.0`) y cómo reentrenarlo | Model · Zaith |
+| [`reportes/`](reportes/) | Salida por defecto de la CLI | Stefany |
+| [`samples/`](samples/) | Proyectos de microservicios de prueba, no usados en el entrenamiento | Assess · Andrés |
+| [`tests/`](tests/) | Pruebas (`python -m unittest discover -s tests -v`) | Todos |
+
+## Reentrenar el modelo
+
+```bash
+python -m pip install -r requirements.txt
+python -m pip install -e .
+python scripts/ajustar_modelo.py
+python scripts/evaluar_modelos.py
+python -m unittest discover -s tests -v
+```
+
+Los dos scripts usan `data/processed/dataset_v1.csv`, que está versionado. Detalle, requisitos de versión y advertencias
+en [`models/README.md`](models/README.md). Para reconstruir el dataset desde los datos crudos, ver
+[`data/README.md`](data/README.md).
 
 ## Reproducir la fase Sample (A2 y A3)
 
