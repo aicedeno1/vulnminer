@@ -120,11 +120,15 @@ class Predictor:
         coef = sum(np.ravel(e.coef_) for e in estimadores)
         media = getattr(self, "media_tfidf", None)
         aporte = coef[presentes] * (x.data - (media[presentes] if media is not None else 0.0))
-        nombres = vectorizador.get_feature_names_out()
+        if getattr(self, "_nombres", None) is None:  # 70 000+ nombres: se calculan una vez por Predictor
+            self._nombres = vectorizador.get_feature_names_out()
         orden = [k for k in np.argsort(-aporte) if aporte[k] > 0][:n]
         tokens = []
         for k in orden:
-            tipo, _, token = str(nombres[presentes[k]]).rpartition("__")
+            # «palabras__x» / «caracteres__x» en un FeatureUnion; sin prefijo si es un solo vectorizador.
+            nombre = str(self._nombres[presentes[k]])
+            tipo = next((p for p in ("palabras", "caracteres") if nombre.startswith(p + "__")), "palabras")
+            token = nombre[len(tipo) + 2:] if nombre.startswith(tipo + "__") else nombre
             tokens.append({"token": token, "tipo": "caracteres" if tipo == "caracteres" else "palabra",
                            "peso": round(float(aporte[k]), 4)})
         return tokens

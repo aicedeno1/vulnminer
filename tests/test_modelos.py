@@ -21,7 +21,7 @@ TEXTOS = [
     "cursor.execute('SELECT * FROM t WHERE id=%s', (uid,))",
     "subprocess.run(['ls', '-l'], check=True)",
     "eval(request.form['x'])",
-    "return jsonify(ok=True)",
+    "def __init__(self): return jsonify(ok=True)",
 ] * 4
 # Columnas en el mismo orden alfabético que `MultiLabelBinarizer.classes_`. La cuarta («API3») no tiene ningún
 # ejemplo positivo, como pasa con API3 al entrenar solo con `train` en el dataset v0.
@@ -135,7 +135,10 @@ class ContratoConLaCli(unittest.TestCase):
             ruta = Path(tmp) / "modelo.joblib"
             artefacto = construir_artefacto(pipeline, BINARIZADOR, "prueba", len(TEXTOS), "lr")
             joblib.dump({**artefacto, "media_tfidf": media}, ruta)
-            tokens = Predictor(ruta).explicar_tokens(fragmento, ["A04:2025"], n=50)
+            predictor = Predictor(ruta)
+            tokens = predictor.explicar_tokens(fragmento, ["A04:2025"], n=50)
+            dunder = predictor.explicar_tokens(TEXTOS[7], ["API3:2023"], n=50)  # en Y_COMPLETA, fila 7 es API3
+        self.assertIn("__init__", [t["token"] for t in dunder])  # el nombre no se corta en «__»
         self.assertTrue(tokens)
         self.assertEqual([t["peso"] for t in tokens], sorted((t["peso"] for t in tokens), reverse=True))
         vectorizador = pipeline.named_steps["tfidf"]
