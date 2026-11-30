@@ -14,7 +14,8 @@ deja disponible el comando `vulnminer`.
 | `modelos.py` | Pipelines de entrenamiento (TF-IDF + OneVsRest con LR, LinearSVC, SVM calibrado o Random Forest), hiperparámetros y armado del artefacto | Scripts y notebooks |
 | `evaluacion.py` | Métricas multietiqueta | Scripts y notebooks |
 | `catalogo.py` | Lee las categorías OWASP de `docs/tabla_cwe_owasp.csv` | CLI |
-| `hallazgos.py` | CWE candidatos, severidad, descripción y recomendación por categoría (reglas fijas, sin modelo) | CLI |
+| `hallazgos.py` | CWE de la categoría (respaldo), severidad, descripción y recomendación por categoría (reglas fijas, sin modelo) | CLI |
+| `reglas.py` | Análisis estático complementario (RF04): patrones inseguros conocidos como evidencia de cada hallazgo; no asignan categorías | CLI, notebook 03 |
 | `reportes.py` | Resumen de consola y reporte HTML | CLI |
 
 ## Si cambias algo que afecta al modelo

@@ -108,13 +108,23 @@ class Archivos(unittest.TestCase):
     def test_dependencias_se_descubren_pero_no_son_para_el_modelo(self):
         with tempfile.TemporaryDirectory() as tmp:
             raiz = Path(tmp) / "tienda"
-            crear(raiz, ["api/requirements.txt", "api/package.json", "api/openapi.yml", "api/app.py"])
-            lenguajes = {a["relativa"]: a["lenguaje"] for a in descubrir(raiz)}
+            crear(raiz, ["api/requirements.txt", "api/package.json", "api/openapi.yml", "api/app.py",
+                         "productos/pom.xml", "productos/src/main/resources/application.yml",
+                         "productos/src/main/resources/application.properties",
+                         "productos/src/main/java/Producto.java"])
+            archivos = {a["relativa"]: a for a in descubrir(raiz)}
+            lenguajes = {ruta: a["lenguaje"] for ruta, a in archivos.items()}
             self.assertEqual(lenguajes["api/requirements.txt"], "dependencias")
             self.assertEqual(lenguajes["api/package.json"], "dependencias")
             self.assertEqual(lenguajes["api/openapi.yml"], "openapi")
             self.assertEqual(lenguajes["api/app.py"], "python")
-            self.assertEqual(LENGUAJES_SIN_MODELO, {"openapi", "dependencias"})
+            # Spring Boot (§6 del enunciado): se descubren dentro de su microservicio y se cuentan, sin modelo.
+            self.assertEqual(lenguajes["productos/pom.xml"], "dependencias")
+            self.assertEqual(lenguajes["productos/src/main/resources/application.yml"], "config-spring")
+            self.assertEqual(lenguajes["productos/src/main/resources/application.properties"], "config-spring")
+            self.assertEqual(lenguajes["productos/src/main/java/Producto.java"], "java")
+            self.assertEqual(archivos["productos/src/main/resources/application.yml"]["microservicio"], "productos")
+            self.assertEqual(LENGUAJES_SIN_MODELO, {"openapi", "dependencias", "config-spring", "java"})
 
 
 if __name__ == "__main__":

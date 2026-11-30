@@ -55,6 +55,24 @@ class CliBase(unittest.TestCase):
             self.assertGreaterEqual(reporte["fragmentos_analizados"], 1)
             self.assertEqual(reporte["modelo"], "0.3.0")
 
+    def test_demo_cwe_del_fragmento_y_resumen_por_categoria(self):
+        demo = Path(__file__).resolve().parents[1] / "samples" / "demo_microservices"
+        reporte = escanear(parser().parse_args(["scan", str(demo)]))
+        orders = next(h for h in reporte["hallazgos"] if h["microservicio"] == "orders")
+        self.assertEqual(orders["cwe"][0], "CWE-78")  # inyección de comandos, no los CWE genéricos de A05
+        self.assertIn({"regla": "ejecucion_de_comandos", "coincide_con_modelo": True},
+                      [{k: i[k] for k in ("regla", "coincide_con_modelo")} for i in orders["indicadores_estaticos"]])
+        resumen = {fila["categoria"]: fila for fila in reporte["resumen_por_categoria"]}
+        self.assertEqual(len(resumen), 20)  # las 20 del catálogo, también las no evaluadas
+        self.assertEqual(resumen["A05:2025"]["por_microservicio"].get("orders"), 1)
+        self.assertEqual(resumen["API1:2023"]["total"], 0)
+        # Evidencia para la demo (§6 del enunciado): cada categoría evaluada tiene al menos un hallazgo.
+        sin_hallazgos = [c for c, fila in resumen.items() if fila["estado"] == "evaluada" and not fila["total"]]
+        self.assertEqual(sin_hallazgos, [])
+        html = renderizar_html(reporte)
+        self.assertIn("Resumen por categoría", html)
+        self.assertIn('href="#orders/app.py%3A', html)
+
     def test_sin_microservicios_no_analiza_y_lo_dice(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "herramienta"
