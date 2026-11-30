@@ -4,10 +4,12 @@ from __future__ import annotations
 from collections import defaultdict
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 
 _BORDE = "=" * 40
 _LINEA = "-" * 40
 _ORDEN_SEVERIDAD = {"alta": 0, "media": 1, "baja": 2}
+_SIN_MODELO = "dependencias, OpenAPI, application.yml/properties o Java"  # descubrimiento.LENGUAJES_SIN_MODELO
 
 
 def _lista(valores: list[str]) -> str:
@@ -45,6 +47,49 @@ def _tokens_html(h: dict) -> str:
     return f'<details><summary>Tokens ({escape(exp["metodo"])})</summary><ul class="tokens">{items}</ul></details>'
 
 
+def _texto_indicador(i: dict) -> str:
+    acuerdo = "coincide con el modelo" if i.get("coincide_con_modelo") else "otra categoría"
+    return f"{i['regla']} ({i['cwe']}, línea {i['linea']}, {acuerdo})"
+
+
+def _indicadores_html(h: dict) -> str:
+    """Campo `indicadores_estaticos`: reglas de análisis estático presentes en el fragmento (evidencia, no clasifican)."""
+    estaticos = h.get("indicadores_estaticos") or []
+    return "<br>".join(escape(_texto_indicador(i)) for i in estaticos) or "—"
+
+
+def _ancla(h: dict) -> str:
+    return h.get("id") or f"{h['archivo']}:{h['linea_inicio']}-{h['linea_fin']}"
+
+
+def resumen_por_categoria(reporte: dict) -> list[dict]:
+    """Hallazgos de cada categoría por microservicio (condición 9 del enunciado: examinar por microservicio y
+    categoría). Una fila por categoría de los estándares pedidos, con su estado: las no evaluadas también salen."""
+    conteo: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    for h in reporte.get("hallazgos", []):
+        for c in h["categorias_owasp_2025"] + h["categorias_api_2023"]:
+            conteo[c][h["microservicio"]] += 1
+    categorias = reporte.get("categorias_disponibles") or [{"id": c} for c in sorted(conteo)]
+    return [{"categoria": c["id"], "nombre": c.get("nombre_es", ""), "estado": c.get("estado", ""),
+             "total": sum(conteo[c["id"]].values()), "por_microservicio": dict(conteo[c["id"]])} for c in categorias]
+
+
+def _resumen_categorias_html(reporte: dict) -> str:
+    hallazgos = reporte.get("hallazgos", [])
+    servicios = sorted(set(reporte.get("microservicios") or []) | {h["microservicio"] for h in hallazgos})
+    filas = []
+    for fila in resumen_por_categoria(reporte):
+        enlaces = ", ".join(
+            f'<a href="#{quote(_ancla(h))}">{escape(h["archivo"])}:{h.get("linea", h["linea_inicio"])}</a>'
+            for h in hallazgos if fila["categoria"] in h["categorias_owasp_2025"] + h["categorias_api_2023"])
+        celdas = "".join(f"<td>{fila['por_microservicio'].get(s, 0)}</td>" for s in servicios)
+        filas.append(f"<tr><td><code>{escape(fila['categoria'])}</code> {escape(fila['nombre'])}</td>"
+                     f"<td>{escape(fila['estado'])}</td><td>{fila['total']}</td>{celdas}<td>{enlaces or '—'}</td></tr>")
+    cabecera = "".join(f"<th>{escape(s)}</th>" for s in servicios)
+    return ("<section><h2>Resumen por categoría</h2><table><thead><tr><th>Categoría</th><th>Estado</th>"
+            f"<th>Hallazgos</th>{cabecera}<th>Dónde</th></tr></thead><tbody>{''.join(filas)}</tbody></table></section>")
+
+
 def renderizar_html(reporte: dict) -> str:
     por_servicio = defaultdict(list)
     for hallazgo in reporte.get("hallazgos", []):
@@ -53,16 +98,17 @@ def renderizar_html(reporte: dict) -> str:
     for servicio in sorted(por_servicio):
         filas.append(f'<section><h2>Microservicio: {escape(servicio)}</h2>')
         filas.append('<table><thead><tr><th>Archivo y líneas</th><th>Problema potencial</th>'
-                     '<th>Categorías OWASP</th><th>Categorías API</th><th>CWE</th><th>Severidad</th>'
-                     '<th>Confianza</th><th>Estado</th><th>Recomendación</th></tr></thead><tbody>')
+                     '<th>Categorías OWASP</th><th>Categorías API</th><th>CWE</th><th>Indicadores estáticos</th>'
+                     '<th>Severidad</th><th>Confianza</th><th>Estado</th><th>Recomendación</th></tr></thead><tbody>')
         for h in sorted(por_servicio[servicio], key=lambda x: (x["archivo"], x["linea_inicio"])):
             filas.append(
-                "<tr>"
+                f'<tr id="{escape(_ancla(h))}">'
                 f"<td>{_ubicacion_html(h)}</td>"
                 f"<td>{escape(h.get('descripcion') or '—')}</td>"
                 f"<td>{_lista(h['categorias_owasp_2025'])}</td>"
                 f"<td>{_lista(h['categorias_api_2023'])}</td>"
                 f"<td>{_lista(h['cwe'])}</td>"
+                f"<td>{_indicadores_html(h)}</td>"
                 f"<td class=\"sev-{escape(h['severidad'])}\" title=\"{escape(h.get('justificacion_severidad', ''))}\">"
                 f"{escape(h['severidad'])}</td>"
                 f"<td>{escape(str(h['confianza_modelo']))}{_tokens_html(h)}</td>"
@@ -71,11 +117,12 @@ def renderizar_html(reporte: dict) -> str:
                 "</tr>"
             )
         filas.append("</tbody></table></section>")
-    contenido = "\n".join(filas) or '<p>No se detectaron hallazgos con el umbral configurado.</p>'
+    contenido = _resumen_categorias_html(reporte) + (
+        "\n".join(filas) or '<p>No se detectaron hallazgos con el umbral configurado.</p>')
     servicios = reporte.get("microservicios")
     resumen_servicios = f" · Microservicios: {len(servicios)}" if servicios is not None else ""
     sin_modelo = reporte.get("archivos_sin_modelo", 0)
-    nota_sin_modelo = (f"<p>{sin_modelo} archivo(s) de dependencias u OpenAPI se descubrieron pero no se clasificaron: "
+    nota_sin_modelo = (f"<p>{sin_modelo} archivo(s) de {_SIN_MODELO} se descubrieron pero no se clasificaron: "
                        "el modelo no se entrenó con ese tipo de archivos.</p>") if sin_modelo else ""
     fuera = reporte.get("archivos_fuera_de_microservicios", 0)
     if fuera:
@@ -148,7 +195,7 @@ def resumen_consola(reporte: dict, generados=(), max_hallazgos: int = 20) -> str
               f"Microservicios identificados: {len(servicios) if servicios is not None else '?'}",
               f"Archivos analizados: {reporte.get('archivos_analizados', 0)}"]
     if reporte.get("archivos_sin_modelo"):
-        lineas.append(f"Archivos sin cobertura del modelo (dependencias, OpenAPI): {reporte['archivos_sin_modelo']}")
+        lineas.append(f"Archivos sin cobertura del modelo ({_SIN_MODELO}): {reporte['archivos_sin_modelo']}")
     if reporte.get("archivos_fuera_de_microservicios"):
         lineas.append("Archivos fuera de microservicios (no analizados): "
                       f"{reporte['archivos_fuera_de_microservicios']}")
@@ -171,6 +218,8 @@ def resumen_consola(reporte: dict, generados=(), max_hallazgos: int = 20) -> str
                    f"OWASP Top 10: {', '.join(h['categorias_owasp_2025']) or '-'}",
                    f"OWASP API: {', '.join(h['categorias_api_2023']) or '-'}", "",
                    "Problema potencial:", h.get("descripcion") or "-", "",
+                   "Indicadores estáticos: " + ("; ".join(_texto_indicador(i) for i in h.get("indicadores_estaticos") or [])
+                                                or "-"),
                    f"Confianza del modelo: {float(h['confianza_modelo']):.2f}",
                    f"Severidad estimada: {str(h['severidad']).capitalize()}",
                    f"Estado: {h['estado_verificacion']}"]

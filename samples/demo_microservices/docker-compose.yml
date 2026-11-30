@@ -1,0 +1,17 @@
+services:
+  orders:
+    build: ./orders
+    ports:
+      - "5000:5000"
+  files:
+    build: ./files
+    # Caso de demostración: contenedor privilegiado con el socket de Docker montado.
+    privileged: true
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+  users:
+    build: ./users
+  auth:
+    build: ./auth
+  catalog:
+    build: ./catalog

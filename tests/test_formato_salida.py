@@ -152,7 +152,8 @@ class Consola(unittest.TestCase):
 
     def test_avisa_de_los_archivos_que_el_modelo_no_cubre(self):
         reporte = {**self.reporte([]), "archivos_sin_modelo": 4}
-        self.assertIn("sin cobertura del modelo (dependencias, OpenAPI): 4", resumen_consola(reporte))
+        self.assertIn("sin cobertura del modelo (dependencias, OpenAPI, application.yml/properties o Java): 4",
+                      resumen_consola(reporte))
 
     def test_main_imprime_el_resumen_y_escribe_los_reportes(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch("vulnminer.__main__.Predictor", FalsoPredictor):
@@ -181,7 +182,7 @@ class Html(unittest.TestCase):
         self.assertIn("Posible problema de prueba.", html)
         self.assertIn('title="porque sí"', html)
         self.assertIn("Microservicios: 2", html)
-        self.assertIn("2 archivo(s) de dependencias u OpenAPI", html)
+        self.assertIn("2 archivo(s) de dependencias, OpenAPI", html)
 
 
 if __name__ == "__main__":

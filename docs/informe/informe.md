@@ -42,14 +42,35 @@ lenguaje, procedencia, rango de líneas, vulnerabilidad, CWE, categorías OWASP,
 confianza y método de etiquetado. La tabla CWE–OWASP se mantiene versionada en
 `docs/tabla_cwe_owasp.csv`.
 
+La evidencia está en `notebooks/01_sample.ipynb`:
+- fuentes y licencias;
+- condiciones mínimas: 1919 registros, de los cuales 787 son no vulnerables;
+- partición 69,7 / 15,0 / 15,3 % por grupos, sin grupos ni pares repartidos entre particiones;
+- justificación del muestreo, con los descartes por motivo.
+
 ### 3.2 Explore
 
 Esta fase debe describir el tamaño del dataset, la proporción vulnerable/no vulnerable,
 la distribución por categoría y lenguaje, la longitud de los fragmentos, duplicados,
 faltantes y patrones relevantes.
 
-**Pendiente de anexar:** notebook, tablas descriptivas, visualizaciones y conclusiones
-de representatividad elaboradas por Andrés.
+El análisis está en `notebooks/02_explore.ipynb`, con las cinco visualizaciones mínimas
+interpretadas. Resultados principales sobre el dataset v1:
+
+- 1919 registros: 1132 vulnerables y 787 no vulnerables (59 / 41 %, igual en train, val y test).
+- Lenguajes: JavaScript 51 %, Python 45 % y configuraciones 3,5 %. TypeScript solo tiene 15 registros (todos
+  vulnerables), y Java y `application.yml` no tienen ninguno.
+- Representación por categoría: A05 (449) y A01 (367) dominan; la menos representada es API7 (50), con 9 veces menos
+  registros que A05. Once categorías no tienen registros y se declaran no evaluadas.
+- Calidad:
+  - no hay duplicados exactos ni casi duplicados entre particiones;
+  - los vacíos se deben al diseño de cada fuente;
+  - las 120 diferencias CWE → OWASP corresponden a reglas documentadas del equipo (API2 = A07, API8 = A02).
+- Sesgos:
+  - la longitud delata la fuente (los métodos de CVEfixes vienen en una línea);
+  - las pruebas de CodeQL son el 28 % del dataset;
+  - las características temáticas sugeridas por el enunciado aparecen casi por igual en las dos clases, lo que justifica
+    usar n-gramas TF-IDF en la fase Modify.
 
 ### 3.3 Modify
 
@@ -58,6 +79,18 @@ La limpieza de comentarios y la fragmentación se centralizan en
 la misma regla. El baseline usa TF-IDF sobre el código sin comentarios y conserva las
 etiquetas OWASP como multilabel. Las transformaciones deben ejecutarse mediante los
 scripts versionados y no manualmente.
+
+`notebooks/03_modify.ipynb` muestra cada paso:
+- limpieza y normalización: comentarios, nombres que delatan la etiqueta, minúsculas y espacios;
+- tokenización: palabras de 1-2 y n-gramas de caracteres de 3-5;
+- la **matriz de características** del modelo: 1919 × 70 825 columnas TF-IDF, con densidad del 0,73 %;
+- el tratamiento del desbalance (`class_weight` balanceado y umbral por categoría);
+- la independencia de los conjuntos;
+- la justificación de cada transformación.
+
+Como extractor complementario (RF04), `src/vulnminer/reglas.py` define reglas de análisis estático. En el dataset son
+precisas: entre el 68 % y el 100 % de sus apariciones son vulnerables. Pero solo cubren el 26 % de los vulnerables, y eso
+justifica que el componente central sea el modelo.
 
 ### 3.4 Model
 
@@ -89,17 +122,40 @@ La evaluación debe ejecutarse sobre una partición de prueba independiente e in
 precision, recall, F1, F1 macro, resultados por categoría, matrices de confusión y
 análisis de falsos positivos y negativos.
 
-**Pendiente de anexar:** notebook de Assess, tablas, gráficos, análisis de errores y
-prueba funcional sobre un proyecto no utilizado en el entrenamiento.
+La evaluación está en `notebooks/06_assess.ipynb`. Se hizo sobre test (294 fragmentos que no se usaron ni al entrenar ni al
+ajustar el modelo).
+
+- Métricas: F1 macro 0,485, F1 micro 0,614, Hamming 0,05 y exactitud de subconjunto 0,68.
+- Matrices de confusión:
+  - detección: 110 vulnerables detectados, 109 no vulnerables bien descartados, 64 falsos negativos y 11 falsos positivos;
+  - una matriz por categoría y una entre categorías: la confusión principal es A01 → A05 (12 casos).
+- Errores:
+  - la mitad de los falsos negativos los frena la compuerta binaria;
+  - los falsos negativos se concentran en CrossVul y CVEfixes, cuya etiqueta es de confianza media;
+  - los falsos positivos son versiones corregidas que conservan el vocabulario del tema y código de librerías.
+- Por fuente: el recall va de 0,89 en CodeQL a 0,49 en CVEfixes y 0,22 en CrossVul.
+- Sobreajuste: F1 macro 0,94 en los datos vistos frente a 0,48 en test. La validación cruzada agrupada había estimado
+  0,47, así que la estimación fue fiel; la brecha viene de la memorización (notebook 05).
+- Pruebas de la CLI:
+  - en el demo (5 microservicios y un docker-compose), detecta 9 de los 12 casos puestos a propósito y las 9 categorías
+    evaluadas tienen al menos un hallazgo;
+  - los 6 falsos positivos del demo no tienen ningún indicador estático que coincida, y los 9 aciertos sí;
+  - en el código propio de vulnminer, 17 de 289 fragmentos salen marcados (5,9 %).
+
+Falta probar la CLI sobre un proyecto de microservicios externo.
 
 ## 4. Arquitectura de la solución
 
 1. La CLI recibe la raíz del proyecto y los estándares solicitados.
-2. El descubridor identifica archivos Python, JavaScript/TypeScript y configuraciones.
+2. El descubridor identifica los microservicios, los archivos Python, JavaScript/TypeScript y las configuraciones.
+   Dependencias, OpenAPI, `application.yml`/`.properties` y Java se cuentan, pero no se clasifican.
 3. El fragmentador divide cada archivo usando la misma lógica del dataset.
-4. El predictor aplica el pipeline serializado y obtiene etiquetas multilabel.
-5. El enriquecedor calcula CWE candidatos, severidad estimada y recomendación.
-6. Los renderizadores producen JSON y HTML.
+4. El predictor aplica el pipeline serializado y obtiene etiquetas multilabel con su confianza.
+5. El análisis estático complementario (`reglas.py`) añade a cada hallazgo los patrones inseguros que encuentra, con su
+   línea y CWE, e indica si coinciden con la categoría del modelo. No asigna categorías.
+6. El enriquecedor calcula el CWE: el de las reglas que coinciden y el de los fragmentos de entrenamiento más parecidos.
+   También calcula la severidad estimada y la recomendación.
+7. Los renderizadores producen el JSON, el HTML (por microservicio y por categoría) y el resumen de consola.
 
 ## 5. Experimentos y resultados
 

@@ -11,7 +11,8 @@ from .descubrimiento import LENGUAJES_SIN_MODELO, descubrir, listar_microservici
 from .fragmentos import fragmentar, lineas_sin_comentarios
 from .hallazgos import completar
 from .predictor import Predictor
-from .reportes import renderizar_html, resumen_consola
+from .reglas import indicadores
+from .reportes import renderizar_html, resumen_consola, resumen_por_categoria
 
 MODELO_POR_DEFECTO = Path(__file__).resolve().parents[2] / "models" / "vulnminer_baseline.joblib"
 
@@ -113,19 +114,32 @@ def escanear(args: argparse.Namespace) -> dict:
                 "estado_verificacion": "pendiente de revisión",
             }
             completar(hallazgo, etiquetas, catalogo)
+            # Análisis estático complementario (RF04): evidencia y validación, nunca asigna categorías.
+            estaticos = indicadores(numeradas, item["lenguaje"])
+            for indicador in estaticos:
+                indicador["coincide_con_modelo"] = bool(set(indicador["categorias"]) & set(etiquetas))
+            hallazgo["indicadores_estaticos"] = estaticos
+            # CWE: el de las reglas que coinciden con el modelo y el de los fragmentos de entrenamiento más parecidos;
+            # si no hay ninguno, quedan los de la categoría.
+            cwe = [i["cwe"] for i in estaticos if i["coincide_con_modelo"]]
+            cwe += predictor.cwe_similares(codigo, etiquetas) if hasattr(predictor, "cwe_similares") else []
+            if cwe:
+                hallazgo["cwe"] = list(dict.fromkeys(cwe))[:3]
             # Campo opcional (fuera de los 13 del enunciado): tokens que más pesaron para el modelo.
             tokens = explicar(codigo, etiquetas) if explicar else []
             if tokens:
                 hallazgo["explicacion_tokens"] = {"metodo": metodo, "tokens": tokens}
             hallazgos.append(hallazgo)
-    return {"herramienta": "vulnminer", "version": "0.1.0", "modelo": predictor.version,
-            "raiz": str(raiz), "proyecto": raiz.name,
-            "estandares": args.standards, "categorias_disponibles": categorias,
-            "microservicios": servicios,
-            "archivos_analizados": len(clasificables), "archivos_sin_modelo": len(de_servicios) - len(clasificables),
-            "archivos_fuera_de_microservicios": len(archivos) - len(de_servicios),
-            "fragmentos_analizados": fragmentos_analizados,
-            "hallazgos": hallazgos}
+    reporte = {"herramienta": "vulnminer", "version": "0.1.0", "modelo": predictor.version,
+               "raiz": str(raiz), "proyecto": raiz.name,
+               "estandares": args.standards, "categorias_disponibles": categorias,
+               "microservicios": servicios,
+               "archivos_analizados": len(clasificables), "archivos_sin_modelo": len(de_servicios) - len(clasificables),
+               "archivos_fuera_de_microservicios": len(archivos) - len(de_servicios),
+               "fragmentos_analizados": fragmentos_analizados,
+               "hallazgos": hallazgos}
+    reporte["resumen_por_categoria"] = resumen_por_categoria(reporte)
+    return reporte
 
 
 def main() -> int:

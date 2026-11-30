@@ -35,12 +35,22 @@ microservicio, la CLI no analiza nada y termina con código 2.
 Cada hallazgo indica el fragmento analizado (`linea_inicio`-`linea_fin`, y su código en `fragmento`) y la `linea` que
 más pesó en la predicción: la que, al quitarla del fragmento, más baja la puntuación del modelo (oclusión, sin reglas).
 `lineas_relevantes` son las que pesaron al menos la mitad que ella. Es la línea en la que se apoya el modelo, que
-suele ser la vulnerable pero no siempre: por eso el hallazgo sigue siendo potencial. En consola imprime un resumen con los hallazgos más severos
+suele ser la vulnerable pero no siempre: por eso el hallazgo sigue siendo potencial. El `cwe` sale de los fragmentos de
+entrenamiento más parecidos que comparten la categoría (si falta el dataset, se usan los CWE de la categoría). Los dos
+reportes traen además un resumen por categoría y microservicio (`resumen_por_categoria`), con las 20 categorías y su
+estado (evaluada / no evaluada). En consola imprime un resumen con los hallazgos más severos
 (`--max-console` cambia cuántos; el reporte los trae todos). Cada hallazgo es **potencial**: queda como
 `pendiente de revisión` y la severidad es una priorización por categoría, no un CVSS.
 
-Las dependencias (`requirements.txt`, `package.json`) y los `openapi.yml` se descubren y se cuentan, pero **no se
-clasifican**: el dataset de entrenamiento no tiene ejemplos de ese tipo.
+Las dependencias (`requirements.txt`, `package.json`, `pom.xml`, `build.gradle`), los `openapi.yml`, los
+`application.yml`/`.properties` de Spring y el código Java se descubren y se cuentan, pero **no se clasifican**: el dataset
+de entrenamiento no tiene ejemplos de esos tipos.
+
+**Análisis estático complementario (RF04).** `src/vulnminer/reglas.py` busca patrones conocidos en cada fragmento que el
+modelo marcó: comando con shell, SQL concatenado, MD5, `jwt.decode` sin verificar, CORS abierto, contenedor
+privilegiado, etc. Los deja en el hallazgo como `indicadores_estaticos`, con su línea, su CWE y si su categoría coincide
+con la del modelo. **Las reglas no asignan categorías:** sirven como evidencia y validación, como permite el enunciado
+(§7.4). Ver `notebooks/03_modify.ipynb`.
 
 ## Estructura
 
@@ -54,7 +64,7 @@ Cada carpeta tiene su propio `README.md` con el detalle.
 | [`data/raw/`](data/raw/), [`data/external/`](data/external/) | Inventario y fuentes públicas del dataset v0 (las fuentes no van a git) | Sample · Andrés |
 | [`docs/`](docs/) | Guía, fuentes, decisiones de los datasets, diccionario y tabla CWE–OWASP | Sample · Andrés |
 | [`docs/informe/`](docs/informe/) | Informe técnico y resultados de ajuste y evaluación | Stefany · Zaith |
-| [`notebooks/`](notebooks/) | Un notebook por fase SEMMA (Model: 04, 04b y 05) | Andrés (Explore, Assess) · Zaith (Model) |
+| [`notebooks/`](notebooks/) | Un notebook por fase SEMMA: Sample (01), Explore (02), Modify (03), Model (04, 04b y 05) y Assess (06) | Andrés (Sample, Explore, Modify, Assess) · Zaith (Model) |
 | [`scripts/`](scripts/) | Scripts reproducibles: construir datasets, ajustar y evaluar el modelo | Todos |
 | [`src/vulnminer/`](src/vulnminer/) | CLI, fragmentación, predictor, modelos, catálogo OWASP, hallazgos, reportes | Stefany · Zaith |
 | [`models/`](models/) | El modelo serializado (`0.3.0`) y cómo reentrenarlo | Model · Zaith |

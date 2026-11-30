@@ -18,16 +18,18 @@ import re
 from pathlib import Path
 
 EXTENSIONES = {".py": "python", ".js": "javascript", ".jsx": "javascript",
-               ".mjs": "javascript", ".ts": "typescript", ".tsx": "typescript"}
+               ".mjs": "javascript", ".ts": "typescript", ".tsx": "typescript", ".java": "java"}
 CONFIGURACIONES = {"dockerfile": "dockerfile", "docker-compose.yml": "docker-compose",
                    "docker-compose.yaml": "docker-compose", "compose.yml": "docker-compose",
                    "compose.yaml": "docker-compose", "openapi.yml": "openapi",
                    "openapi.yaml": "openapi", "requirements.txt": "dependencias",
-                   "package.json": "dependencias"}
+                   "package.json": "dependencias", "pom.xml": "dependencias", "build.gradle": "dependencias",
+                   "application.yml": "config-spring", "application.yaml": "config-spring",
+                   "application.properties": "config-spring"}
 # Se descubren y se cuentan, pero NO se mandan al modelo: en el dataset de entrenamiento no hay ningún fragmento de
-# estos tipos (`docs/dataset_v0.md`), así que cualquier etiqueta que diera sería ruido. Las dependencias
-# (A03, cadena de suministro) están declaradas como no evaluadas.
-LENGUAJES_SIN_MODELO = {"openapi", "dependencias"}
+# estos tipos (`docs/dataset_v1.md`), así que cualquier etiqueta que diera sería ruido. Las dependencias
+# (A03, cadena de suministro) están declaradas como no evaluadas; Java no es uno de los dos lenguajes cubiertos.
+LENGUAJES_SIN_MODELO = {"openapi", "dependencias", "config-spring", "java"}
 IGNORAR = {".git", ".venv", "venv", "node_modules", "__pycache__", "dist", "build"}
 
 # Un archivo de esta lista en una subcarpeta indica que esa carpeta es la raíz de un servicio.

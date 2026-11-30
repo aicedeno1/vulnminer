@@ -50,6 +50,8 @@ class Predictor:
 
     def __init__(self, ruta: Path, umbral: float = 0.5):
         artefacto = joblib.load(ruta)
+        # `dataset` es relativo a la raíz del repo (models/<artefacto> → raíz); solo lo usa `cwe_similares`.
+        self.dataset = Path(ruta).resolve().parents[1] / artefacto["dataset"] if artefacto.get("dataset") else None
         self.pipeline = artefacto["pipeline"]
         self.binarizador = artefacto["binarizador"]
         self.version = artefacto.get("version", "desconocida")
@@ -98,6 +100,31 @@ class Predictor:
         if len(lineas) > 1 and float(caidas.max()) > 1e-9:
             return [float(c) for c in caidas]
         return [float(c) for c in puntuar(self.pipeline, lineas)[:, indices].sum(axis=1)]
+
+    def cwe_similares(self, codigo: str, etiquetas: list[str], k: int = 5, maximo: int = 2) -> list[str]:
+        """CWE de los `k` fragmentos vulnerables de entrenamiento (train + val) más parecidos que comparten alguna de
+        las `etiquetas`, ordenados por similitud acumulada (coseno sobre el mismo TF-IDF del modelo).
+
+        Así el CWE sale del fragmento y no de la categoría. Devuelve [] si el artefacto no dice de qué dataset salió o
+        el CSV no está; la CLI usa entonces los CWE de la categoría (`hallazgos.completar`).
+        """
+        vectorizador = getattr(self.pipeline, "named_steps", {}).get("tfidf")
+        if vectorizador is None or not getattr(self, "dataset", None) or not self.dataset.exists():
+            return []
+        if getattr(self, "_vecinos", None) is None:  # una vez por Predictor (~1 s)
+            import pandas as pd  # import tardío: solo hace falta si hay hallazgos
+            df = pd.read_csv(self.dataset, keep_default_na=False)
+            df = df[df.particion.isin(["train", "val"]) & (df.vulnerable == 1) & (df.cwe != "")]
+            self._vecinos = (vectorizador.transform(df.codigo.tolist()).tocsr(), df.cwe.str.split(";").tolist(),
+                             [set(f"{o};{a}".split(";")) for o, a in zip(df.owasp_2025, df.api_2023)])
+        matriz, cwes, categorias = self._vecinos
+        sim = (matriz @ vectorizador.transform([codigo]).T).toarray().ravel()
+        candidatos = [i for i in np.argsort(-sim) if categorias[i] & set(etiquetas)][:k]
+        votos: dict[str, float] = {}
+        for i in candidatos:
+            for cwe in cwes[i]:
+                votos[cwe] = votos.get(cwe, 0.0) + float(sim[i])
+        return sorted(votos, key=lambda c: -votos[c])[:maximo]
 
     def _indices(self, etiquetas: list[str]) -> list[int]:
         return [i for i, clase in enumerate(self.binarizador.classes_) if clase in set(etiquetas)]
