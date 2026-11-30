@@ -104,9 +104,11 @@ python scripts/construir_tabla_cwe_owasp.py   # A5: docs/tabla_cwe_owasp.csv (20
 
 ```powershell
 python scripts/generar_diccionario_datos.py   # A6: docs/diccionario_datos.md y .csv (falla si el CSV y el diccionario no coinciden)
+python scripts/generar_diccionario_datos_v1.py  # A6: docs/diccionario_datos_v1.md y .csv (diccionario del dataset v1)
 ```
 
 `docs/diccionario_datos.md` describe cada columna de `dataset_v0.csv` y cuáles NO deben usarse como entrada del modelo.
+`docs/diccionario_datos_v1.md` describe cada columna de `dataset_v1.csv` (el del modelo actual) con los motivos de descarte.
 
 Detalle en `docs/fuentes.md` (fuentes y licencias), `docs/seleccion_a3.md` (qué se seleccionó y qué falta) y
 `docs/dataset_v0.md` (el dataset, sus columnas y sus límites). `src/vulnminer/fragmentos.py` corta y limpia el código y

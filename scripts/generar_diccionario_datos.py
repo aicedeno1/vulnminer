@@ -189,8 +189,9 @@ def leer(ruta):
     return pd.read_csv(ruta, keep_default_na=False)
 
 
-def verificar(df):
-    """Devuelve la lista de problemas entre el CSV y las definiciones (vacía si todo coincide)."""
+def verificar(df, D=D, temas=TEMAS):
+    """Devuelve la lista de problemas entre el CSV y las definiciones (vacía si todo coincide).
+    `D` y `temas` por defecto son los de v0; generar_diccionario_datos_v1.py pasa los suyos."""
     problemas = []
     if list(df.columns) != list(D):
         faltan = [c for c in D if c not in df.columns]
@@ -205,20 +206,26 @@ def verificar(df):
             fuera = vistos - set(d["valores"])
             if fuera:
                 problemas.append(f"`{nombre}` tiene valores no documentados: {sorted(map(str, fuera))}")
-        if d["tipo"].startswith("entero") and not pd.api.types.is_integer_dtype(df[nombre]):
-            problemas.append(f"`{nombre}` debería ser entero")
-    if "tema" in df.columns and set(df.tema) - set(TEMAS):
-        problemas.append(f"temas sin describir: {sorted(set(df.tema) - set(TEMAS))}")
+        if d["tipo"].startswith("entero"):
+            s = df[nombre].astype(str)
+            vacio_permitido = "vacío" in d["tipo"]  # p. ej. «entero o vacío» (líneas que la fuente no da)
+            if not s[s != ""].str.fullmatch(r"\d+").all() or (not vacio_permitido and (s == "").any()):
+                problemas.append(f"`{nombre}` debería ser entero")
+    if "tema" in df.columns and set(df.tema) - set(temas):
+        problemas.append(f"temas sin describir: {sorted(set(df.tema) - set(temas))}")
     return problemas
 
 
-def observado(df, nombre):
+def observado(df, nombre, D=D):
     s = df[nombre]
     vacios = int((s.astype(str) == "").sum())
     partes = [f"{len(s) - vacios} con valor, {vacios} vacíos", f"{s.nunique()} distintos"]
     d = D[nombre]
     if pd.api.types.is_integer_dtype(s):
         partes.append(f"mín {int(s.min())}, máx {int(s.max())}")
+    elif d["tipo"].startswith("entero"):
+        n = pd.to_numeric(s[s.astype(str) != ""])
+        partes.append(f"mín {int(n.min())}, máx {int(n.max())}")
     elif d["valores"] is not None or s.nunique() <= 8:
         partes.append("frecuencias: " + ", ".join(f"`{v or '(vacío)'}` {n}" for v, n in s.value_counts().items()))
     elif nombre == "codigo":
@@ -226,9 +233,9 @@ def observado(df, nombre):
     return "; ".join(partes)
 
 
-def catalogo_temas(df):
+def catalogo_temas(df, temas=TEMAS):
     filas = []
-    for tema, texto in TEMAS.items():
+    for tema, texto in temas.items():
         x = df[df.tema == tema]
         if x.empty:
             continue
@@ -239,14 +246,17 @@ def catalogo_temas(df):
     return filas
 
 
-def catalogo_categorias(df):
+CATEGORIAS_V0 = ["A01:2025", "A02:2025", "A04:2025", "A05:2025", "A07:2025", "API2:2023", "API3:2023", "API7:2023", "API8:2023"]
+
+
+def catalogo_categorias(df, codigos=CATEGORIAS_V0):
     nombres = {}
     if TABLA_CWE.exists():
         t = leer(TABLA_CWE).drop_duplicates("categoria")
         nombres = {r.categoria: (r.categoria_nombre_es, r.categoria_nombre_en) for r in t.itertuples()}
     v = df[df.vulnerable == 1]
     filas = []
-    for c in ["A01:2025", "A02:2025", "A04:2025", "A05:2025", "A07:2025", "API2:2023", "API3:2023", "API7:2023", "API8:2023"]:
+    for c in codigos:
         n = int(((v.owasp_2025 == c) | (v.api_2023 == c)).sum())
         es, en = nombres.get(c, ("", ""))
         filas.append((c, es, en, n))
@@ -266,32 +276,7 @@ def escribir(df):
     a("- Leer con `pd.read_csv(ruta, keep_default_na=False)`: así los vacíos significativos de `owasp_2025`, `api_2023` y `par_id` quedan como cadena vacía y "
       "no como `NaN`, y un fragmento cuyo texto fuera `NA` o `None` no se convierte en nulo.")
     a("- Un registro = un fragmento de código (acuerdo E2). La unidad de la etiqueta es el fragmento, no el archivo.\n")
-    a("## Resumen por rol\n")
-    a("| Rol | Columnas | Qué hacer |\n|---|---|---|")
-    roles = {}
-    for nombre, d in D.items():
-        roles.setdefault((d["rol"], d["uso"]), []).append(f"`{nombre}`")
-    for (rol, uso), cols in sorted(roles.items(), key=lambda kv: [OBJETIVO, ENTRADA, AUX].index(kv[0][1]) if kv[0][1] in (OBJETIVO, ENTRADA, AUX) else 9):
-        etiqueta_rol = f"**{uso}**" if rol == uso else f"{rol} · **{uso}**"
-        a(f"| {etiqueta_rol} | {', '.join(cols)} | {esc(MOTIVO_ROL[rol] if uso == NO_ENTRADA else USO[uso])} |")
-    a("")
-    a("**Regla de oro para Zaith (Z2):** la entrada es `codigo` (y, con cuidado, `lenguaje` y `n_lineas`). `tema`, `cwe` y `fuente` equivalen a la etiqueta "
-      "o a la procedencia; si entran al modelo, las métricas saldrán perfectas y no valdrán nada.\n")
-    a("## Columnas\n")
-    a("| # | Columna | Tipo | Rol | Uso en el modelo |\n|---|---|---|---|---|")
-    for i, (nombre, d) in enumerate(D.items(), 1):
-        a(f"| {i} | `{nombre}` | {d['tipo']} | {d['rol']} | {d['uso']} |")
-    a("")
-    for nombre, d in D.items():
-        a(f"### `{nombre}`\n")
-        a(f"{d['descripcion']}\n")
-        a(f"- **Tipo:** {d['tipo']} · **Rol:** {d['rol']} · **Uso en el modelo:** {d['uso']}")
-        if d["formato"]:
-            a(f"- **Formato / valores:** {d['formato']}")
-        if d["valores"] is not None and nombre not in ("metodo_etiqueta",):
-            a("- **Valores permitidos:** " + ", ".join(f"`{v if v != '' else '(vacío)'}`" for v in d["valores"]))
-        a(f"- **Origen:** {d['origen']}")
-        a(f"- **Observado:** {observado(df, nombre)}\n")
+    L += columnas_md(df)
     a("## Catálogo de temas (`tema`)\n")
     a("Cada tema debería verse en su versión vulnerable (`vulnerable = 1`) y en su versión segura (`vulnerable = 0`). **Los que tienen 0 en «No vulnerables» "
       "todavía no tienen versión segura** (faltan casos controlados). Un fragmento seguro no lleva categorías.\n")
@@ -327,12 +312,49 @@ def escribir(df):
     a("- `data/raw/inventario_a3.csv`: archivo intermedio (un archivo de la fuente por fila, antes de cortar en fragmentos). No forma parte del dataset.\n")
     with open(SALIDA_MD, "w", encoding="utf-8", newline="\n") as f:  # LF en todos los sistemas (como los CSV)
         f.write("\n".join(L))
+    escribir_csv(df, SALIDA_CSV)
+
+
+def columnas_md(df, D=D):
+    """Secciones «Resumen por rol» y «Columnas» (comunes a los diccionarios de v0 y v1)."""
+    L = []
+    a = L.append
+    a("## Resumen por rol\n")
+    a("| Rol | Columnas | Qué hacer |\n|---|---|---|")
+    roles = {}
+    for nombre, d in D.items():
+        roles.setdefault((d["rol"], d["uso"]), []).append(f"`{nombre}`")
+    for (rol, uso), cols in sorted(roles.items(), key=lambda kv: [OBJETIVO, ENTRADA, AUX].index(kv[0][1]) if kv[0][1] in (OBJETIVO, ENTRADA, AUX) else 9):
+        etiqueta_rol = f"**{uso}**" if rol == uso else f"{rol} · **{uso}**"
+        a(f"| {etiqueta_rol} | {', '.join(cols)} | {esc(MOTIVO_ROL[rol] if uso == NO_ENTRADA else USO[uso])} |")
+    a("")
+    a("**Regla de oro para Zaith (Z2):** la entrada es `codigo` (y, con cuidado, `lenguaje` y `n_lineas`). `tema`, `cwe` y `fuente` equivalen a la etiqueta "
+      "o a la procedencia; si entran al modelo, las métricas saldrán perfectas y no valdrán nada.\n")
+    a("## Columnas\n")
+    a("| # | Columna | Tipo | Rol | Uso en el modelo |\n|---|---|---|---|---|")
+    for i, (nombre, d) in enumerate(D.items(), 1):
+        a(f"| {i} | `{nombre}` | {d['tipo']} | {d['rol']} | {d['uso']} |")
+    a("")
+    for nombre, d in D.items():
+        a(f"### `{nombre}`\n")
+        a(f"{d['descripcion']}\n")
+        a(f"- **Tipo:** {d['tipo']} · **Rol:** {d['rol']} · **Uso en el modelo:** {d['uso']}")
+        if d["formato"]:
+            a(f"- **Formato / valores:** {d['formato']}")
+        if d["valores"] is not None and nombre not in ("metodo_etiqueta",):
+            a("- **Valores permitidos:** " + ", ".join(f"`{v if v != '' else '(vacío)'}`" for v in d["valores"]))
+        a(f"- **Origen:** {d['origen']}")
+        a(f"- **Observado:** {observado(df, nombre, D)}\n")
+    return L
+
+
+def escribir_csv(df, salida, D=D):
     filas = []
     for i, (nombre, d) in enumerate(D.items(), 1):
         filas.append(dict(orden=i, columna=nombre, tipo=d["tipo"], rol=d["rol"], uso_en_modelo=d["uso"], formato=d["formato"],
                           valores_permitidos=";".join("(vacío)" if v == "" else str(v) for v in d["valores"]) if d["valores"] is not None else "",
-                          descripcion=re.sub(r"[*`]", "", d["descripcion"]), origen=d["origen"], observado=observado(df, nombre)))
-    pd.DataFrame(filas).to_csv(SALIDA_CSV, index=False, encoding="utf-8", lineterminator="\n")
+                          descripcion=re.sub(r"[*`]", "", d["descripcion"]), origen=d["origen"], observado=observado(df, nombre, D)))
+    pd.DataFrame(filas).to_csv(salida, index=False, encoding="utf-8", lineterminator="\n")
 
 
 def main():
