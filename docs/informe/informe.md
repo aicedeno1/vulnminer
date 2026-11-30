@@ -218,15 +218,51 @@ En cambio, 64 de los 174 vulnerables no reciben ninguna (recall 0,63).
 
 ## 6. Limitaciones
 
-- El baseline depende de la representatividad y calidad del dataset disponible.
-- La severidad es una priorización por categoría, no una puntuación CVSS.
-- Las etiquetas y CWE son candidatos; requieren revisión humana.
-- Las categorías no incluidas en el dataset se consideran no evaluadas (API3:2023 entre ellas).
-- A07, API2 y API7 aprenden sobre todo valores memorizados de pocos proyectos (F1 en test ≤ 0,24);
-  API4 se mide sobre todo con casos controlados.
+**Del modelo**
+
+- **Sobreajuste.** Es la limitación principal. El F1 macro es 0,94 sobre los datos de entrenamiento y 0,48 en test, el
+  mismo valor que estimó la validación cruzada agrupada (0,47). El modelo memoriza valores y estilos de pocos proyectos:
+  - en A07 y API2, el token con más peso es el valor `hgfedcba`, y su F1 baja de 0,88–0,89 a 0,24 y 0,22;
+  - KICS domina A02 y API8, y CodeQL domina API7 (F1 0,17 en test).
+- **El rendimiento cae con código real.** El recall de detección es 0,89 en CodeQL (patrones de libro), 0,49 en CVEfixes
+  y 0,22 en CrossVul (commits de corrección reales). En un proyecto desconocido conviene esperar algo más cercano a las
+  dos últimas cifras.
+- **Es conservador.** Se priorizó no marcar código normal: la precisión de detección es 0,91, pero el 37 % de los
+  vulnerables de test (64 de 174) no recibe ninguna categoría. Python se detecta peor que JavaScript (recall 0,46 frente
+  a 0,73).
+- **Patrones que no detecta.** En el demo no detecta un Dockerfile sin `USER` ni un secreto JWT escrito en el código.
+  Además, marca como API4 rutas Express normales que leen `req.body` (4 falsos positivos): es el estilo de los casos
+  controlados de API4, que el modelo memorizó.
+
+**De los datos**
+
+- API4 se mide sobre todo con 40 pares controlados escritos por el equipo, así que su F1 en test es optimista.
+- La etiqueta de CVEfixes y CrossVul es «fragmento tocado por la corrección», no «fragmento vulnerable» (confianza
+  `media`). Parte de los errores de esas fuentes puede ser ruido de la etiqueta.
+- El JavaScript no vulnerable viene casi todo de librerías, y TypeScript solo tiene 15 registros (3 en test). No se
+  puede concluir nada sobre TypeScript.
 - La limpieza no quita los docstrings de Python, que provocan parte de los falsos positivos.
-- Se priorizó no marcar código normal: el 37 % de los fragmentos vulnerables de test pasa sin categoría.
-- El análisis es estático y no reemplaza pruebas dinámicas ni revisión del despliegue.
+
+**Del alcance**
+
+- Se evalúan 9 de las 20 categorías: A01, A02, A04, A05 y A07, y API2, API4, API7 y API8. Las demás, API3 entre
+  ellas, figuran como no evaluadas en el reporte.
+- Las dependencias, los OpenAPI, los `application.yml`/`.properties` y el código Java se descubren y se cuentan, pero no
+  se clasifican.
+- El análisis es estático. No reemplaza las pruebas dinámicas ni la revisión del despliegue, y no puede ver
+  vulnerabilidades que dependen de la configuración en tiempo de ejecución.
+
+**De la salida**
+
+- Los hallazgos son potenciales; ninguno sale como vulnerabilidad confirmada. Las categorías y los CWE son candidatos y
+  requieren revisión humana. Los CWE salen de las reglas que coinciden con el modelo o de los fragmentos de
+  entrenamiento más parecidos.
+- La regla de «pendiente de revisión» solo marca los hallazgos dudosos que ninguna regla estática confirma. En el demo
+  marca 2 de los 7 errores. Los falsos positivos que el modelo da con mucha seguridad (los de API4) siguen saliendo como
+  `potencial`.
+- La severidad es una priorización por categoría, no una puntuación CVSS.
+- Las reglas estáticas cubren solo el 26 % de los vulnerables del dataset. No tener una regla que coincida no significa
+  que el hallazgo sea falso.
 
 ## 7. Conclusiones
 

@@ -150,8 +150,11 @@ ul.tokens {{ margin: .2rem 0; padding-left: 1rem; font-size: .8rem; }}
 
 
 def _ordenar(hallazgos: list[dict]) -> list[dict]:
-    """Más severos primero y, dentro de cada severidad, los de mayor confianza del modelo."""
-    return sorted(hallazgos, key=lambda h: (_ORDEN_SEVERIDAD.get(h.get("severidad"), 3),
+    """Primero los que una regla estática confirma, al final los pendientes de revisión; dentro de cada grupo, más
+    severos primero y luego los de mayor confianza del modelo."""
+    return sorted(hallazgos, key=lambda h: (str(h.get("estado_verificacion", "")).startswith("pendiente"),
+                                            not any(i.get("coincide_con_modelo") for i in h.get("indicadores_estaticos", [])),
+                                            _ORDEN_SEVERIDAD.get(h.get("severidad"), 3),
                                             -float(h.get("confianza_modelo", 0)), h["archivo"], h["linea_inicio"]))
 
 
