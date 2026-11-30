@@ -217,7 +217,7 @@ De dónde sale `cwe`: `fuente` si lo trae la fuente (CodeQL, KICS, CVEfixes y Cr
 
 ### `owasp_2025`
 
-Categoría OWASP Top 10:2025. **Parte multietiqueta del objetivo** junto con `api_2023`. **Vacío = ninguna**: todo fragmento no vulnerable. Las categorías salen del CWE a través de `docs/tabla_cwe_owasp.csv`, limitadas a las evaluadas: A01, A02, A04, A05 y A07. Hoy ninguna fila lleva más de un código en esta columna.
+Categoría OWASP Top 10:2025. **Parte multietiqueta del objetivo** junto con `api_2023`. **Vacío = ninguna**: todo fragmento no vulnerable. Las categorías salen del CWE a través de `docs/owasp/tabla_cwe_owasp.csv`, limitadas a las evaluadas: A01, A02, A04, A05 y A07. Hoy ninguna fila lleva más de un código en esta columna.
 
 - **Tipo:** texto · **Rol:** etiqueta · **Uso en el modelo:** objetivo
 - **Formato / valores:** `A0n:2025` o vacío
@@ -398,7 +398,7 @@ A02:2025, A02:2025 | 8 | 0 | python |
 | `API7:2023` | Falsificación de solicitudes del lado del servidor | Server Side Request Forgery | 50 |
 | `API8:2023` | Configuración de seguridad incorrecta | Security Misconfiguration | 61 |
 
-Las otras 11 categorías de los dos estándares **no están evaluadas** (ver `docs/tabla_cwe_owasp.csv`). API3:2023 se quitó del v1 (el único fragmento era CWE-915 y no había datos suficientes).
+Las otras 11 categorías de los dos estándares **no están evaluadas** (ver `docs/owasp/tabla_cwe_owasp.csv`). API3:2023 se quitó del v1 (el único fragmento era CWE-915 y no había datos suficientes).
 
 ## Motivos de descarte
 

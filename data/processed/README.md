@@ -18,8 +18,8 @@ sin comentarios.
   para que un mismo proyecto o archivo, y sus casi duplicados, no queden a la vez en train y en test.
 - `fuente`, `proyecto_origen`, `confianza_etiqueta`: de dónde sale cada fila (útil para analizar errores).
 
-El significado de todas las columnas está en [`../../docs/diccionario_datos.md`](../../docs/diccionario_datos.md) (v0) y
-[`../../docs/diccionario_datos_v1.md`](../../docs/diccionario_datos_v1.md) (v1).
+El significado de todas las columnas está en [`../../docs/datos/diccionario_datos.md`](../../docs/datos/diccionario_datos.md) (v0) y
+[`../../docs/datos/diccionario_datos_v1.md`](../../docs/datos/diccionario_datos_v1.md) (v1).
 
 ## Uso
 

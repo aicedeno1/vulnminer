@@ -46,14 +46,14 @@ Fragmentos vulnerables por categoría (uno puede llevar dos, una de cada estánd
 
 Longitud del código (líneas, sin comentarios): mediana 6, percentil 90 = 16, máximo 60.
 
-**Meta del PDF (≥500 registros, ≥100 no vulnerables): 619 registros, pero solo 88 no vulnerables. NO se cumple todavía.** Los 100 se alcanzan con los casos controlados seguros (`docs/seleccion_a3.md`, sección 4).
+**Meta del PDF (≥500 registros, ≥100 no vulnerables): 619 registros, pero solo 88 no vulnerables. NO se cumple todavía.** Los 100 se alcanzan con los casos controlados seguros (`docs/datos/seleccion_a3.md`, sección 4).
 
-## Columnas (resumen; el diccionario completo está en `docs/diccionario_datos.md`)
+## Columnas (resumen; el diccionario completo está en `docs/datos/diccionario_datos.md`)
 
 `id` · `fuente` · `url_fuente` · `commit` · `licencia` · `tipo_origen` · `ruta_original` · `linea_inicio` · `linea_fin` (procedencia, para trazabilidad) · `proyecto_origen` · `grupo_particion` (= fuente + archivo) · `particion_v0` (train/val/test, **provisional**) · `lenguaje` · **`vulnerable`** (1/0) · `tema` · `cwe` · `cwe_origen` · **`owasp_2025`** · **`api_2023`** (multietiqueta, separadas por `;`) · `confianza_etiqueta` · `metodo_etiqueta` · `par_id` (une la versión vulnerable y la segura de una misma función de VAmPI) · `n_lineas` · `hash_codigo` · `nombre_delata_etiqueta` · **`codigo`** (con comentarios quitados).
 
 - Un fragmento **no vulnerable** no lleva categorías (equivale a «ninguna»). `tema` indica qué patrón implementa de forma segura (p. ej. `path_traversal`).
-- `cwe` sale de la carpeta de CodeQL o del `metadata.json` de KICS (`cwe_origen = fuente`); en Bandit y VAmPI lo propone A5 (`cwe_origen = propuesto_a5`, ver `docs/cwe_owasp.md`). Los fragmentos de `debug_activo` llevan `CWE-215;CWE-489`.
+- `cwe` sale de la carpeta de CodeQL o del `metadata.json` de KICS (`cwe_origen = fuente`); en Bandit y VAmPI lo propone A5 (`cwe_origen = propuesto_a5`, ver `docs/owasp/cwe_owasp.md`). Los fragmentos de `debug_activo` llevan `CWE-215;CWE-489`.
 - Las categorías de los fragmentos vulnerables son **provisionales** (pestaña «Categorías» del Excel), no vienen de una tabla CWE–OWASP validada.
 
 ## Cómo se etiquetó

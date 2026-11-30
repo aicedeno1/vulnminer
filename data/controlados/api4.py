@@ -3,7 +3,7 @@
 Cada caso es un PAR: la versión vulnerable y su corrección, escritas por el equipo imitando código de microservicios
 (Flask, FastAPI, Express). Es DATO, no código que se ejecute: `scripts/construir_dataset_v1.py` lo lee como texto.
 CWE-770 (asignación sin límites) o CWE-400 (consumo de recursos no controlado), los dos de API4 según
-docs/tabla_cwe_owasp.csv. Los nombres evitan palabras que delaten la etiqueta (bad, safe, vuln…).
+docs/owasp/tabla_cwe_owasp.csv. Los nombres evitan palabras que delaten la etiqueta (bad, safe, vuln…).
 """
 
 CASOS = [

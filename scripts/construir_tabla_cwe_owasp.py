@@ -7,9 +7,9 @@ Los datos de abajo se copiaron el 23-nov-2026 de las páginas OFICIALES de OWASP
 Las erratas de las propias páginas se corrigen con MITRE y se anotan en la columna `nota` (ver NOTAS).
 
 Genera:
-  docs/tabla_cwe_owasp.csv          una fila por (categoría, CWE): las 20 categorías
-  docs/tabla_temas_cwe_owasp.csv    los temas del dataset_v0 contrastados con la tabla (¿respaldadas por un CWE?)
-  docs/candidatos_codeql_por_cwe.csv carpetas de CodeQL aún sin usar que la tabla respalda para categorías evaluadas
+  docs/owasp/tabla_cwe_owasp.csv          una fila por (categoría, CWE): las 20 categorías
+  docs/owasp/tabla_temas_cwe_owasp.csv    los temas del dataset_v0 contrastados con la tabla (¿respaldadas por un CWE?)
+  docs/owasp/candidatos_codeql_por_cwe.csv carpetas de CodeQL aún sin usar que la tabla respalda para categorías evaluadas
                                     (solo si data/external/codeql existe)
 
 Uso:  python scripts/construir_tabla_cwe_owasp.py
@@ -25,7 +25,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "src"))
 from vulnminer.fragmentos import contar_marcas  # noqa: E402
 
-DOCS = RAIZ / "docs"
+DOCS = RAIZ / "docs" / "owasp"
 EXT_CODIGO = {".py", ".js", ".jsx", ".mjs", ".ts", ".tsx"}
 EVALUADAS = ["A01:2025", "A02:2025", "A04:2025", "A05:2025", "A07:2025", "API2:2023", "API4:2023", "API7:2023", "API8:2023"]
 URL_T10 = "https://top10.owasp.org/2025/"
@@ -471,7 +471,7 @@ def main():
     ok = verificar(df)
     DOCS.mkdir(exist_ok=True)
     df.to_csv(DOCS / "tabla_cwe_owasp.csv", index=False, encoding="utf-8", lineterminator="\n")
-    print(f"\nEscrito docs/tabla_cwe_owasp.csv: {len(df)} filas, {df.categoria.nunique()} categorías")
+    print(f"\nEscrito docs/owasp/tabla_cwe_owasp.csv: {len(df)} filas, {df.categoria.nunique()} categorías")
     t = temas(df)
     t.to_csv(DOCS / "tabla_temas_cwe_owasp.csv", index=False, encoding="utf-8", lineterminator="\n")
     pd.set_option("display.width", 250)

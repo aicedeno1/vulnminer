@@ -11,7 +11,7 @@ Casos escritos por el equipo para categorías sin datos públicos suficientes. C
 ## Agregar casos
 
 1. Copia la forma de un caso de `api4.py`: `dict(lenguaje=..., cwe=..., vulnerable='''...''', corregido='''...''')`.
-   La categoría OWASP no se escribe: sale del CWE a través de `docs/tabla_cwe_owasp.csv`. Puedes crear un archivo
+   La categoría OWASP no se escribe: sale del CWE a través de `docs/owasp/tabla_cwe_owasp.csv`. Puedes crear un archivo
    nuevo (`api3.py`, por ejemplo); el script lee todos los `*.py` de esta carpeta.
 2. Escribe variantes realistas, con nombres neutros. Los identificadores que delatan la etiqueta (`bad_`, `vuln`,
    `unsafe`…) se borran al normalizar, pero no los pongas.

@@ -7,8 +7,8 @@ Scripts reproducibles de cada fase (semilla 0). Se ejecutan desde la **raíz del
 
 | Orden | Script | Lee | Escribe |
 |---|---|---|---|
-| 1 | `ajustar_modelo.py` | `data/processed/dataset_v1.csv` (solo train y val) | `docs/informe/ajuste_modelo.{json,md}` |
-| 2 | `evaluar_modelos.py` | lo anterior + test (una sola vez) | `models/vulnminer_baseline.joblib`, `docs/informe/evaluacion_modelos.{json,md}` |
+| 1 | `ajustar_modelo.py` | `data/processed/dataset_v1.csv` (solo train y val) | `docs/modelo/ajuste_modelo.{json,md}` |
+| 2 | `evaluar_modelos.py` | lo anterior + test (una sola vez) | `models/vulnminer_baseline.joblib`, `docs/modelo/evaluacion_modelos.{json,md}` |
 
 Paso a paso en [`../models/README.md`](../models/README.md).
 
@@ -27,11 +27,11 @@ Qué datos necesita: [`../data/README.md`](../data/README.md).
 |---|---|---|
 | 1 | `descargar_fuentes.py` | Clona Bandit, VAmPI, KICS y CodeQL en `data/external/` (requiere `git`) |
 | 2 | `inventario_a3.py` | Inventario de archivos candidatos → `data/raw/inventario_a3.csv` |
-| 3 | `construir_tabla_cwe_owasp.py` | Tabla CWE → OWASP 2025 / API 2023 → `docs/tabla_cwe_owasp.csv` (la usan el dataset y la CLI) |
+| 3 | `construir_tabla_cwe_owasp.py` | Tabla CWE → OWASP 2025 / API 2023 → `docs/owasp/tabla_cwe_owasp.csv` (la usan el dataset y la CLI) |
 | 4 | `construir_dataset_v0.py` | Fragmenta y etiqueta → `data/processed/dataset_v0*.csv` |
 | 5 | `validar_dataset_v0.py` | Comprobaciones del v0 |
-| 6 | `generar_diccionario_datos.py` | `docs/diccionario_datos.{md,csv}` (v0) |
-| 7 | `generar_diccionario_datos_v1.py` | `docs/diccionario_datos_v1.{md,csv}` (v1) |
+| 6 | `generar_diccionario_datos.py` | `docs/datos/diccionario_datos.{md,csv}` (v0) |
+| 7 | `generar_diccionario_datos_v1.py` | `docs/datos/diccionario_datos_v1.{md,csv}` (v1) |
 
 ## No usar para el modelo actual
 

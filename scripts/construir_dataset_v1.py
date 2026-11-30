@@ -3,11 +3,11 @@
 
 Escribe `data/processed/dataset_v1.csv` (mismas columnas que v0, con `particion` en vez de `particion_v0` y `cve_id`
 nuevo) y `data/processed/dataset_v1_resumen.json` (cuánto se descartó y por qué). Todo es reproducible con SEMILLA.
-Las decisiones y las cifras están en `docs/dataset_v1.md`.
+Las decisiones y las cifras están en `docs/datos/dataset_v1.md`.
 
 Uso:  python scripts/construir_dataset_v1.py --datos <carpeta data con python/ y javascript/>
 
-Las fuentes crudas NO se versionan (ver docs/dataset_v1.md, sección «De dónde salen»). Las librerías de código común
+Las fuentes crudas NO se versionan (ver docs/datos/dataset_v1.md, sección «De dónde salen»). Las librerías de código común
 se leen de lo que haya instalado (paquetes de Python y `npm root -g`); su versión queda anotada en `commit`.
 """
 from __future__ import annotations
@@ -40,7 +40,7 @@ V0 = RAIZ / "data" / "processed" / "dataset_v0.csv"
 SALIDA = RAIZ / "data" / "processed" / "dataset_v1.csv"
 RESUMEN = RAIZ / "data" / "processed" / "dataset_v1_resumen.json"
 CONTROLADOS = RAIZ / "data" / "controlados"
-TABLA = RAIZ / "docs" / "tabla_cwe_owasp.csv"
+TABLA = RAIZ / "docs" / "owasp" / "tabla_cwe_owasp.csv"
 warnings.filterwarnings("ignore", category=SyntaxWarning)  # avisos del código ANALIZADO
 # StratifiedGroupKFold avisa si un estrato tiene menos filas que pliegues; el coste de `particionar` ya lo controla.
 warnings.filterwarnings("ignore", message="The least populated class")
@@ -60,7 +60,7 @@ TOPE_REPO = 25            # filas vulnerables nuevas por repositorio
 PROPORCION_NO_VUL = 0.40  # objetivo por familia de lenguaje (python, javascript)
 MAX_CAMBIOS_CROSSVUL = 3  # más cambios (fragmentos de CrossVul o métodos de un CVE) = refactorización: no se sabe cuál es el vulnerable
 COMUNES_POR_ARCHIVO = 3
-MAX_METODOS_CVE = 3        # probado 3, 5 y 10 (docs/dataset_v1.md): con más, entra el ruido de commits grandes
+MAX_METODOS_CVE = 3        # probado 3, 5 y 10 (docs/datos/dataset_v1.md): con más, entra el ruido de commits grandes
 POR_PAQUETE = 40          # fragmentos por librería: un grupo grande desequilibra los pliegues de la partición
 MIN_LINEAS = 2
 MAX_CHARS = 6000
@@ -173,7 +173,7 @@ def leer_v0() -> pd.DataFrame:
 
 
 def leer_cvefixes(ruta: Path, lenguaje: str, mapa) -> tuple[list[dict], list[dict]]:
-    """Métodos «tocados por el commit de corrección». `patch` NO está alineado con su fila (ver docs/dataset_v1.md):
+    """Métodos «tocados por el commit de corrección». `patch` NO está alineado con su fila (ver docs/datos/dataset_v1.md):
     el par corregido se busca dentro del mismo repositorio por similitud."""
     d = pd.read_csv(ruta, usecols=["vul_code", "patch", "method_name", "file_name", "repo_url", "cve_id", "cwe_id"])
     n = len(d)

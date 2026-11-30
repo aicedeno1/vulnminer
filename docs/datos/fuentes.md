@@ -1,6 +1,6 @@
 # Fuentes de datos (tarea A2 · fase Sample)
 
-Fecha de la revisión: 23-nov-2026. La revisión inicial fue solo lectura de las páginas de cada proyecto. Después (A3) se clonaron, solo con las carpetas de prueba, Bandit, VAmPI, KICS y CodeQL en `data/external/` (ver `docs/seleccion_a3.md`); lo que se confirmó con esos clones lleva **✔**.
+Fecha de la revisión: 23-nov-2026. La revisión inicial fue solo lectura de las páginas de cada proyecto. Después (A3) se clonaron, solo con las carpetas de prueba, Bandit, VAmPI, KICS y CodeQL en `data/external/` (ver `docs/datos/seleccion_a3.md`); lo que se confirmó con esos clones lleva **✔**.
 Marcas: **✔** = lo leí en la página del proyecto · **⚠** = no aparece en lo que leí o viene solo de un buscador; hay que confirmarlo antes de usarlo.
 
 Categorías que cubrimos (acuerdo E1): A01, A02, A04, A05, A07 (Top 10:2025) y API2, API3, API7, API8 (API 2023).
@@ -39,7 +39,7 @@ Lenguajes: Python y JavaScript, más archivos de configuración (Dockerfile, doc
 - ✔ Licencia MIT para el repo (queries y librerías). El motor (CLI) tiene otra licencia, pero **no lo usamos**: solo leemos los archivos de prueba.
 - ✔ `python/ql/test/query-tests/Security/` tiene ~51 carpetas por CWE (p. ej. `CWE-022-PathInjection`, `CWE-078-CommandInjection`, `CWE-089-SqlInjection`, `CWE-327-InsecureProtocol`, `CWE-798-HardcodedCredentials`, `CWE-918-ServerSideRequestForgery`).
 - ✔ La alerta se marca con `# $ Alert` (Python) y `// $ Alert` (JS); lo seguro, con `# GOOD`, `# OK` o `// OK`. JS organiza las pruebas en subcarpetas por consulta (p. ej. `CWE-022/TaintedPath`). Se asignó el tema leyendo el `.qlref` de cada carpeta, no por número de CWE.
-- ✔ Hay 51 carpetas de seguridad en Python y 57 en JS; usamos 17 y 16 (detalle en `docs/seleccion_a3.md`).
+- ✔ Hay 51 carpetas de seguridad en Python y 57 en JS; usamos 17 y 16 (detalle en `docs/datos/seleccion_a3.md`).
 - Aporta: A01 (path traversal), A05, A04, A07, API7 (SSRF), A02 (CORS y debug en Python). Las carpetas por CWE ayudan con la tabla CWE–OWASP (A5).
 
 ### KICS — https://github.com/Checkmarx/kics

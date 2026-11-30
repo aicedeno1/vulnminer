@@ -27,7 +27,7 @@ CONFIGURACIONES = {"dockerfile": "dockerfile", "docker-compose.yml": "docker-com
                    "application.yml": "config-spring", "application.yaml": "config-spring",
                    "application.properties": "config-spring"}
 # Se descubren y se cuentan, pero NO se mandan al modelo: en el dataset de entrenamiento no hay ningún fragmento de
-# estos tipos (`docs/dataset_v1.md`), así que cualquier etiqueta que diera sería ruido. Las dependencias
+# estos tipos (`docs/datos/dataset_v1.md`), así que cualquier etiqueta que diera sería ruido. Las dependencias
 # (A03, cadena de suministro) están declaradas como no evaluadas; Java no es uno de los dos lenguajes cubiertos.
 LENGUAJES_SIN_MODELO = {"openapi", "dependencias", "config-spring", "java"}
 IGNORAR = {".git", ".venv", "venv", "node_modules", "__pycache__", "dist", "build"}

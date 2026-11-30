@@ -12,7 +12,7 @@ NO usa `test`. Orden:
 Métrica de selección: media de (F1 macro de las 9 categorías evaluadas, F1 de «no vulnerable»). La segunda es la que
 mide los falsos positivos que ve la CLI sobre código normal. Los algoritmos se comparan con su umbral por categoría
 ajustado fuera de pliegue (`ajustar_umbrales`): con 0,5 fijo, un modelo calibrado (cuyas probabilidades siguen la
-frecuencia real de cada categoría) queda en desventaja sin ser peor. Escribe docs/informe/ajuste_modelo.{json,md}.
+frecuencia real de cada categoría) queda en desventaja sin ser peor. Escribe docs/modelo/ajuste_modelo.{json,md}.
 Uso:  python scripts/ajustar_modelo.py
 """
 from __future__ import annotations
@@ -42,8 +42,8 @@ from vulnminer.modelos import _svm_calibrado  # noqa: E402
 from vulnminer.predictor import puntuar  # noqa: E402
 
 CSV = RAIZ / "data" / "processed" / "dataset_v1.csv"
-SALIDA_JSON = RAIZ / "docs" / "informe" / "ajuste_modelo.json"
-SALIDA_MD = RAIZ / "docs" / "informe" / "ajuste_modelo.md"
+SALIDA_JSON = RAIZ / "docs" / "modelo" / "ajuste_modelo.json"
+SALIDA_MD = RAIZ / "docs" / "modelo" / "ajuste_modelo.md"
 EVALUADAS = ["A01:2025", "A02:2025", "A04:2025", "A05:2025", "A07:2025",
              "API2:2023", "API4:2023", "API7:2023", "API8:2023"]
 PLIEGUES = 5

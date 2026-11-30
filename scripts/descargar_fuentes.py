@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A3 · Descarga parcial y reproducible de las fuentes públicas (docs/fuentes.md).
+"""A3 · Descarga parcial y reproducible de las fuentes públicas (docs/datos/fuentes.md).
 
 Cada fuente se baja con git (clon parcial + sparse checkout) en el commit fijado, solo con las
 carpetas que usamos, en data/external/<nombre>. Esa carpeta no va a git (ver .gitignore).

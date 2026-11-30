@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Z4 y Z6 · Evaluación final en `test` (una sola vez) y artefacto v0.3.0 para la CLI.
 
-Parte de lo que decidió `scripts/ajustar_modelo.py` SIN mirar test (docs/informe/ajuste_modelo.json):
+Parte de lo que decidió `scripts/ajustar_modelo.py` SIN mirar test (docs/modelo/ajuste_modelo.json):
 representación, mejor configuración de cada algoritmo, compuerta y modelo elegido.
 
   1. Cada algoritmo (su mejor configuración) se entrena en train, su umbral por categoría se ajusta en val y se mide
@@ -11,7 +11,7 @@ representación, mejor configuración de cada algoritmo, compuerta y modelo eleg
   3. Referencia: el artefacto anterior (0.2.0-evaluado) sobre el mismo test. Ojo: entrenó con filas del v0 que en v1
      pueden estar en test, así que su cifra es optimista.
 
-Escribe docs/informe/evaluacion_modelos.{json,md}. Uso:  python scripts/evaluar_modelos.py
+Escribe docs/modelo/evaluacion_modelos.{json,md}. Uso:  python scripts/evaluar_modelos.py
 """
 from __future__ import annotations
 
@@ -31,9 +31,9 @@ from ajustar_modelo import EVALUADAS, ajustar_umbrales, cargar, medir  # noqa: E
 from vulnminer.modelos import construir_artefacto, construir_pipeline  # noqa: E402
 from vulnminer.predictor import puntuar  # noqa: E402
 
-AJUSTE = RAIZ / "docs" / "informe" / "ajuste_modelo.json"
-JSON_SALIDA = RAIZ / "docs" / "informe" / "evaluacion_modelos.json"
-MD_SALIDA = RAIZ / "docs" / "informe" / "evaluacion_modelos.md"
+AJUSTE = RAIZ / "docs" / "modelo" / "ajuste_modelo.json"
+JSON_SALIDA = RAIZ / "docs" / "modelo" / "evaluacion_modelos.json"
+MD_SALIDA = RAIZ / "docs" / "modelo" / "evaluacion_modelos.md"
 MODELO_SALIDA = RAIZ / "models" / "vulnminer_baseline.joblib"
 VERSION = "0.3.0"
 UMBRAL_COMPUERTA = 0.5
@@ -175,7 +175,7 @@ def main():
 def markdown(r: dict) -> str:
     f = r["final_test"]
     l = ["# Evaluación en test y modelo final (Z4, Z6) · v" + r["version"], "",
-         "Generado por `python scripts/evaluar_modelos.py`. Las decisiones salen de `docs/informe/ajuste_modelo.md` "
+         "Generado por `python scripts/evaluar_modelos.py`. Las decisiones salen de `docs/modelo/ajuste_modelo.md` "
          "(validación cruzada en train y val); **test se usa una sola vez, aquí**.", "",
          f"- Dataset v1: {r['dataset']['registros']} filas (train {r['dataset']['train']} · val {r['dataset']['val']} · "
          f"test {r['dataset']['test']}).",

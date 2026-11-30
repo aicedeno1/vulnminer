@@ -62,7 +62,7 @@ PROPUESTO_A5 = {tema: ";".join(f"CWE-{c}" for c in propuesto) for tema, _, propu
 
 
 def cwe_y_origen(row):
-    """CWE de la fuente si lo trae; si no, el propuesto en A5 para el tema (docs/tabla_temas_cwe_owasp.csv)."""
+    """CWE de la fuente si lo trae; si no, el propuesto en A5 para el tema (docs/owasp/tabla_temas_cwe_owasp.csv)."""
     cwe = cwe_de(row)
     if row.fuente == "codeql" and row.tema == "debug_activo" and cwe == "CWE-215":
         cwe = "CWE-215;CWE-489"  # la ayuda de CodeQL de py/flask-debug cita los dos (verificado en A5)

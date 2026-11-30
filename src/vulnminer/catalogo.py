@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 def cargar_catalogo(ruta: Path | None = None) -> dict[str, dict]:
-    ruta = ruta or Path(__file__).resolve().parents[2] / "docs" / "tabla_cwe_owasp.csv"
+    ruta = ruta or Path(__file__).resolve().parents[2] / "docs" / "owasp" / "tabla_cwe_owasp.csv"
     categorias: dict[str, dict] = {}
     with ruta.open(encoding="utf-8", newline="") as archivo:
         for fila in csv.DictReader(archivo):

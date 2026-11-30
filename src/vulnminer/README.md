@@ -13,7 +13,7 @@ deja disponible el comando `vulnminer`.
 | `predictor.py` | Carga el `.joblib` y aplica la regla de predicción (compuerta + umbral por categoría); explica con oclusión por líneas, SHAP por tokens o LIME | CLI, scripts de evaluación |
 | `modelos.py` | Pipelines de entrenamiento (TF-IDF + OneVsRest con LR, LinearSVC, SVM calibrado o Random Forest), hiperparámetros y armado del artefacto | Scripts y notebooks |
 | `evaluacion.py` | Métricas multietiqueta | Scripts y notebooks |
-| `catalogo.py` | Lee las categorías OWASP de `docs/tabla_cwe_owasp.csv` | CLI |
+| `catalogo.py` | Lee las categorías OWASP de `docs/owasp/tabla_cwe_owasp.csv` | CLI |
 | `hallazgos.py` | CWE de la categoría (respaldo), severidad, descripción y recomendación por categoría (reglas fijas, sin modelo) | CLI |
 | `reglas.py` | Análisis estático complementario (RF04): patrones inseguros conocidos como evidencia de cada hallazgo; no asignan categorías | CLI, notebook 03 |
 | `reportes.py` | Resumen de consola y reporte HTML | CLI |

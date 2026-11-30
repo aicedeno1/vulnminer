@@ -5,7 +5,7 @@ Las DEFINICIONES de abajo son la fuente de verdad. El script:
   1. comprueba que las columnas del CSV son exactamente las documentadas (mismo orden) y que los valores observados
      están dentro de los permitidos; si no, sale con código 1 (y tests/test_diccionario.py falla);
   2. calcula las cifras observadas (vacíos, valores distintos, mínimos, máximos, frecuencias);
-  3. escribe docs/diccionario_datos.md (para leer) y docs/diccionario_datos.csv (para cargar en código).
+  3. escribe docs/datos/diccionario_datos.md (para leer) y docs/datos/diccionario_datos.csv (para cargar en código).
 
 Uso:  python scripts/generar_diccionario_datos.py
 """
@@ -19,9 +19,9 @@ RAIZ = Path(__file__).resolve().parents[1]
 CSV = RAIZ / "data" / "processed" / "dataset_v0.csv"
 DESCARTES = RAIZ / "data" / "processed" / "dataset_v0_descartes.csv"
 DUDOSOS = RAIZ / "data" / "processed" / "dataset_v0_dudosos.csv"
-TABLA_CWE = RAIZ / "docs" / "tabla_cwe_owasp.csv"
-SALIDA_MD = RAIZ / "docs" / "diccionario_datos.md"
-SALIDA_CSV = RAIZ / "docs" / "diccionario_datos.csv"
+TABLA_CWE = RAIZ / "docs" / "owasp" / "tabla_cwe_owasp.csv"
+SALIDA_MD = RAIZ / "docs" / "datos" / "diccionario_datos.md"
+SALIDA_CSV = RAIZ / "docs" / "datos" / "diccionario_datos.csv"
 
 # Roles y uso en el modelo (cómo se debe tratar cada columna al entrenar).
 ENTRADA, AUX, OBJETIVO = "entrada", "entrada auxiliar", "objetivo"
@@ -109,7 +109,7 @@ col("cwe_origen", "texto", "etiqueta", NO_ENTRADA,
 col("owasp_2025", "texto", "etiqueta", OBJETIVO,
     "Categoría OWASP Top 10:2025. **Parte multietiqueta del objetivo** junto con `api_2023`. **Vacío = ninguna**: todo fragmento no "
     "vulnerable y el de asignación masiva (solo API3). Las categorías son las que asignó el equipo; no todas están respaldadas por un "
-    "CWE (ver `docs/cwe_owasp.md`). Hoy ninguna fila lleva más de un código en esta columna.",
+    "CWE (ver `docs/owasp/cwe_owasp.md`). Hoy ninguna fila lleva más de un código en esta columna.",
     "pestaña «Categorías» del Excel del equipo", "`A0n:2025` o vacío", ["", "A01:2025", "A02:2025", "A04:2025", "A05:2025", "A07:2025"])
 col("api_2023", "texto", "etiqueta", OBJETIVO,
     "Categoría OWASP API Security Top 10:2023. Segunda parte del objetivo multietiqueta. **Vacío = ninguna.** Un fragmento puede llevar "
@@ -284,13 +284,13 @@ def escribir(df):
     for f in catalogo_temas(df):
         a("| `{}` | {} | {} | {} | {} | {} | {} |".format(*[esc(x) for x in f]))
     a("")
-    a("Las categorías de cada tema son las que acordó el equipo; cuáles respalda un CWE oficial y cuáles son criterio del equipo está en `docs/cwe_owasp.md`.\n")
+    a("Las categorías de cada tema son las que acordó el equipo; cuáles respalda un CWE oficial y cuáles son criterio del equipo está en `docs/owasp/cwe_owasp.md`.\n")
     a("## Catálogo de categorías OWASP en el dataset\n")
     a("| Código | Nombre (PDF) | Nombre oficial | Fragmentos vulnerables |\n|---|---|---|---|")
     for f in catalogo_categorias(df):
         a("| `{}` | {} | {} | {} |".format(*[esc(x) for x in f]))
     a("")
-    a("Las otras 11 categorías de los dos estándares **no están evaluadas**: no hay fragmentos suficientes ni mecanismo de detección (ver `docs/tabla_cwe_owasp.csv`, columna `estado_equipo`).\n")
+    a("Las otras 11 categorías de los dos estándares **no están evaluadas**: no hay fragmentos suficientes ni mecanismo de detección (ver `docs/owasp/tabla_cwe_owasp.csv`, columna `estado_equipo`).\n")
     a("## Archivos relacionados\n")
     if DUDOSOS.exists():
         du = leer(DUDOSOS)
