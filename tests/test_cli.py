@@ -69,6 +69,11 @@ class CliBase(unittest.TestCase):
         # Evidencia para la demo (§6 del enunciado): cada categoría evaluada tiene al menos un hallazgo.
         sin_hallazgos = [c for c, fila in resumen.items() if fila["estado"] == "evaluada" and not fila["total"]]
         self.assertEqual(sin_hallazgos, [])
+        # Regla Z5 (variante B): el caso real con regla que coincide queda «potencial»; el hallazgo de las líneas
+        # `import` de files (modelo dudoso y sin regla) queda pendiente de revisión.
+        self.assertEqual(orders["estado_verificacion"], "potencial (requiere verificación)")
+        imports = next(h for h in reporte["hallazgos"] if h["archivo"] == "files/app.py" and h["linea"] == 2)
+        self.assertEqual(imports["estado_verificacion"], "pendiente de revisión (evidencia insuficiente)")
         html = renderizar_html(reporte)
         self.assertIn("Resumen por categoría", html)
         self.assertIn('href="#orders/app.py%3A', html)

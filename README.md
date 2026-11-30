@@ -39,8 +39,14 @@ suele ser la vulnerable pero no siempre: por eso el hallazgo sigue siendo potenc
 entrenamiento más parecidos que comparten la categoría (si falta el dataset, se usan los CWE de la categoría). Los dos
 reportes traen además un resumen por categoría y microservicio (`resumen_por_categoria`), con las 20 categorías y su
 estado (evaluada / no evaluada). En consola imprime un resumen con los hallazgos más severos
-(`--max-console` cambia cuántos; el reporte los trae todos). Cada hallazgo es **potencial**: queda como
-`pendiente de revisión` y la severidad es una priorización por categoría, no un CVSS.
+(`--max-console` cambia cuántos; el reporte los trae todos). Ningún hallazgo sale como vulnerabilidad
+confirmada: la severidad es una priorización por categoría, no un CVSS, y `estado_verificacion` toma uno de dos valores:
+
+- `pendiente de revisión (evidencia insuficiente)` si el modelo duda (probabilidad de «vulnerable» < 0,7 o alguna
+  categoría a menos de 0,15 de su umbral) **y** ninguna regla estática de su categoría lo confirma;
+- `potencial (requiere verificación)` en los demás casos.
+
+En el demo quedan pendientes 2 de los 16 hallazgos, los dos falsos positivos; ningún acierto queda pendiente.
 
 Las dependencias (`requirements.txt`, `package.json`, `pom.xml`, `build.gradle`), los `openapi.yml`, los
 `application.yml`/`.properties` de Spring y el código Java se descubren y se cuentan, pero **no se clasifican**: el dataset

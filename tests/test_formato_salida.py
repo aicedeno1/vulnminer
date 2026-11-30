@@ -48,7 +48,7 @@ def hallazgo(servicio="user-service", archivo="src/app.py", inicio=42, fin=42, s
             "linea_inicio": inicio, "linea_fin": fin, "categorias_owasp_2025": ["A01:2025"],
             "categorias_api_2023": ["API7:2023"], "cwe": ["CWE-22"], "severidad": severidad,
             "justificacion_severidad": "porque sí", "confianza_modelo": confianza,
-            "estado_verificacion": "potencial (pendiente de revisión)", "recomendacion": "Validar.",
+            "estado_verificacion": "potencial (requiere verificación)", "recomendacion": "Validar.",
             "descripcion": "Posible problema de prueba."}
 
 

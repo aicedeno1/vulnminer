@@ -9,7 +9,7 @@ from pathlib import Path
 from .catalogo import cargar_catalogo, seleccionar_estandares
 from .descubrimiento import LENGUAJES_SIN_MODELO, descubrir, listar_microservicios
 from .fragmentos import fragmentar, lineas_sin_comentarios
-from .hallazgos import completar
+from .hallazgos import completar, estado
 from .predictor import Predictor
 from .reglas import indicadores
 from .reportes import renderizar_html, resumen_consola, resumen_por_categoria
@@ -119,6 +119,10 @@ def escanear(args: argparse.Namespace) -> dict:
             for indicador in estaticos:
                 indicador["coincide_con_modelo"] = bool(set(indicador["categorias"]) & set(etiquetas))
             hallazgo["indicadores_estaticos"] = estaticos
+            if hasattr(predictor, "margen"):  # los dobles de prueba sin modelo real se quedan en «potencial»
+                hallazgo["estado_verificacion"] = estado(predictor.probabilidad_vulnerable(codigo),
+                                                         predictor.margen(codigo, etiquetas),
+                                                         any(i["coincide_con_modelo"] for i in estaticos))
             # CWE: el de las reglas que coinciden con el modelo y el de los fragmentos de entrenamiento más parecidos;
             # si no hay ninguno, quedan los de la categoría.
             cwe = [i["cwe"] for i in estaticos if i["coincide_con_modelo"]]

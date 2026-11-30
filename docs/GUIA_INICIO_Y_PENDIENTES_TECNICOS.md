@@ -202,8 +202,10 @@ desvío entre pliegues.
 Una compuerta binaria decide si el fragmento es vulnerable (umbral 0,5) y, si lo es, se asigna
 cada categoría cuya probabilidad supera su umbral ajustado en val. `confianza_modelo` es la mayor
 probabilidad de categoría, que en este modelo es una probabilidad real (Brier medio en test 0,040).
-Todos los hallazgos salen como `pendiente de revisión`. Queda documentada, sin aplicar, una regla
-más fina (compuerta < 0,7 o probabilidad a menos de 0,15 del umbral), porque cambiaría la CLI.
+`estado_verificacion` aplica la variante B, acordada con Stefany el 2026-11-30 (`hallazgos.estado`): queda
+`pendiente de revisión (evidencia insuficiente)` si el modelo duda (compuerta < 0,7 o una categoría a menos de 0,15
+de su umbral) **y** ninguna regla estática de su categoría lo confirma; si no, `potencial (requiere verificación)`.
+En el demo deja pendientes 2 de 7 errores y ningún acierto. Pruebas: `tests/test_estado.py`.
 
 ### Z6 — Serialización y contrato — hecho
 
@@ -249,7 +251,6 @@ microservicios.
 - Reducir la memorización (propuestas del notebook 05; requieren reentrenar y decidir con val):
   enmascarar literales que parecen credenciales y limitar las filas por archivo de KICS y CodeQL.
 - Quitar docstrings en la limpieza (cambia la CLI; decidir con Stefany).
-- Aplicar en la CLI la regla de `pendiente de revisión` documentada en Z5 (decidir con Stefany).
 
 ## 9. Coordinación recomendada
 

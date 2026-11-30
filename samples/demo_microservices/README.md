@@ -44,3 +44,8 @@ El escaneo da 16 hallazgos; además de los de la tabla, salen estos:
 
 Ninguno de esos falsos positivos tiene un indicador estático que coincida: es la señal para descartarlos primero al
 revisar.
+
+**Estado de verificación.** Con la regla de `pendiente de revisión` (el modelo duda y ninguna regla estática lo
+confirma), quedan pendientes `files/app.py:2` (los `import`) y el hallazgo de `users`, que sale con la categoría
+equivocada. Los 9 aciertos y los otros 5 hallazgos salen como `potencial (requiere verificación)`. Los 4 falsos
+positivos API4 de `auth` no quedan pendientes, porque el modelo los da con mucha seguridad.
