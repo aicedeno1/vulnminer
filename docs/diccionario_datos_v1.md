@@ -60,7 +60,7 @@ Describe cada columna de `data/processed/dataset_v1.csv`, los valores que puede 
 Identificador del registro. **Se reasigna en cada construcción del dataset**: no es estable entre versiones; para seguir un fragmento entre versiones usar `hash_codigo`.
 
 - **Tipo:** texto · **Rol:** identificador · **Uso en el modelo:** NO usar como entrada
-- **Formato / valores:** `<fuente>-<5 cifras>`, p. ej. `codeql-00301`
+- **Formato / valores:** `v1-<5 cifras>`, p. ej. `v1-00301` (ordenados por partición, fuente y grupo)
 - **Origen:** scripts/construir_dataset_v1.py
 - **Observado:** 1919 con valor, 0 vacíos; 1919 distintos
 
@@ -76,19 +76,19 @@ Proyecto público del que sale el fragmento. Está muy ligada a la etiqueta (p. 
 
 ### `url_fuente`
 
-Dirección del repositorio de la fuente, para citar el fragmento.
+Dirección de la fuente, para citar el fragmento: el repositorio de GitHub (v0, CVEfixes y librerías) o la réplica de CrossVul en Hugging Face. **Vacío en los casos controlados** (son del propio repositorio).
 
 - **Tipo:** texto · **Rol:** procedencia · **Uso en el modelo:** NO usar como entrada
-- **Formato / valores:** URL de GitHub sin `.git`
-- **Origen:** scripts/descargar_fuentes.py
+- **Formato / valores:** URL sin `.git`, o vacío
+- **Origen:** scripts/descargar_fuentes.py y scripts/construir_dataset_v1.py
 - **Observado:** 1839 con valor, 80 vacíos; 216 distintos
 
 ### `commit`
 
-Commit exacto del repositorio del que se leyó el fragmento (los cuatro del v0 están fijados). En CVEfixes y CrossVul es el hash del CVE o del commit; en librerías es el número de versión del paquete.
+Versión exacta de la que se leyó el fragmento. En las fuentes del v0 es el commit fijado del repositorio; en librerías, el paquete y la versión instalada (p. ej. `express@5.2.1`). **Vacío en CVEfixes, CrossVul y casos controlados**: los extractos no traen el commit (para CVEfixes, `cve_id` identifica la corrección).
 
 - **Tipo:** texto · **Rol:** procedencia · **Uso en el modelo:** NO usar como entrada
-- **Formato / valores:** 10 primeros caracteres hex o `<paquete>@<versión>`
+- **Formato / valores:** 10 caracteres hexadecimales, `<paquete>@<versión>` o vacío
 - **Origen:** scripts/descargar_fuentes.py y scripts/construir_dataset_v1.py
 - **Observado:** 952 con valor, 967 vacíos; 20 distintos
 
@@ -114,16 +114,16 @@ Naturaleza del código. Los del v0 son casos de prueba de herramientas o app vul
 
 ### `ruta_original`
 
-Ruta del archivo dentro del repositorio de la fuente, con `/`. Solo es única junto con `fuente`.
+Archivo de origen. v0: ruta dentro del repositorio, con `/`. CVEfixes: nombre del archivo tal como lo da el extracto. Librerías: `<paquete>/<ruta>`. CrossVul no trae ruta: `crossvul:<huella>`, con los 10 primeros caracteres del SHA-1 del archivo vulnerable. Casos controlados: `data/controlados/<archivo>#<n.º de caso>`. Solo es única junto con `fuente`.
 
 - **Tipo:** texto · **Rol:** procedencia · **Uso en el modelo:** NO usar como entrada
-- **Formato / valores:** ruta relativa a la raíz del repositorio de la fuente
+- **Formato / valores:** depende de la fuente (ver la descripción)
 - **Origen:** data/raw/inventario_a3.csv y scripts/construir_dataset_v1.py
 - **Observado:** 1919 con valor, 0 vacíos; 765 distintos
 
 ### `linea_inicio`
 
-Primera línea del fragmento en el archivo original (base 1). Puede estar vacío en archivos de CrossVul donde no se pudo determinar la línea.
+Primera línea del fragmento en el archivo original (base 1). **Vacío en CVEfixes, CrossVul y casos controlados**: los extractos de CVEfixes traen el método aplanado, CrossVul se compara por fragmentos sin guardar su posición y los controlados son casos sueltos.
 
 - **Tipo:** entero o vacío · **Rol:** procedencia · **Uso en el modelo:** NO usar como entrada
 - **Formato / valores:** ≥ 1 o vacío
@@ -141,16 +141,16 @@ Primera línea del fragmento en el archivo original (base 1). Puede estar vacío
 
 ### `proyecto_origen`
 
-Proyecto de origen, para separar entrenamiento y prueba por proyecto y agrupar casi-duplicados entre librerías y CVEfixes.
+Proyecto de origen. En el v0 coincide con `fuente` (todo CodeQL es un proyecto). En CVEfixes y librerías es la URL del repositorio. En CrossVul, que no trae repositorio, es el archivo (`crossvul:<huella>`). En los casos controlados, cada par (`controlado:<archivo>:<n.º>`).
 
 - **Tipo:** texto · **Rol:** partición · **Uso en el modelo:** NO usar como entrada
-- **Formato / valores:** URL del repositorio o nombre del paquete
+- **Formato / valores:** nombre de la fuente, URL o clave del archivo o par
 - **Origen:** scripts/construir_dataset_v1.py
 - **Observado:** 1919 con valor, 0 vacíos; 422 distintos
 
 ### `grupo_particion`
 
-Clave de agrupación de la partición. En el v1 los casi-duplicados (coseno TF-IDF ≥ 0,90) unen sus grupos, así que un grupo puede representar varios archivos o proyectos.
+Clave de agrupación de la partición: todo el grupo va a la misma partición. Parte de `<fuente>:<ruta_original>` en el v0 y de `proyecto_origen` en las fuentes nuevas. Después, los grupos con casi-duplicados (coseno TF-IDF ≥ 0,90) se unen y queda como clave la de uno de ellos. Por eso puede no coincidir con la `ruta_original` ni con el `proyecto_origen` de la fila, y un grupo puede reunir varios archivos o proyectos.
 
 - **Tipo:** texto · **Rol:** partición · **Uso en el modelo:** NO usar como entrada
 - **Formato / valores:** cadena que identifica el grupo
@@ -189,25 +189,25 @@ Lenguaje o tipo de archivo. TypeScript está aparte de JavaScript (conviene trat
 
 ### `tema`
 
-Patrón de seguridad que ilustra el fragmento (15 temas del v0, ver el catálogo). El código común de librerías lleva `codigo_comun` y los casos controlados llevan el tema correspondiente. Equivale a la etiqueta: **no usar como entrada**.
+Patrón de seguridad que ilustra el fragmento (ver el catálogo). En el v0 y en los vulnerables nuevos sale del CWE (`TEMA_CWE` del constructor; `otro` si el CWE no tiene tema). Los no vulnerables nuevos llevan `corregido` (versión después de la corrección) o `codigo_comun`. Equivale a la etiqueta: **no usar como entrada**.
 
 - **Tipo:** texto · **Rol:** etiqueta · **Uso en el modelo:** NO usar como entrada
-- **Formato / valores:** uno de los 15 temas del catálogo o `codigo_comun`
+- **Formato / valores:** uno de los temas del catálogo
 - **Origen:** data/raw/inventario_a3.csv y scripts/construir_dataset_v1.py
 - **Observado:** 1919 con valor, 0 vacíos; 30 distintos
 
 ### `cwe`
 
-Debilidad(es) CWE del tema, con el formato `CWE-<n>`; si son varias, separadas por `;`. Vacío en el código común de librerías. Equivale a la etiqueta.
+Debilidad(es) CWE, con el formato `CWE-<n>`; si son varias, separadas por `;`. **En las filas corregidas (`tema = corregido`) es el CWE que la corrección arregló**, no una debilidad presente en el fragmento. Vacío en el código común de librerías. Equivale a la etiqueta.
 
 - **Tipo:** texto · **Rol:** etiqueta · **Uso en el modelo:** NO usar como entrada
 - **Formato / valores:** `CWE-<n>[;CWE-<m>]` o vacío
-- **Origen:** carpeta de CodeQL, `metadata.json` de KICS, NVD (CVEfixes/CrossVul) o propuesta de A5
+- **Origen:** carpeta de CodeQL, `metadata.json` de KICS, columna `cwe_id` de CVEfixes y CrossVul, propuesta de A5 o del equipo
 - **Observado:** 1585 con valor, 334 vacíos; 53 distintos
 
 ### `cwe_origen`
 
-De dónde sale `cwe`: `fuente` si lo trae el repositorio (CodeQL, KICS), `propuesto_a5` si lo propone la tabla de A5, `nvd` si viene de la API de NVD (CVEfixes/CrossVul), `propuesto_equipo` si lo asignó el equipo (casos controlados) o vacío para el código común.
+De dónde sale `cwe`: `fuente` si lo trae la fuente (CodeQL, KICS, CVEfixes y CrossVul), `propuesto_a5` si lo propone la tabla de A5 (Bandit y VAmPI), `propuesto_equipo` en los casos controlados, o vacío en el código común.
 
 - **Tipo:** texto · **Rol:** etiqueta · **Uso en el modelo:** NO usar como entrada
 - **Formato / valores:** uno de los valores permitidos o vacío
@@ -217,7 +217,7 @@ De dónde sale `cwe`: `fuente` si lo trae el repositorio (CodeQL, KICS), `propue
 
 ### `owasp_2025`
 
-Categoría OWASP Top 10:2025. **Parte multietiqueta del objetivo** junto con `api_2023`. **Vacío = ninguna**: todo fragmento no vulnerable y el código común. Las categorías evaluadas son A01, A02, A04, A05 y A07; API3 se quitó en el v1 (sin datos suficientes).
+Categoría OWASP Top 10:2025. **Parte multietiqueta del objetivo** junto con `api_2023`. **Vacío = ninguna**: todo fragmento no vulnerable. Las categorías salen del CWE a través de `docs/tabla_cwe_owasp.csv`, limitadas a las evaluadas: A01, A02, A04, A05 y A07. Hoy ninguna fila lleva más de un código en esta columna.
 
 - **Tipo:** texto · **Rol:** etiqueta · **Uso en el modelo:** objetivo
 - **Formato / valores:** `A0n:2025` o vacío
@@ -247,7 +247,7 @@ Fiabilidad de la etiqueta. `alta`: marca de herramienta o caso positivo/negativo
 
 ### `metodo_etiqueta`
 
-Cómo se decidió `vulnerable`. Los métodos del v0: `marca_en_comentario`, `positive/negative`, `rama_if_vuln`, `lectura_manual`. Los nuevos: `metodo_tocado_por_la_correccion` (CVEfixes/CrossVul vulnerable), `fragmento_cambiado_por_la_correccion` (fragmento de archivo que cambió), `fragmento_corregido` (versión post-corrección de fragmento de archivo), `version_corregida_realineada` (versión corregida de un método CVEfixes), `codigo_de_libreria_sin_revisar` (código común de npm/pip), `caso_controlado_vulnerable` y `caso_controlado_corregido` (pares escritos por el equipo). El sufijo `|fusionado` indica fragmentos cortos unidos.
+Cómo se decidió `vulnerable`. Los métodos del v0: `marca_en_comentario`, `positive/negative`, `rama_if_vuln`, `lectura_manual`. Los nuevos: `metodo_tocado_por_la_correccion` (método de CVEfixes tocado por la corrección), `fragmento_cambiado_por_la_correccion` (fragmento de archivo que cambió), `fragmento_corregido` (versión post-corrección de fragmento de archivo), `version_corregida_realineada` (versión corregida de un método CVEfixes), `codigo_de_libreria_sin_revisar` (código común de npm/pip), `fragmento_sin_cambios_en_archivo_corregido` (código común de CrossVul; hoy no entra ninguno), `caso_controlado_vulnerable` y `caso_controlado_corregido` (pares escritos por el equipo). El sufijo `|fusionado` indica fragmentos cortos unidos.
 
 - **Tipo:** texto · **Rol:** calidad · **Uso en el modelo:** NO usar como entrada
 - **Formato / valores:** método, con `|fusionado` opcional
@@ -256,28 +256,28 @@ Cómo se decidió `vulnerable`. Los métodos del v0: `marca_en_comentario`, `pos
 
 ### `par_id`
 
-Une la versión vulnerable y la corregida de un mismo método. En el v0 solo aparece en pares de VAmPI; en el v1 también en los pares de CVEfixes/CrossVul y en los casos controlados. **Vacío** en el código común.
+Une la versión vulnerable y la corregida. `controlado:<archivo>:<n.º>` y `cvefixes:<hash_codigo del vulnerable>` unen dos filas. `crossvul:<huella>` une **todos** los fragmentos que cambiaron en un archivo, vulnerables y corregidos (hasta 10 filas). `vampi:…` viene del v0, cuya versión segura quedó en `dataset_v0_dudosos.csv`. Algunos pares tienen un solo miembro: el otro se descartó como duplicado, o la corrección solo borró código. **Vacío** en el resto.
 
 - **Tipo:** texto · **Rol:** calidad · **Uso en el modelo:** NO usar como entrada
-- **Formato / valores:** cadena que identifica el par, o vacío
+- **Formato / valores:** `<fuente>:<clave>` o vacío
 - **Origen:** scripts/construir_dataset_v1.py
 - **Observado:** 655 con valor, 1264 vacíos; 216 distintos
 
 ### `cve_id`
 
-Identificador CVE del commit de corrección (CVEfixes y CrossVul). **Vacío** en las demás fuentes. No usar como entrada: equivale a la etiqueta.
+Identificador CVE del commit de corrección. Solo lo trae CVEfixes; **vacío** en las demás fuentes (también en CrossVul, cuyo extracto no lo incluye). No usar como entrada: equivale a la etiqueta.
 
 - **Tipo:** texto · **Rol:** calidad · **Uso en el modelo:** NO usar como entrada
-- **Formato / valores:** `CVE-YYYY-NNNN` o vacío
-- **Origen:** API NVD / CVEfixes / CrossVul
+- **Formato / valores:** `CVE-AAAA-NNNN` o vacío
+- **Origen:** columna `cve_id` de CVEfixes
 - **Observado:** 323 con valor, 1596 vacíos; 234 distintos
 
 ### `n_lineas`
 
-Líneas no vacías de `codigo` (ya sin comentarios). No es `linea_fin - linea_inicio + 1`.
+Líneas no vacías de `codigo` (ya sin comentarios). No es `linea_fin - linea_inicio + 1`. **Vale 1 en los métodos de CVEfixes**, que vienen aplanados en una sola línea, y en algunas sentencias sueltas de CrossVul.
 
 - **Tipo:** entero · **Rol:** entrada · **Uso en el modelo:** entrada auxiliar
-- **Formato / valores:** entre 2 y 60
+- **Formato / valores:** entre 1 y 60
 - **Origen:** calculado sobre `codigo`
 - **Observado:** 1919 con valor, 0 vacíos; 57 distintos; mín 1, máx 60
 
@@ -302,7 +302,7 @@ Huella del código: SHA-1 truncado a 16 caracteres, calculado sobre `codigo` con
 
 ### `codigo`
 
-**Fragmento de código, sin comentarios ni líneas vacías.** Los comentarios se quitan porque en las fuentes la etiqueta viaja escrita en ellos. Una función o método, o un grupo de sentencias sin línea en blanco entre ellas (≤ 60 líneas); los Dockerfile y docker-compose son un fragmento entero. Los métodos de CVEfixes aplanados en una línea también pasan por `normalizar_codigo`.
+**Fragmento de código, sin comentarios ni líneas vacías.** Los comentarios se quitan porque en las fuentes la etiqueta viaja escrita en ellos. Una función o método, o un grupo de sentencias sin línea en blanco entre ellas (≤ 60 líneas); los Dockerfile y docker-compose son un fragmento entero. Los métodos de CVEfixes vienen aplanados en una línea (así los da la fuente).
 
 - **Tipo:** texto (varias líneas) · **Rol:** entrada · **Uso en el modelo:** entrada
 - **Formato / valores:** UTF-8, saltos de línea `\n` dentro del campo
@@ -408,26 +408,26 @@ El script `scripts/construir_dataset_v1.py` descartó **42342 registros** antes 
 |---|---|---|
 | `corregido_de_un_par_no_elegido` | La versión post-corrección de un par cuyo vulnerable no entró (tope de categoría o repositorio). | 62 |
 | `crossvul_cambios_fuera_de_1_a_3` | Archivo de CrossVul con más de 3 fragmentos que cambian entre la versión vulnerable y la corregida: se considera una refactorización. | 63 |
-| `crossvul_sin_categoria_evaluada` | Fragmento de CrossVul cuyo CWE no cae en ninguna de las 9 categorías evaluadas. | 200 |
-| `cvefixes_javascript_comentario_no_limpiable` | Método de CVEfixes JS cuyo comentario `//` o `/* */` no se puede quitar sin cortar el código. | 0 |
+| `crossvul_sin_categoria_evaluada` | Archivo de CrossVul cuyo CWE no cae en ninguna de las 9 categorías evaluadas. | 200 |
+| `cvefixes_javascript_comentario_no_limpiable` | Método de CVEfixes JS aplanado con un `//` real, que se comería el resto del método (los `/* */` sí se quitan). | 0 |
 | `cvefixes_javascript_commit_con_demasiados_metodos` | Commit de CVEfixes JS que toca más de 3 métodos: la etiqueta 'método tocado por la corrección' es demasiado ruidosa. | 1389 |
 | `cvefixes_javascript_cwe_nvd_sin_informacion` | CWE de NVD es `NVD-CWE-noinfo`, `NVD-CWE-Other` o genérico (CWE-20, CWE-264, CWE-254, CWE-16): no es asignable a ninguna categoría. | 56 |
 | `cvefixes_javascript_igual_a_un_patch` | El método es idéntico al `patch`: la corrección no lo cambió, así que la etiqueta 'tocado' es incorrecta. | 12 |
-| `cvefixes_javascript_longitud_fuera_de_rango` | Método de CVEfixes JS con menos de 2 líneas o más de 60 después de quitar comentarios. | 504 |
+| `cvefixes_javascript_longitud_fuera_de_rango` | Método de CVEfixes JS de menos de 40 o más de 6000 caracteres. | 504 |
 | `cvefixes_javascript_minificado` | Archivo `.min.js` (minificado): el código es ilegible y no sirve para entrenar. | 37342 |
 | `cvefixes_javascript_sin_categoria_evaluada` | CWE de CVEfixes JS no cae en ninguna de las 9 categorías evaluadas. | 108 |
-| `cvefixes_javascript_test` | El nombre del archivo o del método indica que es un test (`test_`, `_test`, `.spec.`, `.test.`). | 168 |
-| `cvefixes_python_comentario_no_limpiable` | Método de CVEfixes Python con un `#` que comienza en columna 0 y se come el resto del método. | 211 |
+| `cvefixes_javascript_test` | El nombre del método contiene `test`, o el del archivo contiene `test` o `spec`. | 168 |
+| `cvefixes_python_comentario_no_limpiable` | Método de CVEfixes Python aplanado con un comentario `#` real (detectado con `tokenize`), que se come el resto del método. | 211 |
 | `cvefixes_python_commit_con_demasiados_metodos` | Commit de CVEfixes Python que toca más de 3 métodos. | 938 |
 | `cvefixes_python_cwe_nvd_sin_informacion` | CWE de NVD es `NVD-CWE-noinfo`, `NVD-CWE-Other` o genérico. | 103 |
 | `cvefixes_python_igual_a_un_patch` | El método es idéntico al `patch`: la corrección no lo cambió. | 10 |
-| `cvefixes_python_longitud_fuera_de_rango` | Método de CVEfixes Python con menos de 2 líneas o más de 60. | 6 |
-| `cvefixes_python_minificado` | Archivo Python minificado (todo en una línea de más de 500 caracteres). | 0 |
+| `cvefixes_python_longitud_fuera_de_rango` | Método de CVEfixes Python de menos de 40 o más de 6000 caracteres. | 6 |
+| `cvefixes_python_minificado` | Archivo con `.min.` en el nombre (minificado). | 0 |
 | `cvefixes_python_sin_categoria_evaluada` | CWE de CVEfixes Python no cae en ninguna de las 9 categorías evaluadas. | 67 |
 | `cvefixes_python_test` | El nombre del archivo o del método indica que es un test. | 803 |
 | `duplicado_exacto` | Mismo `hash_codigo` que otro fragmento ya presente (se queda el primero, y el v0 va primero). | 33 |
 | `mismo_codigo_con_etiquetas_distintas` | Mismo código con etiquetas (`vulnerable`) contradictorias: se quitan todos. | 4 |
-| `tope_categoria` | Fragmento que superaría el tope de 450 filas por categoría o de 180 por CWE (muestreo de A05/CWE-79). | 262 |
+| `tope_categoria` | Vulnerable nuevo que superaría el tope de 450 filas de alguna de sus categorías (sobre todo A05). | 262 |
 | `v0_api3_fuera_de_alcance` | El único fragmento de API3:2023 del v0 (CWE-915): API3 pasa a 'no evaluada' en el v1. | 1 |
 
 ## Archivos relacionados
