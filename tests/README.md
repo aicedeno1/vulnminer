@@ -18,7 +18,7 @@ Tardan unos 15 segundos. Ninguna descarga nada ni necesita los datos crudos.
 | `test_fragmentos.py` | Fragmentación, quitar comentarios y la normalización que borra nombres que delatan la etiqueta |
 | `test_descubrimiento.py` | Qué carpetas cuentan como microservicio |
 | `test_evaluacion.py` | Métricas multietiqueta (F1 macro, detección vulnerable / no vulnerable) |
-| `test_diccionario.py` | `docs/diccionario_datos.*` describe exactamente las columnas de `dataset_v0.csv` |
+| `test_diccionario.py` | `docs/diccionario_datos.*` describe exactamente las columnas de `dataset_v0.csv`; `docs/diccionario_datos_v1.*` describe las de `dataset_v1.csv` |
 
 Si reentrenas y cambias la versión del modelo, actualiza la versión esperada en `test_cli.py`. Si cambias el formato del
 artefacto, actualiza `src/vulnminer/predictor.py` y `test_modelos.py` en el mismo commit.

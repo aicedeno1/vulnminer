@@ -83,7 +83,7 @@ Java, PHP, Ruby y `vul4j_*` quedan fuera de alcance (solo se cubren Python y Jav
 | Duplicados | Mismo `hash_codigo` con etiquetas distintas: se quitan todos (4). Repetido con la misma etiqueta: se queda el primero, y v0 va primero (33). | Igual que en v0. |
 
 En Python, los corregidos de CrossVul ya bastan para llegar al 40 %, así que no entra código común de Python. Todo el
-común (340 filas) es JS de librerías.
+común (334 filas) es JS de librerías.
 
 ### Valores de `confianza_etiqueta`
 
@@ -92,7 +92,7 @@ común (340 filas) es JS de librerías.
 | `alta` | v0: marca de la herramienta o caso positivo/negativo de KICS. | 618 |
 | `media` | Vulnerable porque el commit de corrección lo tocó (CVEfixes y CrossVul). | 562 |
 | `corregida` | Versión **después** de la corrección. Es «corregida», no «código seguro» en general. | 325 |
-| `comun` | Código de librerías que no tocó ninguna corrección. No está revisado. | 340 |
+| `comun` | Código de librerías que no tocó ninguna corrección. No está revisado. | 334 |
 
 ### 4b. Casos controlados de API4
 

@@ -19,7 +19,7 @@ sin comentarios.
 - `fuente`, `proyecto_origen`, `confianza_etiqueta`: de dónde sale cada fila (útil para analizar errores).
 
 El significado de todas las columnas está en [`../../docs/diccionario_datos.md`](../../docs/diccionario_datos.md) (v0) y
-[`../../docs/dataset_v1.md`](../../docs/dataset_v1.md) (v1).
+[`../../docs/diccionario_datos_v1.md`](../../docs/diccionario_datos_v1.md) (v1).
 
 ## Uso
 
