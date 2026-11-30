@@ -82,6 +82,14 @@ class Predictor:
         ]
         return etiquetas, confianza
 
+    def margen(self, codigo: str, etiquetas: list[str]) -> float:
+        """Menor distancia entre la puntuación de una categoría asignada y su umbral (cuánto le sobra a la más justa)."""
+        probabilidades = puntuar(self.pipeline, [codigo])[0]
+        umbrales = self.umbrales if self.umbrales is not None else [self.umbral] * len(probabilidades)
+        clases = list(self.binarizador.classes_)
+        return float(min((probabilidades[clases.index(e)] - umbrales[clases.index(e)]
+                          for e in etiquetas if e in clases), default=0.0))
+
     def explicar_lineas(self, lineas: list[str], etiquetas: list[str]) -> list[float]:
         """Peso de cada línea del fragmento en la predicción de `etiquetas` (mayor = pesó más para el modelo).
 

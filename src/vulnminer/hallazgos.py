@@ -45,6 +45,20 @@ DESCRIPCION = {
 }
 
 
+ESTADO_POTENCIAL = "potencial (requiere verificación)"
+ESTADO_PENDIENTE = "pendiente de revisión (evidencia insuficiente)"
+COMPUERTA_SEGURA = 0.7  # probabilidad de «vulnerable» por debajo de la cual el modelo duda
+MARGEN_SEGURO = 0.15    # distancia mínima de cada categoría asignada a su umbral
+
+
+def estado(compuerta: float | None, margen: float, coincide_regla: bool) -> str:
+    """Regla Z5, variante B (acordada con el equipo el 2026-11-30): un hallazgo queda pendiente de revisión si el
+    modelo duda (compuerta < 0,7 o alguna categoría a menos de 0,15 de su umbral) Y ninguna regla estática de su
+    categoría lo confirma. Ningún hallazgo sale «confirmado»: eso solo lo decide una revisión humana (§8.3.2)."""
+    duda = (compuerta is not None and compuerta < COMPUERTA_SEGURA) or margen < MARGEN_SEGURO
+    return ESTADO_PENDIENTE if duda and not coincide_regla else ESTADO_POTENCIAL
+
+
 def completar(hallazgo: dict, etiquetas: list[str], catalogo: dict[str, dict]) -> dict:
     """Completa un hallazgo usando reglas explicables, no la confianza del modelo."""
     datos = [catalogo[e] for e in etiquetas if e in catalogo]
@@ -65,6 +79,6 @@ def completar(hallazgo: dict, etiquetas: list[str], catalogo: dict[str, dict]) -
             "Es una priorización inicial y no sustituye un análisis CVSS o revisión humana."
         ),
         "recomendacion": " ".join(dict.fromkeys(recomendaciones)),
-        "estado_verificacion": "potencial (pendiente de revisión)",
+        "estado_verificacion": ESTADO_POTENCIAL,
     })
     return hallazgo
