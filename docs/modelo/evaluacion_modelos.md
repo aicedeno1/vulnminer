@@ -1,6 +1,6 @@
 # Evaluación en test y modelo final (Z4, Z6) · v0.3.0
 
-Generado por `python scripts/evaluar_modelos.py`. Las decisiones salen de `docs/informe/ajuste_modelo.md` (validación cruzada en train y val); **test se usa una sola vez, aquí**.
+Generado por `python scripts/evaluar_modelos.py`. Las decisiones salen de `docs/modelo/ajuste_modelo.md` (validación cruzada en train y val); **test se usa una sola vez, aquí**.
 
 - Dataset v1: 1919 filas (train 1337 · val 288 · test 294).
 - Representación: palabras 1-2 + caracteres 3-5 · max car 50000.

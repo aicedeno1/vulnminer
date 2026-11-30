@@ -79,7 +79,7 @@ python scripts/evaluar_modelos.py     # Z4/Z6: test una sola vez y artefacto 0.3
 Los CSV crudos (`data/python`, `data/javascript`, `data/dataset_files`, `data/vul4j_*`) no se versionan
 porque superan el límite de GitHub; están en `.gitignore`. El dataset procesado
 (`data/processed/dataset_v1.csv`) sí está versionado, así que los dos últimos scripts funcionan sin
-los crudos. Detalle del dataset en `docs/dataset_v1.md`.
+los crudos. Detalle del dataset en `docs/datos/dataset_v1.md`.
 
 > **No uses `python scripts/entrenar_modelo.py` para esto:** guarda en la misma ruta la regresión
 > logística `0.1.0` del dataset v0 y pisaría el modelo; además `tests/test_cli.py` espera la
@@ -161,13 +161,13 @@ humana antes de considerarse vulnerabilidades confirmadas.
 
 ## 7. Estado del modelo (fase Model, Z1–Z7)
 
-Resultados completos en `docs/informe/ajuste_modelo.md`, `docs/informe/evaluacion_modelos.md` y en
+Resultados completos en `docs/modelo/ajuste_modelo.md`, `docs/modelo/evaluacion_modelos.md` y en
 los notebooks `04b_model_v1.ipynb` (Z3–Z7) y `05_explicabilidad.ipynb` (SHAP y LIME). El notebook
 `04_model.ipynb` queda como registro del dataset v0 y del modelo `0.2.0`.
 
 ### Z1 — Algoritmos e hiperparámetros — hecho
 
-`docs/model_algoritmos.md`: regresión logística, LinearSVC, SVM con calibración de Platt
+`docs/modelo/model_algoritmos.md`: regresión logística, LinearSVC, SVM con calibración de Platt
 (`CalibratedClassifierCV`, sustituye a `SVC(probability=True)`) y Random Forest.
 
 ### Z2 — Notebook de Model — hecho

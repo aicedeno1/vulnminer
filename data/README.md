@@ -61,4 +61,4 @@ dataset v1:  processed/dataset_v0.csv (filas de confianza alta)
    mismas entradas, `processed/dataset_v1_resumen.json` debe salir igual al versionado: 1919 filas (train 1337, val 288,
    test 294) y `semilla_particion` 17.
 
-Las decisiones de limpieza (por qué se descarta cada cosa) están en [`../docs/dataset_v1.md`](../docs/dataset_v1.md).
+Las decisiones de limpieza (por qué se descarta cada cosa) están en [`../docs/datos/dataset_v1.md`](../docs/datos/dataset_v1.md).

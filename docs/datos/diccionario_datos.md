@@ -217,7 +217,7 @@ De dónde sale `cwe`: `fuente` si lo trae el repositorio (CodeQL, KICS) o `propu
 
 ### `owasp_2025`
 
-Categoría OWASP Top 10:2025. **Parte multietiqueta del objetivo** junto con `api_2023`. **Vacío = ninguna**: todo fragmento no vulnerable y el de asignación masiva (solo API3). Las categorías son las que asignó el equipo; no todas están respaldadas por un CWE (ver `docs/cwe_owasp.md`). Hoy ninguna fila lleva más de un código en esta columna.
+Categoría OWASP Top 10:2025. **Parte multietiqueta del objetivo** junto con `api_2023`. **Vacío = ninguna**: todo fragmento no vulnerable y el de asignación masiva (solo API3). Las categorías son las que asignó el equipo; no todas están respaldadas por un CWE (ver `docs/owasp/cwe_owasp.md`). Hoy ninguna fila lleva más de un código en esta columna.
 
 - **Tipo:** texto · **Rol:** etiqueta · **Uso en el modelo:** objetivo
 - **Formato / valores:** `A0n:2025` o vacío
@@ -322,7 +322,7 @@ Cada tema debería verse en su versión vulnerable (`vulnerable = 1`) y en su ve
 | `enumeracion_usuarios` | Respuestas distintas revelan si un usuario existe o si solo la contraseña es la incorrecta. | CWE-204 | A07:2025, API2:2023 | 1 | 0 | python |
 | `asignacion_masiva` | Los campos de la petición se asignan directamente al modelo y permiten fijar atributos no permitidos (p. ej. `admin`). | CWE-915 | API3:2023 | 1 | 0 | python |
 
-Las categorías de cada tema son las que acordó el equipo; cuáles respalda un CWE oficial y cuáles son criterio del equipo está en `docs/cwe_owasp.md`.
+Las categorías de cada tema son las que acordó el equipo; cuáles respalda un CWE oficial y cuáles son criterio del equipo está en `docs/owasp/cwe_owasp.md`.
 
 ## Catálogo de categorías OWASP en el dataset
 
@@ -338,7 +338,7 @@ Las categorías de cada tema son las que acordó el equipo; cuáles respalda un 
 | `API7:2023` | Falsificación de solicitudes del lado del servidor | Server Side Request Forgery | 43 |
 | `API8:2023` | Configuración de seguridad incorrecta | Security Misconfiguration | 52 |
 
-Las otras 11 categorías de los dos estándares **no están evaluadas**: no hay fragmentos suficientes ni mecanismo de detección (ver `docs/tabla_cwe_owasp.csv`, columna `estado_equipo`).
+Las otras 11 categorías de los dos estándares **no están evaluadas**: no hay fragmentos suficientes ni mecanismo de detección (ver `docs/owasp/tabla_cwe_owasp.csv`, columna `estado_equipo`).
 
 ## Archivos relacionados
 

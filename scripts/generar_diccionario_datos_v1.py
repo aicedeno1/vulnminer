@@ -5,7 +5,7 @@ Las DEFINICIONES de abajo son la fuente de verdad. El script:
   1. comprueba que las columnas del CSV son exactamente las documentadas (mismo orden) y que los valores observados
      están dentro de los permitidos; si no, sale con código 1 (y tests/test_diccionario.py falla);
   2. calcula las cifras observadas (vacíos, valores distintos, mínimos, máximos, frecuencias);
-  3. escribe docs/diccionario_datos_v1.md (para leer) y docs/diccionario_datos_v1.csv (para cargar en código).
+  3. escribe docs/datos/diccionario_datos_v1.md (para leer) y docs/datos/diccionario_datos_v1.csv (para cargar en código).
 
 Uso:  python scripts/generar_diccionario_datos_v1.py
 """
@@ -23,9 +23,9 @@ import generar_diccionario_datos as gd0  # noqa: E402
 RAIZ = Path(__file__).resolve().parents[1]
 CSV = RAIZ / "data" / "processed" / "dataset_v1.csv"
 RESUMEN_JSON = RAIZ / "data" / "processed" / "dataset_v1_resumen.json"
-TABLA_CWE = RAIZ / "docs" / "tabla_cwe_owasp.csv"
-SALIDA_MD = RAIZ / "docs" / "diccionario_datos_v1.md"
-SALIDA_CSV = RAIZ / "docs" / "diccionario_datos_v1.csv"
+TABLA_CWE = RAIZ / "docs" / "owasp" / "tabla_cwe_owasp.csv"
+SALIDA_MD = RAIZ / "docs" / "datos" / "diccionario_datos_v1.md"
+SALIDA_CSV = RAIZ / "docs" / "datos" / "diccionario_datos_v1.csv"
 
 # Roles y uso en el modelo
 ENTRADA, AUX, OBJETIVO = "entrada", "entrada auxiliar", "objetivo"
@@ -127,7 +127,7 @@ col("cwe_origen", "texto", "etiqueta", NO_ENTRADA,
     ["", "fuente", "propuesto_a5", "propuesto_equipo"])
 col("owasp_2025", "texto", "etiqueta", OBJETIVO,
     "Categoría OWASP Top 10:2025. **Parte multietiqueta del objetivo** junto con `api_2023`. **Vacío = ninguna**: "
-    "todo fragmento no vulnerable. Las categorías salen del CWE a través de `docs/tabla_cwe_owasp.csv`, limitadas a las "
+    "todo fragmento no vulnerable. Las categorías salen del CWE a través de `docs/owasp/tabla_cwe_owasp.csv`, limitadas a las "
     "evaluadas: A01, A02, A04, A05 y A07. Hoy ninguna fila lleva más de un código en esta columna.",
     "pestaña «Categorías» del Excel del equipo", "`A0n:2025` o vacío",
     ["", "A01:2025", "A02:2025", "A04:2025", "A05:2025", "A07:2025"])
@@ -306,7 +306,7 @@ def escribir(df, resumen):
     for f in _catalogo_categorias_v1(df):
         a("| `{}` | {} | {} | {} |".format(*[gd0.esc(x) for x in f]))
     a("")
-    a("Las otras 11 categorías de los dos estándares **no están evaluadas** (ver `docs/tabla_cwe_owasp.csv`). "
+    a("Las otras 11 categorías de los dos estándares **no están evaluadas** (ver `docs/owasp/tabla_cwe_owasp.csv`). "
       "API3:2023 se quitó del v1 (el único fragmento era CWE-915 y no había datos suficientes).\n")
     a("## Motivos de descarte\n")
     a(f"El script `scripts/construir_dataset_v1.py` descartó **{sum(resumen['descartes'].values())} registros** antes de llegar a las {n} filas finales:\n")

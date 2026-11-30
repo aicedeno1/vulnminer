@@ -80,4 +80,4 @@ Pares «vulnerable → corregido», escritos por nosotros, para las categorías 
 
 ## 5. Siguiente paso: A4
 
-A4 convierte estos archivos en registros (un registro = un fragmento): cortar los archivos mixtos en funciones o bloques, quitar los comentarios con la etiqueta, y escribir el CSV con las columnas de `docs/fuentes.md` sección 4. Con esa primera versión Zaith puede probar su código de entrenamiento (Z2).
+A4 convierte estos archivos en registros (un registro = un fragmento): cortar los archivos mixtos en funciones o bloques, quitar los comentarios con la etiqueta, y escribir el CSV con las columnas de `docs/datos/fuentes.md` sección 4. Con esa primera versión Zaith puede probar su código de entrenamiento (Z2).

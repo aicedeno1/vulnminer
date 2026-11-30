@@ -68,8 +68,8 @@ Cada carpeta tiene su propio `README.md` con el detalle.
 | [`data/processed/`](data/processed/) | `dataset_v1.csv` (el del modelo actual, con train/val/test) y `dataset_v0.csv` | Sample/Modify · Andrés |
 | [`data/controlados/`](data/controlados/) | Casos escritos por el equipo (API4) | Sample · Zaith |
 | [`data/raw/`](data/raw/), [`data/external/`](data/external/) | Inventario y fuentes públicas del dataset v0 (las fuentes no van a git) | Sample · Andrés |
-| [`docs/`](docs/) | Guía, fuentes, decisiones de los datasets, diccionario y tabla CWE–OWASP | Sample · Andrés |
-| [`docs/informe/`](docs/informe/) | Informe técnico y resultados de ajuste y evaluación | Stefany · Zaith |
+| [`docs/`](docs/) | Guía de inicio y documentación por tema: `datos/` (fuentes, datasets y diccionarios), `owasp/` (tabla CWE–OWASP), `modelo/` (algoritmos y resultados de ajuste y evaluación) y `evidencias/` (capturas y pruebas externas) | Sample · Andrés |
+| [`docs/informe/`](docs/informe/) | Informe técnico | Stefany · Zaith |
 | [`notebooks/`](notebooks/) | Un notebook por fase SEMMA: Sample (01), Explore (02), Modify (03), Model (04, 04b y 05) y Assess (06) | Andrés (Sample, Explore, Modify, Assess) · Zaith (Model) |
 | [`scripts/`](scripts/) | Scripts reproducibles: construir datasets, ajustar y evaluar el modelo | Todos |
 | [`src/vulnminer/`](src/vulnminer/) | CLI, fragmentación, predictor, modelos, catálogo OWASP, hallazgos, reportes | Stefany · Zaith |
@@ -103,26 +103,26 @@ python scripts/inventario_a3.py       # data/raw/inventario_a3.csv + resumen
 python scripts/construir_dataset_v0.py   # A4: data/processed/dataset_v0.csv (619 fragmentos) + dudosos + descartes
 python scripts/validar_dataset_v0.py     # integridad, similitud entre particiones y prueba de humo
 python -m unittest discover -s tests     # pruebas de src/vulnminer/fragmentos.py
-python scripts/construir_tabla_cwe_owasp.py   # A5: docs/tabla_cwe_owasp.csv (20 categorías) + contraste con el dataset
+python scripts/construir_tabla_cwe_owasp.py   # A5: docs/owasp/tabla_cwe_owasp.csv (20 categorías) + contraste con el dataset
 ```
 
-`docs/cwe_owasp.md` explica la tabla CWE–OWASP y las decisiones que quedan abiertas para el equipo.
+`docs/owasp/cwe_owasp.md` explica la tabla CWE–OWASP y las decisiones que quedan abiertas para el equipo.
 
 ```powershell
-python scripts/generar_diccionario_datos.py   # A6: docs/diccionario_datos.md y .csv (falla si el CSV y el diccionario no coinciden)
-python scripts/generar_diccionario_datos_v1.py  # A6: docs/diccionario_datos_v1.md y .csv (diccionario del dataset v1)
+python scripts/generar_diccionario_datos.py   # A6: docs/datos/diccionario_datos.md y .csv (falla si el CSV y el diccionario no coinciden)
+python scripts/generar_diccionario_datos_v1.py  # A6: docs/datos/diccionario_datos_v1.md y .csv (diccionario del dataset v1)
 ```
 
-`docs/diccionario_datos.md` describe cada columna de `dataset_v0.csv` y cuáles NO deben usarse como entrada del modelo.
-`docs/diccionario_datos_v1.md` describe cada columna de `dataset_v1.csv` (el del modelo actual) con los motivos de descarte.
+`docs/datos/diccionario_datos.md` describe cada columna de `dataset_v0.csv` y cuáles NO deben usarse como entrada del modelo.
+`docs/datos/diccionario_datos_v1.md` describe cada columna de `dataset_v1.csv` (el del modelo actual) con los motivos de descarte.
 
-Detalle en `docs/fuentes.md` (fuentes y licencias), `docs/seleccion_a3.md` (qué se seleccionó y qué falta) y
-`docs/dataset_v0.md` (el dataset, sus columnas y sus límites). `src/vulnminer/fragmentos.py` corta y limpia el código y
+Detalle en `docs/datos/fuentes.md` (fuentes y licencias), `docs/datos/seleccion_a3.md` (qué se seleccionó y qué falta) y
+`docs/datos/dataset_v0.md` (el dataset, sus columnas y sus límites). `src/vulnminer/fragmentos.py` corta y limpia el código y
 **lo deben usar tanto el dataset como la CLI**.
 
 ## Fase Model (Z1–Z7)
 
-`docs/model_algoritmos.md` describe los algoritmos comparados (regresión logística, SVM lineal en dos variantes y Random
+`docs/modelo/model_algoritmos.md` describe los algoritmos comparados (regresión logística, SVM lineal en dos variantes y Random
 Forest) y sus hiperparámetros. El modelo de la CLI (`0.3.0`) sale del dataset v1 con `scripts/ajustar_modelo.py` (ajuste
 con validación cruzada agrupada en train, umbrales en val) y `scripts/evaluar_modelos.py` (test una sola vez y
 artefacto). `notebooks/04b_model_v1.ipynb` presenta esos resultados y `notebooks/05_explicabilidad.ipynb` el análisis con

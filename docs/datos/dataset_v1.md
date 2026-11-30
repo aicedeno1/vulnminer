@@ -40,7 +40,7 @@ Las carpetas `data/python`, `data/javascript`, `data/dataset_files` y `data/vul4
 | CVEfixes (métodos) | `data/python/data_Python.csv`, `data/javascript/data_JavaScript.csv` | Extracto a nivel de método de CVEfixes (Bhandari et al., 2021). Las mismas copias están en `data/dataset_files/`. | CC BY 4.0 |
 | CrossVul | `data/python/final_expanded_python_dataset_5124.csv` (filas con `source = crossvul`) | CrossVul (Nikitopoulos et al., 2021), réplica en Hugging Face `hitoshura25/crossvul` (ver `data/python/__huggingface_repos__.json`) | CC BY 4.0 |
 | Librerías | Paquetes instalados: Flask, Werkzeug, Jinja2, FastAPI, Starlette, Requests (Python) y Express, router, send, serve-static, finalhandler, body-parser, cors, morgan, compression, jsonwebtoken, axios, undici, pg, ws, qs (JS, desde `npm root -g`) | La versión exacta va en la columna `commit` (p. ej. `express@5.2.1`) | MIT, BSD-3-Clause o Apache-2.0 (columna `licencia`) |
-| v0 | `data/processed/dataset_v0.csv` (solo confianza alta) | `docs/dataset_v0.md` | MIT / Apache-2.0 |
+| v0 | `data/processed/dataset_v0.csv` (solo confianza alta) | `docs/datos/dataset_v0.md` | MIT / Apache-2.0 |
 | Casos controlados | `data/controlados/api4.py` (versionado) | Escritos por el equipo | Propia |
 
 `vulneribilty_python_dataset_2808.csv` no aporta nada: sus filas únicas son las mismas 476 de CrossVul. C, C++, Go,

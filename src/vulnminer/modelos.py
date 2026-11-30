@@ -7,7 +7,7 @@ Todos tienen la misma forma que el artefacto que lee la CLI (`predictor.Predicto
 Así cualquiera de ellos se puede serializar (Z6, `construir_artefacto`) y la CLI lo usa sin cambios. La CLI acepta
 `predict_proba` o, si el modelo no lo tiene (LinearSVC), `decision_function` pasada por una sigmoide. Esa regla es
 `predictor.puntuar`, que se usa en la CLI, en `scripts/evaluar_modelos.py` y en el notebook para medir todos igual. Los hiperparámetros están en `HIPERPARAMETROS` y
-`docs/model_algoritmos.md` los explica; el ajuste (Z3) parte de aquí.
+`docs/modelo/model_algoritmos.md` los explica; el ajuste (Z3) parte de aquí.
 
 Desde el dataset v1 el TF-IDF usa `fragmentos.normalizar_codigo` como `preprocessor` (borra nombres que delatan la
 etiqueta y reduce espacios) y puede sumar n-gramas de caracteres (`caracteres=`). Va dentro del pipeline: la CLI aplica

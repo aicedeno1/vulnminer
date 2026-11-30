@@ -36,11 +36,11 @@ python -m pip install -r requirements.txt
 python -m pip install -e .
 
 # 1. Z3/Z5: elige representación, algoritmo, compuerta y umbrales. Usa solo train (validación cruzada) y val.
-#    Escribe docs/informe/ajuste_modelo.{json,md}. Tarda unos minutos.
+#    Escribe docs/modelo/ajuste_modelo.{json,md}. Tarda unos minutos.
 python scripts/ajustar_modelo.py
 
 # 2. Z4/Z6: mide en test (una sola vez), reentrena con train + val y guarda models/vulnminer_baseline.joblib.
-#    Escribe docs/informe/evaluacion_modelos.{json,md}.
+#    Escribe docs/modelo/evaluacion_modelos.{json,md}.
 python scripts/evaluar_modelos.py
 
 # 3. Comprueba el contrato con la CLI y prueba el modelo.
@@ -54,7 +54,7 @@ el dataset, ver [`../data/README.md`](../data/README.md).
 Notas:
 
 - Todo usa la semilla 0. Con las mismas versiones de librerías deberías obtener las cifras de
-  `docs/informe/evaluacion_modelos.md` (F1 macro 0,484 y F1 «no vulnerable» 0,744 en test).
+  `docs/modelo/evaluacion_modelos.md` (F1 macro 0,484 y F1 «no vulnerable» 0,744 en test).
 - `evaluar_modelos.py` sobrescribe el artefacto. Si guardas una versión distinta, cambia `VERSION` en el script y la
   versión esperada en `tests/test_cli.py`.
 - Antes de sobrescribirlo, `evaluar_modelos.py` mide el artefacto anterior sobre el mismo test y lo anota como

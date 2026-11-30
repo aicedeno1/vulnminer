@@ -8,9 +8,9 @@ python scripts/construir_tabla_cwe_owasp.py   # regenera los tres CSV de docs/ y
 
 | Archivo | Filas | Contenido |
 |---|---|---|
-| `docs/tabla_cwe_owasp.csv` | 272 | Una fila por (categoría, CWE): 249 del Top 10 y 22 referencias de API, más una fila marcador para API6, que no cita ningún CWE (así las 20 categorías aparecen). Columnas: `estandar`, `categoria`, nombres EN y ES, `estado_equipo`, `cwe`, `cwe_nombre`, `tipo_relacion`, `tambien_en`, `fuente_url`, `nota`. |
-| `docs/tabla_temas_cwe_owasp.csv` | 15 | Cada tema del dataset con su CWE y sus categorías, contrastado con la tabla. |
-| `docs/candidatos_codeql_por_cwe.csv` | 46 | Carpetas de CodeQL aún sin usar que la tabla respalda para categorías evaluadas. |
+| `docs/owasp/tabla_cwe_owasp.csv` | 272 | Una fila por (categoría, CWE): 249 del Top 10 y 22 referencias de API, más una fila marcador para API6, que no cita ningún CWE (así las 20 categorías aparecen). Columnas: `estandar`, `categoria`, nombres EN y ES, `estado_equipo`, `cwe`, `cwe_nombre`, `tipo_relacion`, `tambien_en`, `fuente_url`, `nota`. |
+| `docs/owasp/tabla_temas_cwe_owasp.csv` | 15 | Cada tema del dataset con su CWE y sus categorías, contrastado con la tabla. |
+| `docs/owasp/candidatos_codeql_por_cwe.csv` | 46 | Carpetas de CodeQL aún sin usar que la tabla respalda para categorías evaluadas. |
 
 ## 1. De dónde sale y qué significa cada estándar
 
