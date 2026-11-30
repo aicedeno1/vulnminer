@@ -9,7 +9,9 @@ Así cualquiera de ellos se puede serializar (Z6, `construir_artefacto`) y la CL
 `predictor.puntuar`, que se usa en la CLI, en `scripts/evaluar_modelos.py` y en el notebook para medir todos igual. Los hiperparámetros están en `HIPERPARAMETROS` y
 `docs/model_algoritmos.md` los explica; el ajuste (Z3) parte de aquí.
 
-El TF-IDF es provisional: cuando exista el pipeline de preprocesamiento de la fase Modify (A13/A15) se cambia aquí.
+Desde el dataset v1 el TF-IDF usa `fragmentos.normalizar_codigo` como `preprocessor` (borra nombres que delatan la
+etiqueta y reduce espacios) y puede sumar n-gramas de caracteres (`caracteres=`). Va dentro del pipeline: la CLI aplica
+lo mismo sin cambios.
 """
 from __future__ import annotations
 
@@ -17,25 +19,37 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from sklearn.calibration import CalibratedClassifierCV
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.multiclass import OneVsRestClassifier
-from sklearn.pipeline import Pipeline
+from sklearn.pipeline import FeatureUnion, Pipeline
 from sklearn.preprocessing import MultiLabelBinarizer
 from sklearn.svm import SVC, LinearSVC
 
+from .fragmentos import normalizar_codigo
 from .predictor import puntuar  # noqa: F401  (se reexporta: la regla de puntuación vive en predictor.py, que es la que usa la CLI)
 
 RAIZ = Path(__file__).resolve().parents[2]
 RUTA_DATASET = RAIZ / "data" / "processed" / "dataset_v0.csv"
+RUTA_DATASET_V1 = RAIZ / "data" / "processed" / "dataset_v1.csv"
 SEMILLA = 0
 
 # Mismo patrón de tokens que `scripts/entrenar_modelo.py` y `scripts/evaluar_modelos.py` (los de la CLI):
 # conserva `os.system`, `verify=False`, etc.
-TFIDF = dict(lowercase=True, strip_accents="unicode", token_pattern=r"(?u)\b\w[\w.$:/-]*\b", min_df=1)
+# Con `preprocessor`, `lowercase` y `strip_accents` no se aplican (las minúsculas las hace normalizar_codigo).
+TFIDF = dict(preprocessor=normalizar_codigo, token_pattern=r"(?u)\b\w[\w.$:/-]*\b", min_df=1)
+CARACTERES = dict(preprocessor=normalizar_codigo, analyzer="char_wb", ngram_range=(3, 5), min_df=2, sublinear_tf=True)
 
-ALGORITMOS = {"lr": LogisticRegression, "svm": SVC, "linearsvc": LinearSVC, "rf": RandomForestClassifier}
+
+def _svm_calibrado(C=1.0, metodo="sigmoid", cv=3, **resto):
+    """SVM lineal con probabilidades calibradas (Platt). Reemplaza a `SVC(probability=True)`, obsoleto en sklearn 1.9."""
+    return CalibratedClassifierCV(LinearSVC(C=C, **resto), method=metodo, cv=cv)
+
+
+ALGORITMOS = {"lr": LogisticRegression, "svm": SVC, "linearsvc": LinearSVC, "rf": RandomForestClassifier,
+              "svmcal": _svm_calibrado}
 
 HIPERPARAMETROS: dict[str, dict] = {
     "lr": dict(C=1.0, class_weight="balanced", max_iter=1000),
@@ -43,20 +57,30 @@ HIPERPARAMETROS: dict[str, dict] = {
     "svm": dict(kernel="linear", C=1.0, class_weight="balanced", probability=True, random_state=SEMILLA),
     # El SVM que usa la CLI hoy (`scripts/evaluar_modelos.py`, semilla 42): sin calibrar; se decide con margen >= 0.
     "linearsvc": dict(C=1.0, class_weight="balanced", random_state=42),
+    "svmcal": dict(C=1.0, class_weight="balanced", random_state=SEMILLA),
     "rf": dict(n_estimators=300, max_depth=None, min_samples_leaf=1, max_features="sqrt",
                class_weight="balanced", random_state=SEMILLA, n_jobs=-1),
 }
-NOMBRES = {"lr": "Regresión logística", "svm": "SVM lineal (calibrado)", "linearsvc": "LinearSVC (el de la CLI hoy)",
-           "rf": "Random Forest"}
+NOMBRES = {"lr": "Regresión logística", "svm": "SVM lineal (SVC + Platt)", "linearsvc": "LinearSVC",
+           "svmcal": "SVM lineal calibrado (LinearSVC + Platt)", "rf": "Random Forest"}
 
 
-def construir_pipeline(algoritmo: str, tfidf: dict | None = None, **hiperparametros) -> Pipeline:
+def representacion(tfidf: dict | None = None, caracteres: dict | None = None):
+    """TF-IDF de «palabras» de código y, si `caracteres` no es None, unido a n-gramas de caracteres."""
+    palabras = TfidfVectorizer(**{**TFIDF, **(tfidf or {})})
+    if caracteres is None:
+        return palabras
+    return FeatureUnion([("palabras", palabras), ("caracteres", TfidfVectorizer(**{**CARACTERES, **caracteres}))])
+
+
+def construir_pipeline(algoritmo: str, tfidf: dict | None = None, caracteres: dict | None = None,
+                       **hiperparametros) -> Pipeline:
     """Pipeline sin entrenar. `hiperparametros` reemplaza valores de `HIPERPARAMETROS[algoritmo]`."""
     if algoritmo not in HIPERPARAMETROS:
         raise ValueError(f"Algoritmo desconocido: {algoritmo!r} (válidos: {', '.join(HIPERPARAMETROS)})")
     base = ALGORITMOS[algoritmo](**{**HIPERPARAMETROS[algoritmo], **hiperparametros})
     return Pipeline([
-        ("tfidf", TfidfVectorizer(**{**TFIDF, **(tfidf or {})})),
+        ("tfidf", representacion(tfidf, caracteres)),
         # OneVsRest en todos: la salida siempre es una matriz (n, n_categorías). Un RandomForest multietiqueta
         # "nativo" devolvería una lista de matrices, que la CLI no sabe leer. El paso se llama `clasificador`
         # igual que en el artefacto de la CLI.

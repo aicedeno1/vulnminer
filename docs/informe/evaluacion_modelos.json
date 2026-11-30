@@ -1,23 +1,10 @@
 {
+  "version": "0.3.0",
   "dataset": {
-    "registros": 619,
-    "particiones": {
-      "train": 430,
-      "test": 97,
-      "val": 92
-    },
-    "grupos": 235,
-    "ejemplos_train_por_categoria": {
-      "A01:2025": 106,
-      "A02:2025": 39,
-      "A04:2025": 48,
-      "A05:2025": 148,
-      "A07:2025": 26,
-      "API2:2023": 26,
-      "API3:2023": 0,
-      "API7:2023": 32,
-      "API8:2023": 39
-    }
+    "registros": 1919,
+    "train": 1337,
+    "val": 288,
+    "test": 294
   },
   "categorias": [
     "A01:2025",
@@ -26,234 +13,294 @@
     "A05:2025",
     "A07:2025",
     "API2:2023",
-    "API3:2023",
+    "API4:2023",
     "API7:2023",
     "API8:2023"
   ],
-  "modelos": {
-    "logistic_regression": {
-      "val": {
-        "precision_micro": 0.766,
-        "recall_micro": 0.75,
-        "f1_micro": 0.7579,
-        "f1_macro": 0.5833,
-        "por_categoria": {
-          "A01:2025": {
-            "precision": 0.9048,
-            "recall": 0.8261,
-            "f1": 0.8636
-          },
-          "A02:2025": {
-            "precision": 0.4167,
-            "recall": 0.7143,
-            "f1": 0.5263
-          },
-          "A04:2025": {
-            "precision": 0.5,
-            "recall": 0.1,
-            "f1": 0.1667
-          },
-          "A05:2025": {
-            "precision": 0.8857,
-            "recall": 0.8857,
-            "f1": 0.8857
-          },
-          "A07:2025": {
-            "precision": 1.0,
-            "recall": 0.5,
-            "f1": 0.6667
-          },
-          "API2:2023": {
-            "precision": 1.0,
-            "recall": 0.5,
-            "f1": 0.6667
-          },
-          "API3:2023": {
-            "precision": 0.0,
-            "recall": 0.0,
-            "f1": 0.0
-          },
-          "API7:2023": {
-            "precision": 0.9,
-            "recall": 1.0,
-            "f1": 0.9474
-          },
-          "API8:2023": {
-            "precision": 0.4167,
-            "recall": 0.7143,
-            "f1": 0.5263
-          }
-        }
+  "representacion": "palabras 1-2 + caracteres 3-5 · max car 50000",
+  "modelo": "lr {\"C\": 10}",
+  "compuerta": "lr {\"C\": 10}",
+  "umbrales": {
+    "A01:2025": 0.6,
+    "A02:2025": 0.35,
+    "A04:2025": 0.2,
+    "A05:2025": 0.35,
+    "A07:2025": 0.25,
+    "API2:2023": 0.2,
+    "API4:2023": 0.45,
+    "API7:2023": 0.45,
+    "API8:2023": 0.4
+  },
+  "umbral_compuerta": 0.5,
+  "comparacion_test": {
+    "lr {\"C\": 10}": {
+      "puntaje": 0.587,
+      "f1_macro": 0.4527,
+      "f1_no_vulnerable": 0.7213,
+      "f1_vulnerable": 0.6996,
+      "f1_micro": 0.5646,
+      "por_categoria": {
+        "A01:2025": 0.5952,
+        "A02:2025": 0.5333,
+        "A04:2025": 0.5926,
+        "A05:2025": 0.687,
+        "A07:2025": 0.2222,
+        "API2:2023": 0.2,
+        "API4:2023": 0.4615,
+        "API7:2023": 0.1667,
+        "API8:2023": 0.6154
       },
-      "test": {
-        "precision_micro": 0.8558,
-        "recall_micro": 0.9368,
-        "f1_micro": 0.8945,
-        "f1_macro": 0.586,
-        "por_categoria": {
-          "A01:2025": {
-            "precision": 1.0,
-            "recall": 0.8,
-            "f1": 0.8889
-          },
-          "A02:2025": {
-            "precision": 0.6667,
-            "recall": 1.0,
-            "f1": 0.8
-          },
-          "A04:2025": {
-            "precision": 1.0,
-            "recall": 0.75,
-            "f1": 0.8571
-          },
-          "A05:2025": {
-            "precision": 0.8767,
-            "recall": 0.9846,
-            "f1": 0.9275
-          },
-          "A07:2025": {
-            "precision": 0.0,
-            "recall": 0.0,
-            "f1": 0.0
-          },
-          "API2:2023": {
-            "precision": 0.0,
-            "recall": 0.0,
-            "f1": 0.0
-          },
-          "API3:2023": {
-            "precision": 0.0,
-            "recall": 0.0,
-            "f1": 0.0
-          },
-          "API7:2023": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0
-          },
-          "API8:2023": {
-            "precision": 0.6667,
-            "recall": 1.0,
-            "f1": 0.8
-          }
-        }
+      "brier_medio": 0.0424
+    },
+    "linearsvc {\"C\": 0.1}": {
+      "puntaje": 0.5777,
+      "f1_macro": 0.4144,
+      "f1_no_vulnerable": 0.741,
+      "f1_vulnerable": 0.7208,
+      "f1_micro": 0.5432,
+      "por_categoria": {
+        "A01:2025": 0.4507,
+        "A02:2025": 0.5333,
+        "A04:2025": 0.6154,
+        "A05:2025": 0.7092,
+        "A07:2025": 0.2222,
+        "API2:2023": 0.2353,
+        "API4:2023": 0.1818,
+        "API7:2023": 0.1667,
+        "API8:2023": 0.6154
+      },
+      "brier_medio": 0.1238
+    },
+    "svmcal {\"C\": 0.1}": {
+      "puntaje": 0.5522,
+      "f1_macro": 0.3915,
+      "f1_no_vulnerable": 0.7129,
+      "f1_vulnerable": 0.6642,
+      "f1_micro": 0.4968,
+      "por_categoria": {
+        "A01:2025": 0.2258,
+        "A02:2025": 0.5263,
+        "A04:2025": 0.7826,
+        "A05:2025": 0.6866,
+        "A07:2025": 0.1429,
+        "API2:2023": 0.2222,
+        "API4:2023": 0.1818,
+        "API7:2023": 0.1667,
+        "API8:2023": 0.5882
+      },
+      "brier_medio": 0.048
+    },
+    "rf {\"n_estimators\": 300, \"min_samples_leaf\": 1, \"max_features\": \"log2\"}": {
+      "puntaje": 0.5468,
+      "f1_macro": 0.3542,
+      "f1_no_vulnerable": 0.7394,
+      "f1_vulnerable": 0.7566,
+      "f1_micro": 0.5086,
+      "por_categoria": {
+        "A01:2025": 0.4,
+        "A02:2025": 0.4444,
+        "A04:2025": 0.75,
+        "A05:2025": 0.675,
+        "A07:2025": 0.0,
+        "API2:2023": 0.1053,
+        "API4:2023": 0.1818,
+        "API7:2023": 0.0,
+        "API8:2023": 0.6316
+      },
+      "brier_medio": 0.0486
+    }
+  },
+  "final_test": {
+    "puntaje": 0.6143,
+    "f1_macro": 0.4845,
+    "f1_no_vulnerable": 0.744,
+    "f1_vulnerable": 0.7458,
+    "f1_micro": 0.6136,
+    "por_categoria": {
+      "A01:2025": 0.6279,
+      "A02:2025": 0.5333,
+      "A04:2025": 0.8,
+      "A05:2025": 0.7313,
+      "A07:2025": 0.2353,
+      "API2:2023": 0.2222,
+      "API4:2023": 0.4286,
+      "API7:2023": 0.1667,
+      "API8:2023": 0.6154
+    },
+    "por_categoria_detalle": {
+      "A01:2025": {
+        "precision": 0.871,
+        "recall": 0.4909,
+        "f1": 0.6279,
+        "soporte": 55,
+        "tp": 27,
+        "fp": 4,
+        "fn": 28,
+        "tn": 235
+      },
+      "A02:2025": {
+        "precision": 1.0,
+        "recall": 0.3636,
+        "f1": 0.5333,
+        "soporte": 11,
+        "tp": 4,
+        "fp": 0,
+        "fn": 7,
+        "tn": 283
+      },
+      "A04:2025": {
+        "precision": 0.75,
+        "recall": 0.8571,
+        "f1": 0.8,
+        "soporte": 14,
+        "tp": 12,
+        "fp": 4,
+        "fn": 2,
+        "tn": 276
+      },
+      "A05:2025": {
+        "precision": 0.7424,
+        "recall": 0.7206,
+        "f1": 0.7313,
+        "soporte": 68,
+        "tp": 49,
+        "fp": 17,
+        "fn": 19,
+        "tn": 209
+      },
+      "A07:2025": {
+        "precision": 0.5,
+        "recall": 0.1538,
+        "f1": 0.2353,
+        "soporte": 13,
+        "tp": 2,
+        "fp": 2,
+        "fn": 11,
+        "tn": 279
+      },
+      "API2:2023": {
+        "precision": 0.3333,
+        "recall": 0.1667,
+        "f1": 0.2222,
+        "soporte": 12,
+        "tp": 2,
+        "fp": 4,
+        "fn": 10,
+        "tn": 278
+      },
+      "API4:2023": {
+        "precision": 0.75,
+        "recall": 0.3,
+        "f1": 0.4286,
+        "soporte": 10,
+        "tp": 3,
+        "fp": 1,
+        "fn": 7,
+        "tn": 283
+      },
+      "API7:2023": {
+        "precision": 0.5,
+        "recall": 0.1,
+        "f1": 0.1667,
+        "soporte": 10,
+        "tp": 1,
+        "fp": 1,
+        "fn": 9,
+        "tn": 283
+      },
+      "API8:2023": {
+        "precision": 1.0,
+        "recall": 0.4444,
+        "f1": 0.6154,
+        "soporte": 9,
+        "tp": 4,
+        "fp": 0,
+        "fn": 5,
+        "tn": 285
       }
     },
-    "linear_svm": {
-      "val": {
-        "precision_micro": 0.7667,
-        "recall_micro": 0.7188,
-        "f1_micro": 0.7419,
-        "f1_macro": 0.609,
-        "por_categoria": {
-          "A01:2025": {
-            "precision": 0.8947,
-            "recall": 0.7391,
-            "f1": 0.8095
-          },
-          "A02:2025": {
-            "precision": 0.5,
-            "recall": 0.8571,
-            "f1": 0.6316
-          },
-          "A04:2025": {
-            "precision": 1.0,
-            "recall": 0.2,
-            "f1": 0.3333
-          },
-          "A05:2025": {
-            "precision": 0.8182,
-            "recall": 0.7714,
-            "f1": 0.7941
-          },
-          "A07:2025": {
-            "precision": 1.0,
-            "recall": 0.5,
-            "f1": 0.6667
-          },
-          "API2:2023": {
-            "precision": 1.0,
-            "recall": 0.5,
-            "f1": 0.6667
-          },
-          "API3:2023": {
-            "precision": 0.0,
-            "recall": 0.0,
-            "f1": 0.0
-          },
-          "API7:2023": {
-            "precision": 0.9,
-            "recall": 1.0,
-            "f1": 0.9474
-          },
-          "API8:2023": {
-            "precision": 0.5,
-            "recall": 0.8571,
-            "f1": 0.6316
-          }
-        }
+    "deteccion": {
+      "no vulnerable": {
+        "precision": 0.6301,
+        "recall": 0.9083,
+        "f1": 0.744,
+        "soporte": 120
       },
-      "test": {
-        "precision_micro": 0.8544,
-        "recall_micro": 0.9263,
-        "f1_micro": 0.8889,
-        "f1_macro": 0.5759,
-        "por_categoria": {
-          "A01:2025": {
-            "precision": 0.9,
-            "recall": 0.9,
-            "f1": 0.9
-          },
-          "A02:2025": {
-            "precision": 0.75,
-            "recall": 1.0,
-            "f1": 0.8571
-          },
-          "A04:2025": {
-            "precision": 1.0,
-            "recall": 0.75,
-            "f1": 0.8571
-          },
-          "A05:2025": {
-            "precision": 0.8732,
-            "recall": 0.9538,
-            "f1": 0.9118
-          },
-          "A07:2025": {
-            "precision": 0.0,
-            "recall": 0.0,
-            "f1": 0.0
-          },
-          "API2:2023": {
-            "precision": 0.0,
-            "recall": 0.0,
-            "f1": 0.0
-          },
-          "API3:2023": {
-            "precision": 0.0,
-            "recall": 0.0,
-            "f1": 0.0
-          },
-          "API7:2023": {
-            "precision": 0.6667,
-            "recall": 1.0,
-            "f1": 0.8
-          },
-          "API8:2023": {
-            "precision": 0.75,
-            "recall": 1.0,
-            "f1": 0.8571
-          }
-        }
+      "vulnerable": {
+        "precision": 0.9091,
+        "recall": 0.6322,
+        "f1": 0.7458,
+        "soporte": 174
+      },
+      "matriz": {
+        "vn": 109,
+        "fp": 11,
+        "fn": 64,
+        "vp": 110
+      }
+    },
+    "brier_medio": 0.04,
+    "por_lenguaje": {
+      "python": {
+        "puntaje": 0.532,
+        "f1_macro": 0.4084,
+        "f1_no_vulnerable": 0.6555,
+        "f1_vulnerable": 0.5859,
+        "f1_micro": 0.5172
+      },
+      "javascript": {
+        "puntaje": 0.535,
+        "f1_macro": 0.2628,
+        "f1_no_vulnerable": 0.8072,
+        "f1_vulnerable": 0.8298,
+        "f1_micro": 0.657
+      },
+      "config": {
+        "puntaje": 0.4583,
+        "f1_macro": 0.1667,
+        "f1_no_vulnerable": 0.75,
+        "f1_vulnerable": 0.75,
+        "f1_micro": 0.75
       }
     }
   },
-  "seleccion": {
-    "modelo": "linear_svm",
-    "criterio": "mayor F1 macro en validación"
+  "referencia_anterior": {
+    "version": "0.2.0-evaluado",
+    "categorias_comunes": [
+      "A01:2025",
+      "A02:2025",
+      "A04:2025",
+      "A05:2025",
+      "A07:2025",
+      "API2:2023",
+      "API7:2023",
+      "API8:2023"
+    ],
+    "f1_macro_comunes": 0.5149,
+    "f1_macro_comunes_final": 0.4915,
+    "deteccion": {
+      "no vulnerable": {
+        "precision": 0.604,
+        "recall": 0.4692,
+        "f1": 0.5281,
+        "soporte": 130
+      },
+      "vulnerable": {
+        "precision": 0.6425,
+        "recall": 0.7561,
+        "f1": 0.6947,
+        "soporte": 164
+      },
+      "matriz": {
+        "vn": 61,
+        "fp": 69,
+        "fn": 40,
+        "vp": 124
+      }
+    }
   },
-  "artefacto_final": {
+  "artefacto": {
     "ruta": "models/vulnminer_baseline.joblib",
-    "registros": 522
+    "registros_entrenamiento": 1625
   }
 }

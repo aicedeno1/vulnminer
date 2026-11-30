@@ -36,6 +36,15 @@ def _ubicacion_html(h: dict) -> str:
     return "".join(partes)
 
 
+def _tokens_html(h: dict) -> str:
+    """Campo opcional `explicacion_tokens`: los tokens que más empujaron la predicción (vacío si no está)."""
+    exp = h.get("explicacion_tokens")
+    if not exp:
+        return ""
+    items = "".join(f"<li><code>{escape(t['token'])}</code> {t['peso']:+.3f}</li>" for t in exp["tokens"])
+    return f'<details><summary>Tokens ({escape(exp["metodo"])})</summary><ul class="tokens">{items}</ul></details>'
+
+
 def renderizar_html(reporte: dict) -> str:
     por_servicio = defaultdict(list)
     for hallazgo in reporte.get("hallazgos", []):
@@ -56,7 +65,7 @@ def renderizar_html(reporte: dict) -> str:
                 f"<td>{_lista(h['cwe'])}</td>"
                 f"<td class=\"sev-{escape(h['severidad'])}\" title=\"{escape(h.get('justificacion_severidad', ''))}\">"
                 f"{escape(h['severidad'])}</td>"
-                f"<td>{escape(str(h['confianza_modelo']))}</td>"
+                f"<td>{escape(str(h['confianza_modelo']))}{_tokens_html(h)}</td>"
                 f"<td>{escape(h['estado_verificacion'])}</td>"
                 f"<td>{escape(h['recomendacion'])}</td>"
                 "</tr>"
@@ -82,6 +91,7 @@ th {{ background: #ecf0f1; }} code {{ white-space: nowrap; }}
 pre {{ margin: .3rem 0; font-size: .8rem; white-space: pre; overflow-x: auto; }}
 pre.linea {{ background: #fdf2e9; padding: .2rem .4rem; white-space: pre-wrap; }}
 mark {{ background: #fad7a0; font-weight: 700; }} mark.tambien {{ background: #fdf2e9; font-weight: 400; }}
+ul.tokens {{ margin: .2rem 0; padding-left: 1rem; font-size: .8rem; }}
 .sev-alta {{ color: #922b21; font-weight: 700; }}
 .sev-media {{ color: #9a7d0a; font-weight: 700; }}
 .sev-baja {{ color: #1e8449; font-weight: 700; }}

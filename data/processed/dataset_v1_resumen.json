@@ -1,0 +1,156 @@
+{
+  "semilla_muestreo": 0,
+  "semilla_particion": 17,
+  "filas": 1919,
+  "vulnerables": 1132,
+  "no_vulnerables": 787,
+  "descartes": {
+    "corregido_de_un_par_no_elegido": 62,
+    "crossvul_cambios_fuera_de_1_a_3": 63,
+    "crossvul_sin_categoria_evaluada": 200,
+    "cvefixes_javascript_comentario_no_limpiable": 0,
+    "cvefixes_javascript_commit_con_demasiados_metodos": 1389,
+    "cvefixes_javascript_cwe_nvd_sin_informacion": 56,
+    "cvefixes_javascript_igual_a_un_patch": 12,
+    "cvefixes_javascript_longitud_fuera_de_rango": 504,
+    "cvefixes_javascript_minificado": 37342,
+    "cvefixes_javascript_sin_categoria_evaluada": 108,
+    "cvefixes_javascript_test": 168,
+    "cvefixes_python_comentario_no_limpiable": 211,
+    "cvefixes_python_commit_con_demasiados_metodos": 938,
+    "cvefixes_python_cwe_nvd_sin_informacion": 103,
+    "cvefixes_python_igual_a_un_patch": 10,
+    "cvefixes_python_longitud_fuera_de_rango": 6,
+    "cvefixes_python_minificado": 0,
+    "cvefixes_python_sin_categoria_evaluada": 67,
+    "cvefixes_python_test": 803,
+    "duplicado_exacto": 33,
+    "mismo_codigo_con_etiquetas_distintas": 4,
+    "tope_categoria": 262,
+    "v0_api3_fuera_de_alcance": 1
+  },
+  "por_fuente": {
+    "bandit": {
+      "0": 4,
+      "1": 6
+    },
+    "codeql": {
+      "0": 56,
+      "1": 480
+    },
+    "controlado": {
+      "0": 40,
+      "1": 40
+    },
+    "crossvul": {
+      "0": 321,
+      "1": 243
+    },
+    "cvefixes": {
+      "0": 4,
+      "1": 319
+    },
+    "kics": {
+      "0": 28,
+      "1": 40
+    },
+    "libreria": {
+      "0": 334,
+      "1": 0
+    },
+    "vampi": {
+      "0": 0,
+      "1": 4
+    }
+  },
+  "por_lenguaje": {
+    "docker-compose": {
+      "0": 12,
+      "1": 17
+    },
+    "dockerfile": {
+      "0": 16,
+      "1": 23
+    },
+    "javascript": {
+      "0": 398,
+      "1": 583
+    },
+    "python": {
+      "0": 361,
+      "1": 494
+    },
+    "typescript": {
+      "0": 0,
+      "1": 15
+    }
+  },
+  "por_confianza": {
+    "alta": 618,
+    "media": 562,
+    "comun": 334,
+    "corregida": 325,
+    "controlado": 80
+  },
+  "por_categoria": {
+    "A01:2025": {
+      "train": 257,
+      "val": 55,
+      "test": 55
+    },
+    "A02:2025": {
+      "train": 48,
+      "val": 11,
+      "test": 11
+    },
+    "A04:2025": {
+      "train": 58,
+      "val": 13,
+      "test": 14
+    },
+    "A05:2025": {
+      "train": 314,
+      "val": 67,
+      "test": 68
+    },
+    "A07:2025": {
+      "train": 58,
+      "val": 13,
+      "test": 13
+    },
+    "API2:2023": {
+      "train": 55,
+      "val": 10,
+      "test": 12
+    },
+    "API4:2023": {
+      "train": 48,
+      "val": 10,
+      "test": 10
+    },
+    "API7:2023": {
+      "train": 31,
+      "val": 9,
+      "test": 10
+    },
+    "API8:2023": {
+      "train": 43,
+      "val": 9,
+      "test": 9
+    }
+  },
+  "por_particion": {
+    "test": {
+      "0": 120,
+      "1": 174
+    },
+    "train": {
+      "0": 549,
+      "1": 788
+    },
+    "val": {
+      "0": 118,
+      "1": 170
+    }
+  }
+}

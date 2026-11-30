@@ -21,6 +21,15 @@ reportes/reporte.html
 # Fuentes públicas descargadas (pesadas; se bajan con el script documentado en docs/fuentes.md)
 data/external/*
 !data/external/.gitkeep
+!data/external/README.md
+
+# Datos crudos del dataset v1 (CVEfixes, CrossVul, vul4j). Pesan cientos de MB (GitHub rechaza > 100 MB);
+# de dónde salen está en docs/dataset_v1.md, sección 2. El dataset procesado sí se versiona.
+data/dataset_files/
+data/javascript/
+data/python/
+data/vul4j_extracted/
+data/vul4j_plus/
 
 # Sistema / editor
 .DS_Store

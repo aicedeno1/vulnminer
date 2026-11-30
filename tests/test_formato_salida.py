@@ -91,8 +91,9 @@ class Hallazgo(unittest.TestCase):
     def test_cada_categoria_evaluada_tiene_descripcion_y_recomendacion_propias(self):
         self.assertEqual(set(DESCRIPCION), set(SEVERIDAD))
         self.assertEqual(set(RECOMENDACION), set(SEVERIDAD))
-        # Regresión: API3, API7 y API8 tenían la recomendación de otras categorías (API1, API4 y API6).
-        self.assertIn("campos", RECOMENDACION["API3:2023"])
+        # Regresión: API7 y API8 tenían la recomendación de otras categorías (API4 y API6).
+        self.assertIn("límites", RECOMENDACION["API4:2023"])
+        self.assertNotIn("API3:2023", SEVERIDAD)  # no evaluada desde v0.3.0
         self.assertIn("host", RECOMENDACION["API7:2023"])
         self.assertIn("CORS", RECOMENDACION["API8:2023"])
         self.assertNotIn("consumo", RECOMENDACION["API7:2023"])
@@ -115,6 +116,14 @@ class Consola(unittest.TestCase):
                          "Estado: potencial", "REPORTES GENERADOS", "reportes/reporte.json", "reportes/reporte.html"):
             self.assertIn(esperado, texto)
         self.assertTrue(texto.startswith("=" * 40) and texto.endswith("=" * 40))
+
+    def test_la_explicacion_por_tokens_es_opcional_en_el_html(self):
+        con = {**hallazgo(), "explicacion_tokens": {"metodo": "shap-lineal",
+                                                    "tokens": [{"token": "<os.system>", "tipo": "palabra", "peso": 0.64}]}}
+        html = renderizar_html(self.reporte([con]))
+        self.assertIn("Tokens (shap-lineal)", html)
+        self.assertIn("&lt;os.system&gt;", html)
+        self.assertNotIn("Tokens (", renderizar_html(self.reporte([hallazgo()])))
 
     def test_un_fragmento_de_varias_lineas_muestra_el_rango(self):
         self.assertIn("Linea: 10-18", resumen_consola(self.reporte([hallazgo(inicio=10, fin=18)])))

@@ -64,31 +64,41 @@ El modelo está versionado en:
 models/vulnminer_baseline.joblib
 ```
 
-Es la versión `0.2.0-evaluado` (SVM lineal entrenado con train + validación, 522 registros). Para
-reconstruirlo desde el dataset y regenerar `docs/informe/evaluacion_modelos.*`:
+Es la versión `0.3.0`: regresión logística (C = 10) en `OneVsRestClassifier` sobre TF-IDF de palabras
+(1-2) y caracteres (3-5), con una compuerta binaria vulnerable / no vulnerable y un umbral por
+categoría ajustado en validación. Se entrenó con train + val del dataset v1 (1625 registros). Para
+reconstruirlo desde los datos crudos (semilla 0 en todo):
 
 ```bash
-python scripts/evaluar_modelos.py
+python scripts/construir_dataset_v1.py --datos <carpeta con python/ y javascript/>
+python scripts/validar_dataset_v1.py
+python scripts/ajustar_modelo.py      # Z3/Z5: CV agrupada en train, compuerta y umbrales en val
+python scripts/evaluar_modelos.py     # Z4/Z6: test una sola vez y artefacto 0.3.0
 ```
 
+Los CSV crudos (`data/python`, `data/javascript`, `data/dataset_files`, `data/vul4j_*`) no se versionan
+porque superan el límite de GitHub; están en `.gitignore`. El dataset procesado
+(`data/processed/dataset_v1.csv`) sí está versionado, así que los dos últimos scripts funcionan sin
+los crudos. Detalle del dataset en `docs/dataset_v1.md`.
+
 > **No uses `python scripts/entrenar_modelo.py` para esto:** guarda en la misma ruta la regresión
-> logística `0.1.0` (el baseline inicial, entrenado con los 619 registros) y pisaría el modelo
-> evaluado; además `tests/test_cli.py` espera la versión `0.2.0-evaluado`. Sirve solo para volver
-> al baseline.
+> logística `0.1.0` del dataset v0 y pisaría el modelo; además `tests/test_cli.py` espera la
+> versión `0.3.0`.
 
-El script usa `data/processed/dataset_v0.csv` y genera un pipeline compuesto por:
+Claves del artefacto: las del contrato (`pipeline`, `binarizador`, `version`, `categorias`,
+`registros_entrenamiento`, `columnas_entrada`) y las opcionales `umbrales`, `compuerta`,
+`umbral_compuerta` y `media_tfidf` (para la explicación SHAP). Un artefacto sin las opcionales
+(como el `0.2.0`) sigue funcionando igual que antes.
 
-- `TfidfVectorizer` para representar el código.
-- `LinearSVC` balanceado (SVM lineal).
-- `OneVsRestClassifier` para clasificación multilabel.
-- `MultiLabelBinarizer` para las categorías OWASP.
-
-El artefacto actual cubre las categorías:
+Categorías evaluadas:
 
 ```text
 A01:2025, A02:2025, A04:2025, A05:2025, A07:2025,
-API2:2023, API3:2023, API7:2023, API8:2023
+API2:2023, API4:2023, API7:2023, API8:2023
 ```
+
+API3:2023 pasa a «no evaluada (sin datos)»: el dataset v0 tenía un solo ejemplo y las fuentes nuevas
+no aportan más.
 
 ## 5. Ejecutar la CLI
 
@@ -123,7 +133,17 @@ El umbral de aceptación de etiquetas se puede cambiar con `--threshold`:
 vulnminer scan . --threshold 0.6 --format json,html --output ./reportes
 ```
 
-Un umbral mayor produce menos hallazgos y exige mayor confianza del modelo.
+Un umbral mayor produce menos hallazgos y exige mayor confianza del modelo. Desde el modelo
+`0.3.0`, `--threshold` se suma como desplazamiento al umbral ajustado de cada categoría: con el valor
+por defecto (0.5) se usan los umbrales ajustados.
+
+Cada hallazgo trae un campo opcional `explicacion_tokens` con los tokens que más empujaron la
+predicción (SHAP lineal, instantáneo). Con `--explain lime` se calcula con LIME en su lugar; es unas
+150 veces más lento y necesita `pip install lime` (o `pip install -e .[explicabilidad]`):
+
+```bash
+vulnminer scan . --format json,html --explain lime --output ./reportes
+```
 
 ## 6. Flujo actual de la CLI
 
@@ -139,102 +159,97 @@ Un umbral mayor produce menos hallazgos y exige mayor confianza del modelo.
 La severidad no es CVSS y los hallazgos tienen estado potencial; requieren revisión
 humana antes de considerarse vulnerabilidades confirmadas.
 
-## 7. Estado y pendientes técnicos del modelo
+## 7. Estado del modelo (fase Model, Z1–Z7)
 
-El baseline ya fue ejecutado y conectado con la CLI. La evaluación comparó
-regresión logística y SVM lineal, seleccionó SVM lineal por F1 macro en validación
-y generó el artefacto `0.2.0-evaluado` entrenado con train + validación.
-
-La evidencia está en `docs/informe/evaluacion_modelos.md` y se puede reproducir con
-`python scripts/evaluar_modelos.py`.
+Resultados completos en `docs/informe/ajuste_modelo.md`, `docs/informe/evaluacion_modelos.md` y en
+los notebooks `04b_model_v1.ipynb` (Z3–Z7) y `05_explicabilidad.ipynb` (SHAP y LIME). El notebook
+`04_model.ipynb` queda como registro del dataset v0 y del modelo `0.2.0`.
 
 ### Z1 — Algoritmos e hiperparámetros — hecho
 
-Descritos en `docs/model_algoritmos.md`: regresión logística, SVM lineal (`LinearSVC` y `SVC`
-calibrado) y Random Forest, con sus hiperparámetros y una propuesta para Z3. Falta solo trasladar
-un resumen al informe.
+`docs/model_algoritmos.md`: regresión logística, LinearSVC, SVM con calibración de Platt
+(`CalibratedClassifierCV`, sustituye a `SVC(probability=True)`) y Random Forest.
 
 ### Z2 — Notebook de Model — hecho
 
-`notebooks/04_model.ipynb` carga el dataset, entrena y compara cuatro modelos (validación y
-validación cruzada agrupada por archivo, sin tocar `test`) y comprueba que reproduce el artefacto
-de la CLI. No guarda ningún modelo: `models/` solo cambia al decidir el modelo final (Z4).
+`notebooks/04_model.ipynb` (dataset v0) y `notebooks/04b_model_v1.ipynb` (dataset v1).
 
-### Z3 — Partición y ajuste de hiperparámetros
+### Z3 — Partición y ajuste — hecho
 
-`API3:2023` no tiene ejemplos en train, y tampoco se arregla repartiendo de nuevo: el dataset v0
-tiene **un solo** fragmento de API3, así que ninguna partición lo pone en train y a la vez lo
-evalúa. Hacen falta más ejemplos (casos controlados, tarea A7). Con la partición definitiva (A9),
-registrar:
+Dataset v1: 1919 fragmentos (train 1337 · val 288 · test 294), partición agrupada por proyecto o
+archivo, con los casi duplicados (coseno ≥ 0,90) en el mismo grupo y 40 % de no vulnerables en cada
+partición. Grilla de representaciones y algoritmos con `StratifiedGroupKFold` de 5 pliegues solo
+en train; puntaje = media de F1 macro y F1 «no vulnerable». Semilla 0; Python 3.14.7,
+scikit-learn 1.8.0.
 
-- parámetros evaluados;
-- estrategia de validación;
-- métrica usada para seleccionar;
-- mejor configuración;
-- semilla y versión de las dependencias.
+### Z4 — Comparación y selección — hecho
 
-### Z4 — Comparación y selección — avanzado
+En test (cada algoritmo entrenado en train con su umbral ajustado en val):
 
-Ya se compararon dos algoritmos con las mismas particiones y métricas. La selección
-actual es SVM lineal por mayor F1 macro en validación. Falta completar la justificación
-formal frente a interpretabilidad, tiempo de ejecución y facilidad de serialización.
+| Modelo | Puntaje | F1 macro | F1 no vulnerable | Brier |
+|---|---|---|---|---|
+| Regresión logística (C = 10) | 0,587 | 0,453 | 0,721 | 0,042 |
+| LinearSVC (C = 0,1) | 0,578 | 0,414 | 0,741 | 0,124 |
+| SVM calibrado (C = 0,1) | 0,552 | 0,392 | 0,713 | 0,048 |
+| Random Forest | 0,547 | 0,354 | 0,739 | 0,049 |
 
-### Z5 — Etiquetas OWASP y confianza — parcialmente avanzado
+Se eligió regresión logística porque da probabilidades calibradas y sus pesos se leen directamente
+(SHAP lineal exacto). En la validación cruzada, las diferencias entre algoritmos estaban dentro del
+desvío entre pliegues.
 
-Verificar que las salidas del modelo correspondan únicamente a las nueve categorías
-evaluadas. Documentar:
+### Z5 — Etiquetas y confianza — hecho
 
-- cómo se transforma la salida multilabel;
-- el umbral de aceptación;
-- cómo se calcula la confianza; para SVM se usa una transformación logística del margen,
-  por lo que debe documentarse como confianza aproximada y no como probabilidad calibrada;
-- cuándo un resultado queda como `pendiente de revisión`;
-- qué categorías quedan explícitamente como no evaluadas.
+Una compuerta binaria decide si el fragmento es vulnerable (umbral 0,5) y, si lo es, se asigna
+cada categoría cuya probabilidad supera su umbral ajustado en val. `confianza_modelo` es la mayor
+probabilidad de categoría, que en este modelo es una probabilidad real (Brier medio en test 0,040).
+Todos los hallazgos salen como `pendiente de revisión`. Queda documentada, sin aplicar, una regla
+más fina (compuerta < 0,7 o probabilidad a menos de 0,15 del umbral), porque cambiaría la CLI.
 
-Si cambia los nombres o el formato del artefacto, debe actualizar
-`src/vulnminer/predictor.py` y agregar pruebas de compatibilidad.
+### Z6 — Serialización y contrato — hecho
 
-### Z6 — Serialización y contrato con la CLI — avanzado
+Ver la sección 4. Pruebas: `tests/test_modelos.py` (umbrales, compuerta, SHAP) y
+`tests/test_formato_salida.py` (13 campos y campo opcional de explicación).
 
-Validar que el artefacto contenga, como mínimo:
+### Z7 — Alcance de categorías — hecho
 
-```text
-pipeline
-binarizador
-version
-categorias
-registros_entrenamiento
-```
+Las 9 categorías evaluadas tienen soporte en val y test. A07, API2 y API7 quedan evaluadas, pero con
+desempeño bajo declarado (F1 en test 0,24, 0,22 y 0,17). API4 sale sobre todo de 40 pares de casos
+controlados (`data/controlados/api4.py`).
 
-El contrato ya está integrado y probado. La función recibe textos de código y admite
-tanto `predict_proba` como `decision_function`; en ningún caso reentrena durante la
-ejecución de la CLI.
+### Resultado final en test (modelo 0.3.0, train + val)
 
-Debe probarse la secuencia completa:
+- F1 macro 0,484 · F1 «no vulnerable» 0,744 · F1 «vulnerable» 0,746 · Brier 0,040.
+- Detección: 11 de 120 no vulnerables reciben alguna categoría (9 %); 64 de 174 vulnerables no
+  reciben ninguna (recall 0,63).
+- Frente al `0.2.0` en el mismo test, el F1 de «no vulnerable» pasa de 0,528 a 0,744. En F1 macro de
+  las 8 categorías comunes el `0.2.0` queda algo por encima (0,515 frente a 0,492), pero tiene
+  ventaja: entrenó con filas del v0 que ahora están en test.
 
-```text
-fragmento → pipeline → etiquetas → confianza → hallazgo JSON/HTML
-```
+### Prueba con la CLI (27 de noviembre de 2026)
 
-### Z7 — Alcance de categorías — documentado, pendiente de confirmar con la nueva partición
+| Proyecto | Fragmentos | Hallazgos con 0.2.0 | Hallazgos con 0.3.0 |
+|---|---|---|---|
+| `samples/demo_microservices` | 7 | 4 (3 A02/API8 falsos y el A05 real) | 2 (el A05 real con 0,73 y un A05 dudoso con 0,39) |
+| Código propio de vulnminer (`src` y `scripts` como dos servicios, sin vulnerabilidades) | 274 | 44 (16 %) | 16 (5,8 %), 13 de ellos con confianza < 0,5 |
 
-Confirmar con evidencia del dataset y del modelo que las categorías evaluadas son:
+Ejecutar vulnminer en la raíz de este repositorio analiza solo el demo, porque la CLI solo recorre
+microservicios.
 
-```text
-OWASP Top 10:2025: A01, A02, A04, A05, A07
-API Security Top 10:2023: API2, API3, API7, API8
-```
+### Limitaciones conocidas (notebook 05)
 
-Las demás categorías deben aparecer en la documentación como `no evaluadas`, no como
-categorías cubiertas por el modelo.
+- **Memorización:** en 7 de 9 categorías, la mayoría de los 10 tokens con más peso salen de 1 o 2
+  proyectos. `hgfedcba` es el token n.º 1 de A07/API2. A02/API8 aprenden el Dockerfile de ejemplo
+  de KICS (`alpine:2.6`, `npm install`) y API7 las pruebas de CodeQL (`user_input`).
+- **Docstrings:** la limpieza quita `#` y `//` pero no los docstrings de Python. Varios falsos
+  positivos (en el notebook 05 y en el código propio) se explican por palabras de docstrings.
+- **Recall:** se priorizó no marcar código normal; el 37 % de los vulnerables de test pasa sin categoría.
 
 ## 8. Entregables que aún faltan
 
-- Más ejemplos de API3 (casos controlados, A7) y partición definitiva (A9).
-- Ajuste de hiperparámetros con la nueva partición.
-- Justificación formal de la selección del modelo.
-- Calibración o explicación más rigurosa de la confianza del SVM.
-- Confirmación final de categorías evaluadas y no evaluadas después de la nueva partición.
+- Reducir la memorización (propuestas del notebook 05; requieren reentrenar y decidir con val):
+  enmascarar literales que parecen credenciales y limitar las filas por archivo de KICS y CodeQL.
+- Quitar docstrings en la limpieza (cambia la CLI; decidir con Stefany).
+- Aplicar en la CLI la regla de `pendiente de revisión` documentada en Z5 (decidir con Stefany).
 
 ## 9. Coordinación recomendada
 
