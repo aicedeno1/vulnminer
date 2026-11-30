@@ -30,6 +30,7 @@ def comprobar(nombre, ok, detalle=""):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")  # en Windows, con la salida redirigida, la consola usa cp1252 y falla con «—» o «→»
     df = pd.read_csv(CSV, keep_default_na=False)
     cats = df.owasp_2025.str.cat(df.api_2023, sep=";").str.strip(";")
     lista = cats.str.split(";").map(lambda l: [c for c in l if c])

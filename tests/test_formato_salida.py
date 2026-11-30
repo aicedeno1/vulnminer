@@ -135,6 +135,16 @@ class Consola(unittest.TestCase):
         self.assertLess(texto.index("Archivo: a.py"), texto.index("Archivo: c.py"))
         self.assertLess(texto.index("Archivo: c.py"), texto.index("Archivo: b.py"))
 
+    def test_primero_los_confirmados_por_una_regla_y_al_final_los_pendientes(self):
+        confirmado = hallazgo(archivo="b.py", severidad="media", confianza=0.50)
+        confirmado["indicadores_estaticos"] = [{"regla": "sql_concatenado", "cwe": "CWE-89", "linea": 1,
+                                                "coincide_con_modelo": True}]
+        pendiente = hallazgo(archivo="c.py", confianza=0.99)
+        pendiente["estado_verificacion"] = "pendiente de revisión (evidencia insuficiente)"
+        texto = resumen_consola(self.reporte([pendiente, hallazgo(archivo="a.py", confianza=0.90), confirmado]))
+        self.assertLess(texto.index("Archivo: b.py"), texto.index("Archivo: a.py"))
+        self.assertLess(texto.index("Archivo: a.py"), texto.index("Archivo: c.py"))
+
     def test_limita_los_hallazgos_detallados_y_avisa_cuantos_faltan(self):
         hallazgos = [hallazgo(archivo=f"f{i}.py") for i in range(5)]
         texto = resumen_consola(self.reporte(hallazgos), max_hallazgos=2)
