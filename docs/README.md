@@ -11,6 +11,7 @@ Documentación del proyecto, ordenada por tema. Para empezar, lee
 | [`modelo/`](modelo/) | Algoritmos comparados y resultados generados del ajuste y la evaluación | Model · Assess |
 | [`informe/`](informe/) | Informe técnico del laboratorio | Todas |
 | [`evidencias/`](evidencias/) | Capturas de la herramienta funcionando y reportes de las pruebas en proyectos externos | Assess |
+| [`equipo/`](equipo/) | Plan de trabajo del Proyecto Integrador Parcial II (pipeline DevSecOps) y preparación de la defensa individual | — |
 
 Cada carpeta tiene su propio `README.md` con el detalle de sus archivos.
 
