@@ -1,7 +1,9 @@
 # Base de ciencia de datos (fases Sample, Explore, Modify, Model y Assess)
-numpy
-pandas
-scikit-learn
+# Versiones fijas: son las del artefacto models/vulnminer_baseline.joblib (0.3.0). Un .joblib de scikit-learn solo es
+# fiable con la misma versión, y con otra las corridas de entrenamiento no coinciden (ver models/README.md).
+numpy==2.3.3
+pandas==2.3.3
+scikit-learn==1.8.0
 joblib
 matplotlib
 seaborn

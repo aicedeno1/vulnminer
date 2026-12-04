@@ -10,11 +10,11 @@ Organización del equipo (Andrés, Stefany y Zaith) para dos trabajos distintos.
 | [`plan_de_trabajo.md`](plan_de_trabajo.md) | Reparto en frentes con dueño, respaldo y revisor, reglas del equipo, contratos entre frentes, decisiones del kickoff, calendario, tareas, escenarios E01–E12 y entregables |
 | [`preparacion_defensa.md`](preparacion_defensa.md) | Defensa individual: capacidades que cada uno debe tener, matriz de dominio, banco de preguntas, ejercicios de modificación en vivo y simulacros |
 
-**Modelo nuevo (vulnminer v2, en este mismo repositorio):**
+**Modelo nuevo (vulnminer v2, en este mismo repositorio; lo hace Andrés solo):**
 
 | Archivo | Qué contiene |
 |---|---|
-| [`plan_nuevo_modelo.md`](plan_nuevo_modelo.md) | 4 días con alcance completo (modelo listo el vie 4-dic): diagnóstico del modelo `0.3.0` con cifras del repo, metas medibles, familias de categorías y componentes por persona, tareas por día y persona (≈ 34 h cada uno), defensa y riesgos. Se trabaja en este mismo repo, en la rama `modelo-v2` |
+| [`plan_nuevo_modelo.md`](plan_nuevo_modelo.md) | Versión para **una sola persona (Andrés)**, modelo listo el vie 4-dic: diagnóstico del modelo `0.3.0` con cifras del repo, metas, decisiones, núcleo de ≈ 37 h por día, ampliaciones ordenadas, traspaso a los compañeros y riesgos. Se trabaja en este mismo repo, en la rama `modelo-v2`. La versión de tres personas está en el historial de git (commit `f03abbe`) |
 
 **Traspaso a un chat nuevo:**
 
