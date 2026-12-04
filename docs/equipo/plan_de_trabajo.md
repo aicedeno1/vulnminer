@@ -3,10 +3,13 @@
 Pipeline DevSecOps con GitHub Actions y `vulnminer`. Equipo: **Andrés, Stefany y Zaith**.
 Entrega y defensa: **martes 15-dic-2026**.
 
-**Calendario reajustado el 1-dic.** El modelo nuevo se entrega el **viernes 4-dic** (`plan_nuevo_modelo.md`), así que
-este trabajo corre del **viernes 4 por la noche al martes 15: 11 días (5–15 dic)**, no los 14 del plan original. Se
-construye en **este mismo repo** (`aicedeno1/vulnminer`), una vez que el modelo v2 se mezcle en `main` (decisión D6 de
-ese plan).
+**Calendario reajustado el 1-dic.** El modelo nuevo lo rehace **Andrés solo** y se entrega el **viernes 4-dic**
+(`plan_nuevo_modelo.md`); este trabajo corre del **viernes 4 por la noche al martes 15: 11 días (5–15 dic)**, no los 14 del
+plan original. Se construye en **este mismo repo** (`aicedeno1/vulnminer`). **El integrador no espera al v2:** arranca con
+el modelo `0.3.0` y cambia con `--model` solo si el v2 gana la comparación (D6 de ese plan).
+
+> **Decidido el 1-dic:** este trabajo **no se adelanta**. Stefany y Zaith empiezan el 5-dic, cuando el modelo ya esté en el
+> pipeline, porque necesitan tenerlo para ir haciendo commits.
 
 Los números de sección (§) y las tablas citadas son los del enunciado del Proyecto Integrador Parcial II (PDF del
 docente, Prof. Geovanny Cudco). El PDF no está en el repo: cada uno debe tenerlo a mano.
@@ -50,7 +53,7 @@ que pasan (`python -m unittest discover -s tests`). También un proyecto de mues
 (`samples/demo_microservices`), **vulnerable a propósito**.
 
 Ese es el estado del 1-dic. El viernes 4 llega el modelo v2 a `main`: las cifras del modelo y de las pruebas pueden
-cambiar, pero la brecha de la tabla de abajo sigue igual, salvo lo que adelante la tarea P3 del plan del modelo (M1, M2
+cambiar, pero la brecha de la tabla de abajo sigue igual, salvo lo que adelante la tarea P3, opcional, del plan del modelo (M1, M2
 y M4, que el viernes por la tarde pasarían a revisión).
 
 Lo que falta frente al enunciado:
@@ -180,7 +183,7 @@ como riesgo residual en el README; la mejora (un `workflow_run` separado) queda 
 | **Entrega** | mar 15 | Entrega y defensa individual | |
 
 Frente al plan original de 14 días, H1 y H2 pasan de 4 a 3 días y H3 de 3 a 2; el congelamiento y la entrega no se
-mueven. Para que quepa: P3 del plan del modelo adelanta la CLI (M1, M2, M4); las parejas son videollamadas de 45 minutos
+mueven. Para que quepa: si Andrés llega a hacer P3 (opcional, plan del modelo), la CLI (M1, M2, M4) ya viene adelantada; las parejas son videollamadas de 45 minutos
 que se hacen en paralelo con las demás tareas, no encima de ellas; y los escenarios que no mezclan ramas (E03–E05, E11)
 se ejecutan en cuanto exista `validar-ramas` y no al final. Si H2 se atrasa, se recorta según la sección 11 y **nunca**
 E01–E12.
@@ -249,7 +252,7 @@ Horas orientativas del dueño. «Hecho cuando» es la prueba que el revisor repi
 
 | ID | Tarea | Responsable | Hito | h |
 |---|---|---|---|---|
-| T01 | Crear `dev` y `test` desde `main` (con el modelo v2 ya mezclado), plantilla de PR, tablero y tarjetas. La protección simple de `main` viene de K2 del plan del modelo y aquí se sustituye por los rulesets de R2 | Andrés (administra) | H0 | 2 |
+| T01 | Crear `dev` y `test` desde `main` (con el modelo v2 mezclado, o con el `0.3.0` si el v2 no gana), plantilla de PR, tablero y tarjetas. `main` se protege aquí con los rulesets de R2 | Andrés (administra) | H0 | 2 |
 | T02 | Crear el bot con BotFather y el grupo; guardar `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID` en GitHub Secrets, en videollamada con Stefany | Andrés | H0 | 1 |
 
 ## 9. Escenarios (Tabla 3) y quién los ejecuta
