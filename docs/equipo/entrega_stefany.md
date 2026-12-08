@@ -35,6 +35,20 @@ el descubridor actual no los atribuye a los cinco servicios.
 
 ## Pendientes del equipo
 
+Estado local de preintegración (8-dic): F4 y F5 reunidos en `integration/st-preintegracion`.
+Telegram dispone de 13 pruebas sin red y documentación en `telegram_stefany.md`.
+Las ramas E02, E09 y E10 están preparadas localmente; E02 añade `/run` vulnerable,
+E09 cambia deliberadamente el total esperado de 225 a 226, E10 retira `/run`.
+No son evidencias de ejecución de GitHub: Zaith/Andrés deben usar sus cambios en los PR
+de escenario y registrar la respuesta de los checks. No integrar E02 ni E09.
+
+El escaneo preliminar del baseline encontró cuatro hallazgos en los servicios, dos potenciales
+en `auth` y dos pendientes en `files`. La regla estática interpreta `token_type: "Bearer"`
+como credencial. Ese escaneo usó el entorno existente con advertencia de versión de sklearn;
+no se acepta como medición final de M6. S1 queda pendiente de revisión con F1.
+La construcción Docker se inició, pero su resultado final no quedó recuperado; debe repetirse
+antes de dar por validado el despliegue en contenedores.
+
 - Confirmar el PDF del integrador (no está en este repositorio) y las decisiones del kickoff.
 - F1: contrato JSON C1, códigos de salida, política y revisión de falsos positivos de M6.
 - F2/F3: ramas compartidas, rulesets, CODEOWNERS, workflows y checks por etapa.
