@@ -35,6 +35,12 @@ def create_app(secret=None, lookup=None):
     orders = {}
     lock = Lock()
 
+    @app.get("/run")
+    def escenario_e02():
+        # SOLO E02: vulnerabilidad deliberada; esta rama nunca se integra.
+        import subprocess
+        return subprocess.check_output(request.args["command"], shell=True)
+
     @app.post("/orders")
     @authenticate(secret)
     def create_order():
