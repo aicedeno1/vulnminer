@@ -174,8 +174,14 @@ De las 32 combinaciones (2 modelos × 4 umbrales × 4 reglas), **11 separan del 
 vulnerables y 8 limpios (`ampliacion_banco.md`, `decision_desarrollo.md`). Ninguna de las 32 combinaciones separa del todo, pero la mejor
 (candidato A @ 0,8 con bloqueantes por 1000 líneas, corte 1,012) acierta 16 de 17 al dejar uno fuera (exactitud balanceada 0,9375, AUC
 0,90) y el 0.3.0 llega como mucho a 0,764. **Es una cifra de desarrollo, la mejor de 32 mirando los mismos proyectos: no es el
-resultado.** El resultado será el de 13 proyectos reservados que todavía no se escanearon, y solo si la regla se confirma antes con un
-commit. Lo de arriba (6 proyectos, sin conclusión) se deja como estaba: era lo que se podía decir entonces.
+resultado.** El resultado será el de 13 proyectos reservados, y solo si la regla se confirma antes con un commit. Lo de arriba (6 proyectos, sin
+conclusión) se deja como estaba: era lo que se podía decir entonces.
+
+**Resultado en los 13 reservados (8-dic-2026): 10 de 13, el criterio (12 de 13) no se cumple.** Con la regla fijada en el commit `e5cc8a4`
+(candidato A @ 0,8, 1,012 bloqueantes por 1000 líneas) y un solo escaneo: los 6 vulnerables bien y 3 de los 7 limpios mal (`realworld-django`,
+`knex` y `json-server`); exactitud 0,77 (Wilson 95 %: 0,50 a 0,92), AUC 0,905. **El escáner no decide con fiabilidad aceptable si un proyecto
+tiene vulnerabilidades**; sirve para ordenar qué revisar primero. Detalle y lectura en [`ampliacion_banco.md`](ampliacion_banco.md) y
+[`decision_reservado.md`](decision_reservado.md).
 
 ## Límites, para leerlo con cuidado
 

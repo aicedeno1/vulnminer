@@ -1,7 +1,7 @@
 # Ampliación del banco de decisión por proyecto
 
-**Estado (8-dic-2026): descargado, contado y con la exclusión de librerías de terceros ya ampliada; `vulnerable-flask-app` ya está
-sustituido. Todos los proyectos cumplen el mínimo de líneas y todavía no se escaneó ninguno de los 11 nuevos con el modelo.**
+**Estado (8-dic-2026): terminado. Con la regla fijada en desarrollo, `reservado` dio 10 de 13 y el criterio (12 de 13) no se cumple.**
+Resultado en la sección «Resultado en reservado».
 
 Por qué hace falta: con 4 proyectos vulnerables y 2 limpios independientes no se puede decir si alguna regla de decisión por
 proyecto funciona ni cuál modelo es mejor ([`fiabilidad_a_b.md`](fiabilidad_a_b.md), «Decisión por proyecto»). Aun sin errores,
@@ -135,6 +135,42 @@ están en `banco_desarrollo_hallazgos.json`.
 analizadas se declara vulnerable»*. `reservado` (13 proyectos: 6 vulnerables y 7 limpios) se escanea **solo con ese modelo y ese umbral** y
 se informa contra el criterio de 12 de 13. No se cambia ninguna cifra de esta sección después de abrirlo.
 
+## Resultado en reservado (8-dic-2026): el criterio NO se cumple
+
+Con la regla fijada en el commit `e5cc8a4` (candidato A, `--threshold 0.8`, 1,012 bloqueantes por 1000 líneas) se escaneó `reservado` **una
+sola vez** (`--abrir-reservado`), sin omitir ningún proyecto y sin ajustar nada. Detalle en [`decision_reservado.md`](decision_reservado.md);
+las listas de hallazgos, en `banco_reservado_hallazgos.json`.
+
+**Aciertos: 10 de 13** (exactitud 0,77; intervalo de Wilson 95 %: 0,50 a 0,92). **El criterio escrito antes de escanear era acertar 12 de 13:
+no se cumple, y el resultado es «la regla no se logra con estos proyectos».**
+
+| | Valor (bloqueantes por 1000 líneas) | Resultado |
+|---|---|---|
+| Vulnerables (6) | vulnerable-node 15,1 · tiredful-api 6,0 · vulnshop 5,5 · pixi 4,7 · lets-be-bad-guys 3,0 · juice-shop 1,17 | los 6 bien (sensibilidad 6/6) |
+| Limpios (7) | **realworld-django 3,9 · knex 1,9 · json-server 1,36** · httpx 0,31 · starlette 0,30 · hapi 0,22 · koa 0 | 4 bien, **3 falsos positivos** (especificidad 4/7) |
+
+- **El ranking es bueno y el corte no.** AUC 0,905: casi todos los vulnerables puntúan por encima de casi todos los limpios, pero tres limpios
+  (y `juice-shop`, el vulnerable más bajo, a solo 0,16 del corte) quedan del lado equivocado de 1,012. Por tipo: aplicaciones 6 de 8 (fallan
+  `realworld-django` y `json-server`), bibliotecas 4 de 5 (falla `knex`).
+- **Qué hay detrás de los tres falsos positivos** (mirado después, **sin cambiar nada** y solo como pista para un próximo intento):
+  - `json-server` tiene **1** bloqueante en 738 líneas: con menos de 1 000 líneas, un solo bloqueante ya supera el corte de 1,012. La
+    densidad es muy ruidosa en proyectos chicos (el vulnerable `lets-be-bad-guys`, de 336 líneas, también se «acierta» con 1 bloqueante).
+  - `realworld-django` tiene 3 bloqueantes (autenticación, `settings.py` y utilidades) en 772 líneas. Puede que algunos sean reales: el
+    proyecto no se auditó, y «limpio» solo significa «sin vulnerabilidades puestas a propósito».
+  - `knex` tiene 46 bloqueantes en 24 297 líneas, 36 de ellos A05 (inyección) en los compiladores de consultas. Es una biblioteca que
+    **construye SQL por concatenación a propósito**: para este modelo es un negativo difícil.
+- **Con el desarrollo**, el resultado era 16 de 17 al dejar uno fuera. La caída a 10 de 13 es lo esperable de elegir la mejor de 32
+  combinaciones mirando 17 proyectos: la cifra de desarrollo era optimista, como se avisó.
+
+**Lo que se concluye:** con esta regla y estos datos, el escáner **no decide con fiabilidad aceptable** si un proyecto tiene
+vulnerabilidades. Ordena bien (AUC 0,9) y no deja pasar ninguna aplicación vulnerable a propósito (11 de 11 entre desarrollo y reservado
+por encima del corte), pero da falsos positivos en proyectos chicos y en bibliotecas que generan SQL. Sirve para priorizar qué
+proyecto revisar primero, no como veredicto.
+
+**`reservado` queda gastado para esta regla.** Cualquier regla nueva (por ejemplo, exigir un mínimo de líneas o usar el conteo en vez de
+la densidad, o entrenar con negativos difíciles como `knex`) necesita proyectos nuevos que no se hayan visto, elegidos y fijados antes de
+escanear; ajustar el corte con estos 13 sería repetir el error que el protocolo evita.
+
 ## Qué se descartó y por qué
 
 | Proyecto | Motivo |
@@ -222,5 +258,6 @@ estimadas y el mínimo de 300. Entró al registro con el grupo `reservado` de la
 
 1. Que `scripts/banco_fiabilidad.py` lea este registro: hoy exige la verdad por líneas de `verdad_conocida.json` para un proyecto
    vulnerable, y aquí basta la etiqueta.
-2. ~~Escanear **solo `desarrollo`**, elegir regla y corte, escribirlos aquí~~ (hecho el 8-dic-2026). **Falta el commit** que fija la regla.
-3. Escanear `reservado` una vez (`--abrir-reservado`, solo candidato A y `--threshold 0.8`) e informar contra el criterio del punto 7.
+2. ~~Escanear **solo `desarrollo`**, elegir regla y corte, escribirlos aquí~~ (hecho el 8-dic-2026, regla fijada en el commit `e5cc8a4`).
+3. ~~Escanear `reservado` una vez e informar contra el criterio del punto 7~~ (hecho el 8-dic-2026: **10 de 13, no se cumple**).
+4. Un próximo intento necesita proyectos nuevos (ver «Resultado en reservado»).

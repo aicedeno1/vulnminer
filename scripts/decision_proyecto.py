@@ -161,6 +161,81 @@ def hechos(proyecto: dict) -> dict:
             "bloqueantes_verdaderos": sum(h["bloqueante"] and h["etiqueta"] == "verdadero" for h in lista)}
 
 
+def wilson(aciertos: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """Intervalo de Wilson (95 % por defecto) de una proporción: más fiable que el normal con pocos proyectos."""
+    if n == 0:
+        return (0.0, 1.0)
+    p = aciertos / n
+    centro = p + z * z / (2 * n)
+    margen = z * (p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5
+    denominador = 1 + z * z / n
+    return (max(0.0, (centro - margen) / denominador), min(1.0, (centro + margen) / denominador))
+
+
+def aplicar_regla_fijada(banco: dict, eleccion: dict, tipos: dict[str, str] | None = None, minimo_aciertos: int = 12) -> dict:
+    """Aplica a proyectos NUEVOS la regla ya fijada (`eleccion` de `analizar`: combinación, regla y corte). No elige ni ajusta nada.
+
+    Busca en `banco` la corrida del modelo y el umbral de la combinación (por el nombre del `.joblib` y `umbral_cli`, no por la
+    etiqueta), puntúa cada proyecto con la regla y lo declara vulnerable si el valor llega al corte. `tipos` (nombre → «aplicacion» o
+    «biblioteca») permite informar también por tipo. `cumple_el_criterio` es el criterio escrito antes de escanear (por defecto 12
+    de 13): con menos aciertos el resultado es «no se logra»."""
+    modelo, umbral = eleccion["combinacion"].rsplit("@", 1)
+    entrada = next((m for m in banco["modelos"].values()
+                    if Path(m["modelo"]).stem == modelo and abs(m["umbral_cli"] - float(umbral)) < 1e-9), None)
+    if entrada is None:
+        raise ValueError(f"el banco no trae la corrida de {eleccion['combinacion']}")
+    unidades = [(n, p, True) for n, p in entrada["proyectos"].items()] + [(n, p, False) for n, p in entrada["limpio"].items()]
+    filas = []
+    for nombre, proyecto, es_vulnerable in unidades:
+        valor = puntajes(proyecto)[eleccion["regla"]]
+        dice = valor >= eleccion["corte"]
+        filas.append({"proyecto": nombre, "es_vulnerable": es_vulnerable, "tipo": (tipos or {}).get(nombre), "lineas": proyecto["lineas"],
+                      "valor": round(valor, 3), "dice_vulnerable": dice, "acierta": dice == es_vulnerable})
+    n = len(filas)
+    aciertos = sum(f["acierta"] for f in filas)
+    positivos = [f["valor"] for f in filas if f["es_vulnerable"]]
+    negativos = [f["valor"] for f in filas if not f["es_vulnerable"]]
+    bajo, alto = wilson(aciertos, n)
+
+    def tasa(sel):
+        return round(sum(f["acierta"] for f in sel) / len(sel), 3) if sel else None
+
+    por_tipo = {}
+    for tipo in sorted({f["tipo"] for f in filas if f["tipo"]}):
+        sel = [f for f in filas if f["tipo"] == tipo]
+        por_tipo[tipo] = {"aciertos": sum(f["acierta"] for f in sel), "de": len(sel), "fallan": [f["proyecto"] for f in sel if not f["acierta"]]}
+    return {"combinacion": eleccion["combinacion"], "regla": eleccion["regla"], "corte": eleccion["corte"], "proyectos": n,
+            "aciertos": aciertos, "exactitud": round(aciertos / n, 3), "wilson_95": [round(bajo, 3), round(alto, 3)],
+            "sensibilidad": tasa([f for f in filas if f["es_vulnerable"]]), "especificidad": tasa([f for f in filas if not f["es_vulnerable"]]),
+            "auc": round(auc(positivos, negativos), 3) if positivos and negativos else None,
+            "fallan": [f["proyecto"] for f in filas if not f["acierta"]], "minimo_aciertos": minimo_aciertos,
+            "cumple_el_criterio": aciertos >= minimo_aciertos, "por_tipo": por_tipo, "filas": filas}
+
+
+def markdown_fijada(r: dict) -> str:
+    n_v = sum(f["es_vulnerable"] for f in r["filas"])
+    l = ["# Resultado en los proyectos reservados", "",
+         "Generado por `python scripts/decision_proyecto.py --regla-fijada`. La regla se tomó **tal cual** de `decision_desarrollo.json` (fijada con un commit "
+         "antes de escanear): no se ajustó nada con estos proyectos y se escanearon **una sola vez**.", "",
+         f"- **Regla:** con `{r['combinacion']}`, un proyecto con `{r['regla']}` ≥ **{r['corte']:g}** se declara vulnerable.",
+         f"- **Aciertos: {r['aciertos']} de {r['proyectos']}** ({n_v} vulnerables y {r['proyectos'] - n_v} limpios) · exactitud {r['exactitud']:.3f} · "
+         f"intervalo de Wilson 95 %: {r['wilson_95'][0]:.2f} a {r['wilson_95'][1]:.2f}.",
+         f"- **Sensibilidad** (vulnerables que declara vulnerables): {r['sensibilidad']} · **especificidad** (limpios que declara limpios): {r['especificidad']} · AUC {r['auc']}.",
+         f"- **Criterio fijado antes de escanear:** acertar {r['minimo_aciertos']} de {r['proyectos']}. "
+         + ("**Se cumple.**" if r["cumple_el_criterio"] else "**No se cumple: la regla no se logra con estos proyectos y así se informa.**"),
+         f"- **Falla en:** {', '.join(r['fallan']) or 'ninguno'}."]
+    if r["por_tipo"]:
+        l += ["", "## Por tipo de proyecto", "", "| Tipo | Aciertos | Falla en |", "|---|---:|---|"]
+        l += [f"| {t} | {x['aciertos']}/{x['de']} | {', '.join(x['fallan']) or '—'} |" for t, x in r["por_tipo"].items()]
+    l += ["", "## Por proyecto", "", "| Proyecto | Clase | Tipo | Líneas | Valor | Dice | ¿Acierta? |", "|---|---|---|---:|---:|---|:---:|"]
+    for f in sorted(r["filas"], key=lambda f: -f["valor"]):
+        l.append(f"| {f['proyecto']} | {'vulnerable' if f['es_vulnerable'] else 'limpio'} | {f['tipo'] or '—'} | {f['lineas']} | {f['valor']:g} | "
+                 f"{'vulnerable' if f['dice_vulnerable'] else 'limpio'} | {'sí' if f['acierta'] else '**no**'} |")
+    l += ["", "Cómo leerlo: 13 proyectos dan un intervalo ancho (con 12 de 13, de 0,67 a 0,99). Los «vulnerables» lo son a propósito y los «limpios» "
+          "son proyectos maduros: es una versión optimista del problema real. Ver `ampliacion_banco.md`."]
+    return "\n".join(l) + "\n"
+
+
 def unir_bancos(bancos: list[dict]) -> dict:
     """Une varias salidas de `banco_fiabilidad.py --hallazgos` (p. ej. los proyectos ya vistos y los del registro) en una sola.
 
@@ -267,7 +342,28 @@ def main():
     ap.add_argument("--sin", action="append", default=[], help="dejar fuera un proyecto (p. ej. demo_microservices, que es del equipo)")
     ap.add_argument("--detalle", action="append", default=[], help="modelo@umbral del que mostrar los puntajes por proyecto (por defecto, el primero y el último)")
     ap.add_argument("--salida", type=Path, help="base de los archivos .json y .md de salida")
+    ap.add_argument("--regla-fijada", type=Path, metavar="DECISION.json",
+                    help="aplica la regla ya elegida (la `eleccion` de ese archivo, p. ej. docs/modelo/decision_desarrollo.json) a los proyectos "
+                         "del banco, sin elegir nada: es el paso de `reservado`")
+    ap.add_argument("--registro", type=Path, help="banco_decision.json, para informar también por tipo (aplicación o biblioteca)")
+    ap.add_argument("--minimo-aciertos", type=int, default=12, help="criterio de éxito fijado antes de escanear (12 de 13)")
     a = ap.parse_args()
+    if a.regla_fijada:
+        eleccion = json.loads(a.regla_fijada.read_text(encoding="utf-8"))["eleccion"]
+        tipos = {}
+        if a.registro:
+            tipos = {p["nombre"]: p["tipo"] for p in json.loads(a.registro.read_text(encoding="utf-8"))["proyectos"]}
+        banco = unir_bancos([json.loads(b.read_text(encoding="utf-8")) for b in a.banco])
+        r = aplicar_regla_fijada(banco, eleccion, tipos, a.minimo_aciertos)
+        texto = markdown_fijada(r)
+        if a.salida:
+            a.salida.parent.mkdir(parents=True, exist_ok=True)
+            a.salida.with_suffix(".json").write_text(json.dumps(r, ensure_ascii=False, indent=2), encoding="utf-8")
+            a.salida.with_suffix(".md").write_text(texto, encoding="utf-8")
+            print(f"Escrito {a.salida.with_suffix('.json')} y {a.salida.with_suffix('.md')}")
+        else:
+            print(texto)
+        return
     banco = unir_bancos([json.loads(b.read_text(encoding="utf-8")) for b in a.banco])
     resultado = analizar(banco, a.sin)
     etiquetas = list(resultado["modelos"])

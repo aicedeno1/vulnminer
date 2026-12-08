@@ -178,6 +178,58 @@ class EleccionDeLaCombinacion(unittest.TestCase):
         self.assertIsNone(dp.analizar(banco_de(["m@0.5"], {"v1": 5}, {"c1": 1}), [])["eleccion"])
 
 
+class ReglaFijada(unittest.TestCase):
+    """Aplicar la regla ya elegida a proyectos nuevos: sin ajustar nada."""
+
+    ELECCION = {"combinacion": "candidato@0.8", "regla": "bloqueantes_por_kloc", "corte": 1.0}
+
+    def banco(self, vulnerables: dict, limpios: dict, modelo="candidato.joblib", umbral=0.8) -> dict:
+        def p(b): return {"lineas": 1000, "lista": [hallazgo(0.9, True)] * b}
+        return {"modelos": {f"candidato@{umbral:g}": {"modelo": modelo, "umbral_cli": umbral,
+                                                      "proyectos": {n: p(b) for n, b in vulnerables.items()},
+                                                      "limpio": {n: p(b) for n, b in limpios.items()}}}}
+
+    def test_wilson(self):
+        bajo, alto = dp.wilson(12, 13)
+        self.assertAlmostEqual(bajo, 0.667, places=2)
+        self.assertAlmostEqual(alto, 0.986, places=2)
+        self.assertAlmostEqual(dp.wilson(30, 30)[0], 0.886, places=2)
+        self.assertEqual(dp.wilson(0, 0), (0.0, 1.0))
+        self.assertEqual(dp.wilson(5, 5)[1], 1.0)
+
+    def test_aplica_el_corte_tal_cual(self):
+        banco = self.banco({"v1": 5, "v2": 1, "v3": 0}, {"c1": 0, "c2": 2})  # 5; 1,0; 0 y 0; 2,0 por 1000 líneas
+        r = dp.aplicar_regla_fijada(banco, self.ELECCION, {"v1": "aplicacion", "v2": "aplicacion", "v3": "aplicacion", "c1": "biblioteca", "c2": "biblioteca"})
+        dicen = {f["proyecto"]: f["dice_vulnerable"] for f in r["filas"]}
+        self.assertEqual(dicen, {"v1": True, "v2": True, "v3": False, "c1": False, "c2": True})  # el corte es «mayor o igual»
+        self.assertEqual(r["fallan"], ["v3", "c2"])
+        self.assertEqual((r["aciertos"], r["proyectos"]), (3, 5))
+        self.assertEqual(r["por_tipo"], {"aplicacion": {"aciertos": 2, "de": 3, "fallan": ["v3"]}, "biblioteca": {"aciertos": 1, "de": 2, "fallan": ["c2"]}})
+        self.assertFalse(r["cumple_el_criterio"])
+
+    def test_el_criterio_es_el_fijado(self):
+        banco = self.banco({f"v{i}": 5 for i in range(6)}, {f"c{i}": 0 for i in range(7)})
+        self.assertTrue(dp.aplicar_regla_fijada(banco, self.ELECCION)["cumple_el_criterio"])  # 13 de 13
+        mal = self.banco({f"v{i}": 5 for i in range(6)}, {**{f"c{i}": 0 for i in range(5)}, "c5": 9, "c6": 9})  # 11 de 13
+        r = dp.aplicar_regla_fijada(mal, self.ELECCION)
+        self.assertEqual(r["aciertos"], 11)
+        self.assertFalse(r["cumple_el_criterio"])
+        self.assertTrue(dp.aplicar_regla_fijada(mal, self.ELECCION, minimo_aciertos=11)["cumple_el_criterio"])
+
+    def test_busca_la_corrida_por_modelo_y_umbral_no_por_la_etiqueta(self):
+        banco = self.banco({"v1": 5}, {"c1": 0}, modelo="candidato.joblib", umbral=0.8)
+        banco["modelos"]["etiqueta_rara"] = banco["modelos"].pop("candidato@0.8")  # con un solo umbral la etiqueta no lleva «@»
+        self.assertEqual(dp.aplicar_regla_fijada(banco, self.ELECCION)["proyectos"], 2)
+        with self.assertRaises(ValueError):
+            dp.aplicar_regla_fijada(self.banco({"v1": 5}, {"c1": 0}, umbral=0.5), self.ELECCION)
+
+    def test_el_informe_dice_si_se_cumple(self):
+        banco = self.banco({"v1": 5}, {"c1": 9})
+        texto = dp.markdown_fijada(dp.aplicar_regla_fijada(banco, self.ELECCION))
+        self.assertIn("No se cumple", texto)
+        self.assertIn("**Aciertos: 1 de 2**", texto)
+
+
 class RegistroDelBanco(unittest.TestCase):
     """`banco_fiabilidad` lee el registro: solo el grupo pedido, solo clones en su commit fijado, vulnerables solo con etiqueta."""
 
