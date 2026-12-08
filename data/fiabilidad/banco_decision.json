@@ -1,0 +1,824 @@
+{
+ "version": 1,
+ "para": "Banco de decisión por proyecto (`scripts/decision_proyecto.py`): cada proyecto es una unidad con una etiqueta «vulnerable» o «limpio».",
+ "etiquetas": "«vulnerable» = vulnerable a propósito según su propio README (no se localizan líneas: para decidir por proyecto basta la etiqueta). «limpio» = sin vulnerabilidades puestas a propósito; no prueba que no tenga ninguna.",
+ "reparto": "Dentro de cada (clase, estrato) los proyectos se ordenan por SHA-256 de «vulnminer-banco|<repositorio en minúsculas>»; las posiciones 0, 2, 4… son «reservado» y las demás «desarrollo». Fijado antes de descargar nada: no se cambia al ver resultados. La regla y el corte se eligen solo con «desarrollo» (y con los 6 proyectos ya vistos, que son «desarrollo»); «reservado» se escanea una vez, al final, y se informa tal cual.",
+ "criterio_de_sustitucion": "Un proyecto se sustituye solo si el escáner analiza menos de 300 líneas (se mira antes de mirar hallazgos) o no se puede clonar. El reemplazo hereda el grupo del sustituido (campo `sustituye_a`; el sustituido queda en `sustituidos`).",
+ "ya_vistos": {
+  "desarrollo": [
+   {
+    "nombre": "dvna",
+    "clase": "vulnerable",
+    "estrato": "principal",
+    "lineas_con_analyze_all": {
+     "total": 698,
+     "por_lenguaje": {
+      "javascript": 671,
+      "docker-compose": 20,
+      "dockerfile": 7
+     }
+    }
+   },
+   {
+    "nombre": "nodegoat",
+    "clase": "vulnerable",
+    "estrato": "principal",
+    "lineas_con_analyze_all": {
+     "total": 1270,
+     "por_lenguaje": {
+      "javascript": 1241,
+      "docker-compose": 15,
+      "dockerfile": 14
+     }
+    }
+   },
+   {
+    "nombre": "pygoat",
+    "clase": "vulnerable",
+    "estrato": "principal",
+    "lineas_con_analyze_all": {
+     "total": 5523,
+     "por_lenguaje": {
+      "python": 5017,
+      "docker-compose": 292,
+      "dockerfile": 214
+     }
+    }
+   },
+   {
+    "nombre": "crapi",
+    "clase": "vulnerable",
+    "estrato": "principal",
+    "nota": "mezcla Java y Python: se mide con el estrato principal por la parte en Python y JavaScript",
+    "lineas_con_analyze_all": {
+     "total": 14151,
+     "por_lenguaje": {
+      "typescript": 7754,
+      "python": 4873,
+      "javascript": 1339,
+      "dockerfile": 156
+     }
+    }
+   },
+   {
+    "nombre": "flask",
+    "clase": "limpio",
+    "estrato": "principal",
+    "lineas_con_analyze_all": {
+     "total": 6691,
+     "por_lenguaje": {
+      "python": 6691
+     }
+    }
+   },
+   {
+    "nombre": "joblib",
+    "clase": "limpio",
+    "estrato": "principal",
+    "lineas_con_analyze_all": {
+     "total": 9455,
+     "por_lenguaje": {
+      "python": 9455
+     }
+    }
+   }
+  ],
+  "fuera": [
+   {
+    "nombre": "express",
+    "motivo": "ESTÁ EN EL ENTRENAMIENTO: el dataset v1 trae 40 fragmentos de expressjs/express 5.2.1 (fuente «libreria», todos en train). No es independiente."
+   },
+   {
+    "nombre": "demo_microservices",
+    "motivo": "lo escribió el equipo y reglas.py y el umbral 0,8 se hicieron mirándolo."
+   }
+  ]
+ },
+ "proyectos": [
+  {
+   "nombre": "brokencrystals",
+   "repositorio": "https://github.com/BrightSec/brokencrystals",
+   "commit": "1765acfddec1437f4f37c51469eba1b7d9a33ed5",
+   "clase": "vulnerable",
+   "tipo": "aplicacion",
+   "licencia": "MIT",
+   "mb_en_github": 67.6,
+   "archivado": false,
+   "lenguajes_pct": {
+    "TypeScript": 85,
+    "CSS": 8,
+    "Shell": 3
+   },
+   "analizable_pct": 87,
+   "nota": "NestJS (TypeScript); antes NeuraLegion/brokencrystals",
+   "grupo": "desarrollo",
+   "lineas_con_analyze_all": {
+    "total": 12527,
+    "por_lenguaje": {
+     "typescript": 12052,
+     "javascript": 279,
+     "docker-compose": 159,
+     "dockerfile": 37
+    }
+   }
+  },
+  {
+   "nombre": "vulnerable-node",
+   "repositorio": "https://github.com/cr0hn/vulnerable-node",
+   "commit": "d68f2a3c9277ece2c2feb9976052033bdecd7fbe",
+   "clase": "vulnerable",
+   "tipo": "aplicacion",
+   "licencia": "NOASSERTION",
+   "mb_en_github": 17.2,
+   "archivado": false,
+   "lenguajes_pct": {
+    "JavaScript": 64,
+    "EJS": 20,
+    "CSS": 13
+   },
+   "analizable_pct": 64,
+   "nota": "Node.js; la licencia no está declarada",
+   "grupo": "reservado",
+   "lineas_con_analyze_all": {
+    "total": 1328,
+    "por_lenguaje": {
+     "javascript": 1248,
+     "docker-compose": 58,
+     "dockerfile": 22
+    }
+   }
+  },
+  {
+   "nombre": "dvws-node",
+   "repositorio": "https://github.com/snoopysecurity/dvws-node",
+   "commit": "4221c04f132960a0ccca4bf5aa5f3a9f53172778",
+   "clase": "vulnerable",
+   "tipo": "aplicacion",
+   "licencia": "GPL-3.0",
+   "mb_en_github": 1.2,
+   "archivado": false,
+   "lenguajes_pct": {
+    "JavaScript": 68,
+    "Svelte": 28,
+    "TypeScript": 2
+   },
+   "analizable_pct": 70,
+   "nota": "Node.js con REST, SOAP y GraphQL",
+   "grupo": "desarrollo",
+   "lineas_con_analyze_all": {
+    "total": 3428,
+    "por_lenguaje": {
+     "javascript": 3226,
+     "typescript": 152,
+     "docker-compose": 35,
+     "dockerfile": 15
+    }
+   }
+  },
+  {
+   "nombre": "pixi",
+   "repositorio": "https://github.com/DevSlop/Pixi",
+   "commit": "cb716a94fa368acade96e9bdb8b25c1a68703e60",
+   "clase": "vulnerable",
+   "tipo": "aplicacion",
+   "licencia": "Apache-2.0",
+   "mb_en_github": 19.3,
+   "archivado": false,
+   "lenguajes_pct": {
+    "JavaScript": 52,
+    "HTML": 47,
+    "Dockerfile": 1
+   },
+   "analizable_pct": 52,
+   "nota": "API Node.js; la mitad del repositorio es HTML",
+   "grupo": "reservado",
+   "lineas_con_analyze_all": {
+    "total": 1907,
+    "por_lenguaje": {
+     "javascript": 1867,
+     "dockerfile": 24,
+     "docker-compose": 16
+    }
+   }
+  },
+  {
+   "nombre": "juice-shop",
+   "repositorio": "https://github.com/juice-shop/juice-shop",
+   "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+   "clase": "vulnerable",
+   "tipo": "aplicacion",
+   "licencia": "MIT",
+   "mb_en_github": 315.3,
+   "archivado": false,
+   "lenguajes_pct": {
+    "TypeScript": 66,
+    "JavaScript": 23,
+    "HTML": 6
+   },
+   "analizable_pct": 88,
+   "nota": "TypeScript; el más grande de la lista. Opcional: se puede saltar sin cambiar el reparto",
+   "grupo": "reservado",
+   "lineas_con_analyze_all": {
+    "total": 21402,
+    "por_lenguaje": {
+     "typescript": 20918,
+     "javascript": 345,
+     "docker-compose": 78,
+     "dockerfile": 61
+    }
+   }
+  },
+  {
+   "nombre": "dvga",
+   "repositorio": "https://github.com/dolevf/Damn-Vulnerable-GraphQL-Application",
+   "commit": "a961308c02d1fb462b192681c336b0739e432da7",
+   "clase": "vulnerable",
+   "tipo": "aplicacion",
+   "licencia": "MIT",
+   "mb_en_github": 3.2,
+   "archivado": false,
+   "lenguajes_pct": {
+    "JavaScript": 53,
+    "CSS": 17,
+    "Python": 15
+   },
+   "analizable_pct": 68,
+   "nota": "Python (Flask) con GraphQL",
+   "grupo": "desarrollo",
+   "lineas_con_analyze_all": {
+    "total": 1067,
+    "por_lenguaje": {
+     "python": 1041,
+     "dockerfile": 26
+    }
+   }
+  },
+  {
+   "nombre": "tiredful-api",
+   "repositorio": "https://github.com/payatu/Tiredful-API",
+   "commit": "0134124496b3c4f1b969e51a24fd8a059104fb98",
+   "clase": "vulnerable",
+   "tipo": "aplicacion",
+   "licencia": "GPL-3.0",
+   "mb_en_github": 0.8,
+   "archivado": false,
+   "lenguajes_pct": {
+    "Python": 39,
+    "CSS": 26,
+    "HTML": 20
+   },
+   "analizable_pct": 53,
+   "nota": "Python (Django) con API REST",
+   "grupo": "reservado",
+   "lineas_con_analyze_all": {
+    "total": 662,
+    "por_lenguaje": {
+     "python": 649,
+     "dockerfile": 13
+    }
+   }
+  },
+  {
+   "nombre": "vulnshop",
+   "repositorio": "https://github.com/nr-yolo/vulnshop",
+   "commit": "10e5bcf6bfa3d219e2877c078f89c15c08e6cc43",
+   "clase": "vulnerable",
+   "tipo": "aplicacion",
+   "licencia": "sin licencia",
+   "mb_en_github": 0.1,
+   "archivado": false,
+   "lenguajes_pct": {
+    "JavaScript": 84,
+    "CSS": 13,
+    "Batchfile": 2
+   },
+   "analizable_pct": 84,
+   "nota": "Express (backend) y React (frontend); «más de 40 vulnerabilidades» según su descripción. Sustituye a vulnerable-flask-app (278 líneas)",
+   "grupo": "reservado",
+   "sustituye_a": "vulnerable-flask-app",
+   "lineas_con_analyze_all": {
+    "total": 2198,
+    "por_lenguaje": {
+     "javascript": 2134,
+     "docker-compose": 45,
+     "dockerfile": 19
+    }
+   }
+  },
+  {
+   "nombre": "dvpwa",
+   "repositorio": "https://github.com/anxolerd/dvpwa",
+   "commit": "4a8f4a43fafcc1b304f1b97d0f0a8dea755a7756",
+   "clase": "vulnerable",
+   "tipo": "aplicacion",
+   "licencia": "MIT",
+   "mb_en_github": 1.0,
+   "archivado": false,
+   "lenguajes_pct": {
+    "Python": 55,
+    "Jinja": 44,
+    "Shell": 0
+   },
+   "analizable_pct": 55,
+   "nota": "Python (aiohttp)",
+   "grupo": "desarrollo",
+   "lineas_con_analyze_all": {
+    "total": 537,
+    "por_lenguaje": {
+     "python": 513,
+     "docker-compose": 24
+    }
+   }
+  },
+  {
+   "nombre": "django-nv",
+   "repositorio": "https://github.com/NetSPI/django.nV",
+   "commit": "a48901f106da4888417339b7b44b8ed56b64c63f",
+   "clase": "vulnerable",
+   "tipo": "aplicacion",
+   "licencia": "GPL-2.0",
+   "mb_en_github": 3.9,
+   "archivado": true,
+   "lenguajes_pct": {
+    "JavaScript": 51,
+    "CSS": 24,
+    "HTML": 16
+   },
+   "analizable_pct": 60,
+   "nota": "Python (Django); archivado (NetSPI), sirve igual con commit fijo",
+   "grupo": "desarrollo",
+   "lineas_con_analyze_all": {
+    "total": 818,
+    "por_lenguaje": {
+     "python": 818
+    }
+   }
+  },
+  {
+   "nombre": "lets-be-bad-guys",
+   "repositorio": "https://github.com/mpirnat/lets-be-bad-guys",
+   "commit": "7cbf11014bfc6dc9e199dc0b8a64e4597bc2338f",
+   "clase": "vulnerable",
+   "tipo": "aplicacion",
+   "licencia": "NOASSERTION",
+   "mb_en_github": 0.6,
+   "archivado": false,
+   "lenguajes_pct": {
+    "HTML": 61,
+    "Python": 25,
+    "JavaScript": 14
+   },
+   "analizable_pct": 38,
+   "nota": "Python (Flask); casi todo HTML: si analiza menos de 300 líneas, se sustituye",
+   "grupo": "reservado",
+   "lineas_con_analyze_all": {
+    "total": 336,
+    "por_lenguaje": {
+     "python": 336
+    }
+   }
+  },
+  {
+   "nombre": "koa",
+   "repositorio": "https://github.com/koajs/koa",
+   "commit": "d8751c71593f6900dad7cbf4c80adca6e908e26f",
+   "clase": "limpio",
+   "tipo": "biblioteca",
+   "licencia": "MIT",
+   "mb_en_github": 4.2,
+   "archivado": false,
+   "lenguajes_pct": {
+    "JavaScript": 100
+   },
+   "analizable_pct": 100,
+   "nota": "",
+   "grupo": "reservado",
+   "lineas_con_analyze_all": {
+    "total": 934,
+    "por_lenguaje": {
+     "javascript": 934
+    }
+   }
+  },
+  {
+   "nombre": "hapi",
+   "repositorio": "https://github.com/hapijs/hapi",
+   "commit": "849671300603c6899882cd12143a84555f5250e7",
+   "clase": "limpio",
+   "tipo": "biblioteca",
+   "licencia": "NOASSERTION",
+   "mb_en_github": 16.8,
+   "archivado": false,
+   "lenguajes_pct": {
+    "JavaScript": 98,
+    "TypeScript": 2,
+    "HTML": 0
+   },
+   "analizable_pct": 100,
+   "nota": "la API de GitHub no detecta su licencia: confirmarla en el repositorio",
+   "grupo": "reservado",
+   "lineas_con_analyze_all": {
+    "total": 4472,
+    "por_lenguaje": {
+     "javascript": 4472
+    }
+   }
+  },
+  {
+   "nombre": "helmet",
+   "repositorio": "https://github.com/helmetjs/helmet",
+   "commit": "a8991a5a83834319a4dd4d414037efd61d660d07",
+   "clase": "limpio",
+   "tipo": "biblioteca",
+   "licencia": "MIT",
+   "mb_en_github": 2.4,
+   "archivado": false,
+   "lenguajes_pct": {
+    "TypeScript": 97,
+    "JavaScript": 3
+   },
+   "analizable_pct": 100,
+   "nota": "cabeceras de seguridad HTTP; TypeScript",
+   "grupo": "desarrollo",
+   "lineas_con_analyze_all": {
+    "total": 1061,
+    "por_lenguaje": {
+     "typescript": 1061
+    }
+   }
+  },
+  {
+   "nombre": "knex",
+   "repositorio": "https://github.com/knex/knex",
+   "commit": "e25d54bcb707714a17f5a5744eba5c4246bb4d1d",
+   "clase": "limpio",
+   "tipo": "biblioteca",
+   "licencia": "MIT",
+   "mb_en_github": 19.0,
+   "archivado": false,
+   "lenguajes_pct": {
+    "JavaScript": 95,
+    "TypeScript": 5,
+    "Shell": 0
+   },
+   "analizable_pct": 100,
+   "nota": "construcción de SQL",
+   "grupo": "reservado",
+   "lineas_con_analyze_all": {
+    "total": 24297,
+    "por_lenguaje": {
+     "javascript": 19569,
+     "typescript": 4728
+    }
+   }
+  },
+  {
+   "nombre": "starlette",
+   "repositorio": "https://github.com/Kludex/starlette",
+   "commit": "3b1f01ec1e1900837158b08651377a41d25e9817",
+   "clase": "limpio",
+   "tipo": "biblioteca",
+   "licencia": "BSD-3-Clause",
+   "mb_en_github": 8.2,
+   "archivado": false,
+   "lenguajes_pct": {
+    "Python": 100,
+    "Shell": 0
+   },
+   "analizable_pct": 100,
+   "nota": "antes encode/starlette",
+   "grupo": "reservado",
+   "lineas_con_analyze_all": {
+    "total": 6605,
+    "por_lenguaje": {
+     "python": 6605
+    }
+   }
+  },
+  {
+   "nombre": "httpx",
+   "repositorio": "https://github.com/encode/httpx",
+   "commit": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+   "clase": "limpio",
+   "tipo": "biblioteca",
+   "licencia": "BSD-3-Clause",
+   "mb_en_github": 8.8,
+   "archivado": false,
+   "lenguajes_pct": {
+    "Python": 100,
+    "Shell": 0
+   },
+   "analizable_pct": 100,
+   "nota": "",
+   "grupo": "reservado",
+   "lineas_con_analyze_all": {
+    "total": 6550,
+    "por_lenguaje": {
+     "python": 6550
+    }
+   }
+  },
+  {
+   "nombre": "werkzeug",
+   "repositorio": "https://github.com/pallets/werkzeug",
+   "commit": "0f43c6ebd426039e4b99ec22535c2c8a2ec2f69f",
+   "clase": "limpio",
+   "tipo": "biblioteca",
+   "licencia": "BSD-3-Clause",
+   "mb_en_github": 17.6,
+   "archivado": false,
+   "lenguajes_pct": {
+    "Python": 99,
+    "JavaScript": 1,
+    "CSS": 1
+   },
+   "analizable_pct": 99,
+   "nota": "mismo equipo que flask: estilo parecido",
+   "grupo": "desarrollo",
+   "lineas_con_analyze_all": {
+    "total": 18603,
+    "por_lenguaje": {
+     "python": 18311,
+     "javascript": 292
+    }
+   }
+  },
+  {
+   "nombre": "microservices-demo",
+   "repositorio": "https://github.com/GoogleCloudPlatform/microservices-demo",
+   "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+   "clase": "limpio",
+   "tipo": "aplicacion",
+   "licencia": "Apache-2.0",
+   "mb_en_github": 37.5,
+   "archivado": false,
+   "lenguajes_pct": {
+    "Go": 29,
+    "Python": 28,
+    "HTML": 10
+   },
+   "analizable_pct": 35,
+   "nota": "microservicios en varios lenguajes; solo se analiza la parte en Python y JavaScript",
+   "grupo": "desarrollo",
+   "lineas_con_analyze_all": {
+    "total": 1029,
+    "por_lenguaje": {
+     "python": 464,
+     "javascript": 345,
+     "dockerfile": 220
+    }
+   }
+  },
+  {
+   "nombre": "realworld-express",
+   "repositorio": "https://github.com/gothinkster/node-express-realworld-example-app",
+   "commit": "30b68e1e881462b2f4164ea09ab4c4f5699c7b0b",
+   "clase": "limpio",
+   "tipo": "aplicacion",
+   "licencia": "sin licencia",
+   "mb_en_github": 0.3,
+   "archivado": false,
+   "lenguajes_pct": {
+    "TypeScript": 99,
+    "Dockerfile": 1,
+    "JavaScript": 0
+   },
+   "analizable_pct": 99,
+   "nota": "backend de ejemplo (TypeScript, Express); la licencia no está declarada",
+   "grupo": "desarrollo",
+   "lineas_con_analyze_all": {
+    "total": 1352,
+    "por_lenguaje": {
+     "typescript": 1340,
+     "dockerfile": 10,
+     "javascript": 2
+    }
+   }
+  },
+  {
+   "nombre": "realworld-flask",
+   "repositorio": "https://github.com/gothinkster/flask-realworld-example-app",
+   "commit": "4b95fb2227dfeb5dd1a45d89b2bf48630b93fd28",
+   "clase": "limpio",
+   "tipo": "aplicacion",
+   "licencia": "MIT",
+   "mb_en_github": 0.1,
+   "archivado": true,
+   "lenguajes_pct": {
+    "Python": 100
+   },
+   "analizable_pct": 100,
+   "nota": "backend de ejemplo; archivado",
+   "grupo": "desarrollo",
+   "lineas_con_analyze_all": {
+    "total": 713,
+    "por_lenguaje": {
+     "python": 713
+    }
+   }
+  },
+  {
+   "nombre": "realworld-django",
+   "repositorio": "https://github.com/gothinkster/django-realworld-example-app",
+   "commit": "29c9d42831fa0cfc5a4aa7561f674396eacf20a2",
+   "clase": "limpio",
+   "tipo": "aplicacion",
+   "licencia": "sin licencia",
+   "mb_en_github": 0.1,
+   "archivado": true,
+   "lenguajes_pct": {
+    "Python": 100
+   },
+   "analizable_pct": 100,
+   "nota": "backend de ejemplo; archivado, sin licencia declarada",
+   "grupo": "reservado",
+   "lineas_con_analyze_all": {
+    "total": 772,
+    "por_lenguaje": {
+     "python": 772
+    }
+   }
+  },
+  {
+   "nombre": "full-stack-fastapi-template",
+   "repositorio": "https://github.com/fastapi/full-stack-fastapi-template",
+   "commit": "a79cf1cd4c4b3884b24a9361844726736ae423fb",
+   "clase": "limpio",
+   "tipo": "aplicacion",
+   "licencia": "MIT",
+   "mb_en_github": 7.3,
+   "archivado": false,
+   "lenguajes_pct": {
+    "TypeScript": 73,
+    "Python": 21,
+    "HTML": 5
+   },
+   "analizable_pct": 93,
+   "nota": "antes tiangolo/full-stack-fastapi-template",
+   "grupo": "desarrollo",
+   "lineas_con_analyze_all": {
+    "total": 9178,
+    "por_lenguaje": {
+     "typescript": 8032,
+     "python": 1049,
+     "docker-compose": 67,
+     "dockerfile": 30
+    }
+   }
+  },
+  {
+   "nombre": "json-server",
+   "repositorio": "https://github.com/typicode/json-server",
+   "commit": "89a34a44b7a6a5311dc84f3b8a1b8b45c0905aea",
+   "clase": "limpio",
+   "tipo": "aplicacion",
+   "licencia": "MIT",
+   "mb_en_github": 4.4,
+   "archivado": false,
+   "lenguajes_pct": {
+    "JavaScript": 92,
+    "HTML": 8
+   },
+   "analizable_pct": 92,
+   "nota": "",
+   "grupo": "reservado",
+   "lineas_con_analyze_all": {
+    "total": 738,
+    "por_lenguaje": {
+     "typescript": 738
+    }
+   }
+  }
+ ],
+ "reservas": [
+  {
+   "repositorio": "https://github.com/honojs/hono",
+   "commit": "f2d18687692ee6300620f80f392f9eaea2c1ab29"
+  },
+  {
+   "repositorio": "https://github.com/aio-libs/aiohttp",
+   "commit": "9129a460986afbe541518a23b724a19770c07e59"
+  },
+  {
+   "repositorio": "https://github.com/falconry/falcon",
+   "commit": "bd1cf94ecebfcc3ecb7427855ec4b1384f296624"
+  },
+  {
+   "repositorio": "https://github.com/tornadoweb/tornado",
+   "commit": "d179883f36aa338a24b7f3366bd490ed0faa9d5e"
+  },
+  {
+   "repositorio": "https://github.com/sequelize/sequelize",
+   "commit": "6f4cca6a74639b5d057f3823359489b52902191e"
+  },
+  {
+   "repositorio": "https://github.com/pallets/jinja",
+   "commit": "5ef70112a1ff19c05324ff889dd30405b1002044"
+  },
+  {
+   "repositorio": "https://github.com/expressjs/multer",
+   "commit": "2c380d06cdaacc68bbef8b36244493a3d33d6b88"
+  },
+  {
+   "repositorio": "https://github.com/expressjs/session",
+   "commit": "30e5f8ad74e16dd7edb512cad03d1d92ce394ee0"
+  },
+  {
+   "repositorio": "https://github.com/nestjs/typescript-starter",
+   "commit": "3096ee7ccefed9afab2835f903ea9ad0956d62c5"
+  },
+  {
+   "repositorio": "https://github.com/HCL-TECH-SOFTWARE/AltoroJ",
+   "commit": "19194760d39f1c0cce597818a218900938451223"
+  }
+ ],
+ "fuera_de_alcance": {
+  "motivo": "La CLI descubre archivos .java pero NO los clasifica: `LENGUAJES_SIN_MODELO` en `descubrimiento.py` incluye «java» (el dataset v1 tampoco tiene Java). Al contar líneas, ninguno de estos 6 proyectos aporta una sola línea de Java al modelo.",
+  "descargados_sin_usar": [
+   {
+    "nombre": "webgoat",
+    "repositorio": "https://github.com/WebGoat/WebGoat",
+    "commit": "1708204f2c9aa55fb2cab79bb1eab6e5281b872b",
+    "clase": "vulnerable"
+   },
+   {
+    "nombre": "java-sec-code",
+    "repositorio": "https://github.com/JoyChou93/java-sec-code",
+    "commit": "4711f4e186258c6e0dd5c3863e7c9592e7e9026a",
+    "clase": "vulnerable"
+   },
+   {
+    "nombre": "vulnerableapp",
+    "repositorio": "https://github.com/SasanLabs/VulnerableApp",
+    "commit": "6a18bc58451bf8d6df1107a34a6d3b6a2d1c8195",
+    "clase": "vulnerable"
+   },
+   {
+    "nombre": "spring-petclinic",
+    "repositorio": "https://github.com/spring-projects/spring-petclinic",
+    "commit": "1a87d2987d2cb7bd4247859db286b068cad1c40c",
+    "clase": "limpio"
+   },
+   {
+    "nombre": "spring-petclinic-microservices",
+    "repositorio": "https://github.com/spring-petclinic/spring-petclinic-microservices",
+    "commit": "13ada3ceb08d51569ce8a0fbb20f34ca64a6ef8c",
+    "clase": "limpio"
+   },
+   {
+    "nombre": "ewolff-microservice",
+    "repositorio": "https://github.com/ewolff/microservice",
+    "commit": "d1ccf504df5617288479902ad9eb2111df73ed65",
+    "clase": "limpio"
+   }
+  ]
+ },
+ "alcance": "JavaScript, TypeScript y Python (los lenguajes del dataset v1 que la CLI clasifica). Java queda fuera: ver `fuera_de_alcance`.",
+ "modo_de_escaneo": "`--analyze-all` en todos los proyectos. Sin él, la raíz nunca es un microservicio: 18 de los 24 proyectos analizarían menos de 300 líneas y 11 darían 0. Elegir el modo por proyecto sería una decisión por proyecto y no una regla.",
+ "conteo_de_lineas": {
+  "fecha": "2026-12-08",
+  "como": "recorrido de la CLI hasta antes de predecir (descubrimiento, exclusiones, fragmentos, líneas con código), sin el modelo y sin mirar hallazgos",
+  "umbral_minimo": 300,
+  "bajo_el_minimo": [],
+  "aviso_librerias_de_terceros": "RESUELTO el 8-dic-2026 (decisión del equipo): la CLI excluye el JavaScript y TypeScript dentro de static/, public/ y assets/ (motivo «estaticos») y las librerías conocidas por nombre, como jquery* o materialize* (motivo «libreria»). Antes entre el 42 % y el 94 % de las líneas de 7 de los 11 vulnerables nuevos eran librerías de terceros; el conteo de `antes_de_ampliar_la_exclusion` es el de ese momento. Ninguna vulnerabilidad documentada de verdad_conocida.json cae en un archivo excluido.",
+  "antes_de_ampliar_la_exclusion": {
+   "brokencrystals": 12584,
+   "vulnerable-node": 1522,
+   "dvws-node": 3428,
+   "pixi": 5176,
+   "juice-shop": 48948,
+   "dvga": 16746,
+   "tiredful-api": 4147,
+   "vulnerable-flask-app": 278,
+   "dvpwa": 7734,
+   "django-nv": 11224,
+   "lets-be-bad-guys": 3230,
+   "koa": 934,
+   "hapi": 4472,
+   "helmet": 1061,
+   "knex": 24297,
+   "starlette": 6605,
+   "httpx": 6550,
+   "werkzeug": 18603,
+   "microservices-demo": 1029,
+   "realworld-express": 1352,
+   "realworld-flask": 713,
+   "realworld-django": 772,
+   "full-stack-fastapi-template": 9178,
+   "json-server": 738,
+   "vulnshop": 2198
+  }
+ },
+ "sustituidos": [
+  {
+   "nombre": "vulnerable-flask-app",
+   "repositorio": "https://github.com/we45/Vulnerable-Flask-App",
+   "commit": "b6a4f97afd466e83e1f60781494252dec1c37039",
+   "clase": "vulnerable",
+   "grupo": "reservado",
+   "lineas": 278,
+   "sustituido_por": "vulnshop",
+   "motivo": "278 líneas analizables, menos del mínimo de 300 fijado antes de contar. Elegido el reemplazo con los criterios de ampliacion_banco.md (8-dic-2026)."
+  }
+ ]
+}

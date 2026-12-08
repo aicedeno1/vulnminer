@@ -1,0 +1,2838 @@
+{
+  "sin": [
+    "demo_microservices"
+  ],
+  "reglas": {
+    "bloqueantes_por_kloc": "Bloqueantes por 1000 líneas (severidad alta y estado «potencial»)",
+    "bloqueantes": "Cantidad de bloqueantes",
+    "hallazgos_por_kloc": "Hallazgos por 1000 líneas",
+    "top5_confianza": "Suma de la confianza de los 5 hallazgos más confiables (de 0 a 5)"
+  },
+  "modelos": {
+    "vulnminer_baseline@0.5": {
+      "proyectos": {
+        "dvna": {
+          "vulnerable": true,
+          "lineas": 698,
+          "puntajes": {
+            "bloqueantes_por_kloc": 8.596,
+            "bloqueantes": 6.0,
+            "hallazgos_por_kloc": 34.384,
+            "top5_confianza": 3.706
+          }
+        },
+        "nodegoat": {
+          "vulnerable": true,
+          "lineas": 1270,
+          "puntajes": {
+            "bloqueantes_por_kloc": 7.087,
+            "bloqueantes": 9.0,
+            "hallazgos_por_kloc": 14.961,
+            "top5_confianza": 3.856
+          }
+        },
+        "pygoat": {
+          "vulnerable": true,
+          "lineas": 5523,
+          "puntajes": {
+            "bloqueantes_por_kloc": 11.95,
+            "bloqueantes": 66.0,
+            "hallazgos_por_kloc": 42.911,
+            "top5_confianza": 4.915
+          }
+        },
+        "crapi": {
+          "vulnerable": true,
+          "lineas": 14151,
+          "puntajes": {
+            "bloqueantes_por_kloc": 5.159,
+            "bloqueantes": 73.0,
+            "hallazgos_por_kloc": 14.557,
+            "top5_confianza": 4.777
+          }
+        },
+        "flask": {
+          "vulnerable": false,
+          "lineas": 6691,
+          "puntajes": {
+            "bloqueantes_por_kloc": 2.84,
+            "bloqueantes": 19.0,
+            "hallazgos_por_kloc": 12.554,
+            "top5_confianza": 4.308
+          }
+        },
+        "joblib": {
+          "vulnerable": false,
+          "lineas": 9455,
+          "puntajes": {
+            "bloqueantes_por_kloc": 6.029,
+            "bloqueantes": 57.0,
+            "hallazgos_por_kloc": 17.134,
+            "top5_confianza": 4.71
+          }
+        }
+      },
+      "hechos_vulnerables": {
+        "dvna": {
+          "hallazgos": 24,
+          "verdaderos": 5,
+          "bloqueantes": 6,
+          "bloqueantes_verdaderos": 2
+        },
+        "nodegoat": {
+          "hallazgos": 19,
+          "verdaderos": 0,
+          "bloqueantes": 9,
+          "bloqueantes_verdaderos": 0
+        },
+        "pygoat": {
+          "hallazgos": 237,
+          "verdaderos": 10,
+          "bloqueantes": 66,
+          "bloqueantes_verdaderos": 8
+        },
+        "crapi": {
+          "hallazgos": 206,
+          "verdaderos": 0,
+          "bloqueantes": 73,
+          "bloqueantes_verdaderos": 0
+        }
+      },
+      "reglas": {
+        "bloqueantes_por_kloc": {
+          "auc": 0.875,
+          "p_exacto": 0.1333,
+          "menor_vulnerable": 5.159,
+          "mayor_limpio": 6.029,
+          "los_separa": false,
+          "dejar_uno_fuera": {
+            "aciertos": 3,
+            "de": 6,
+            "fallan": [
+              "nodegoat",
+              "crapi",
+              "joblib"
+            ],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 8.596,
+                "corte": 6.558,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 7.087,
+                "corte": 7.312,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 11.95,
+                "corte": 6.558,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 5.159,
+                "corte": 6.558,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "flask",
+                "valor": 2.84,
+                "corte": 6.558,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 6.029,
+                "corte": 3.999,
+                "dice_vulnerable": true,
+                "es_vulnerable": false,
+                "acierta": false
+              }
+            ]
+          }
+        },
+        "bloqueantes": {
+          "auc": 0.5,
+          "p_exacto": 0.6,
+          "menor_vulnerable": 6.0,
+          "mayor_limpio": 57.0,
+          "los_separa": false,
+          "dejar_uno_fuera": {
+            "aciertos": 3,
+            "de": 6,
+            "fallan": [
+              "dvna",
+              "nodegoat",
+              "joblib"
+            ],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 6.0,
+                "corte": 61.5,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 9.0,
+                "corte": 61.5,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 66.0,
+                "corte": 65.0,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 73.0,
+                "corte": 61.5,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "flask",
+                "valor": 19.0,
+                "corte": 61.5,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 57.0,
+                "corte": 42.5,
+                "dice_vulnerable": true,
+                "es_vulnerable": false,
+                "acierta": false
+              }
+            ]
+          }
+        },
+        "hallazgos_por_kloc": {
+          "auc": 0.75,
+          "p_exacto": 0.2667,
+          "menor_vulnerable": 14.557,
+          "mayor_limpio": 17.134,
+          "los_separa": false,
+          "dejar_uno_fuera": {
+            "aciertos": 3,
+            "de": 6,
+            "fallan": [
+              "nodegoat",
+              "crapi",
+              "joblib"
+            ],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 34.384,
+                "corte": 13.556,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 14.961,
+                "corte": 25.759,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 42.911,
+                "corte": 13.556,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 14.557,
+                "corte": 25.759,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "flask",
+                "valor": 12.554,
+                "corte": 25.759,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 17.134,
+                "corte": 13.556,
+                "dice_vulnerable": true,
+                "es_vulnerable": false,
+                "acierta": false
+              }
+            ]
+          }
+        },
+        "top5_confianza": {
+          "auc": 0.5,
+          "p_exacto": 0.6,
+          "menor_vulnerable": 3.706,
+          "mayor_limpio": 4.71,
+          "los_separa": false,
+          "dejar_uno_fuera": {
+            "aciertos": 2,
+            "de": 6,
+            "fallan": [
+              "dvna",
+              "nodegoat",
+              "crapi",
+              "joblib"
+            ],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 3.706,
+                "corte": 4.743,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 3.856,
+                "corte": 4.743,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 4.915,
+                "corte": 4.743,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 4.777,
+                "corte": 4.812,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "flask",
+                "valor": 4.308,
+                "corte": 4.743,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 4.71,
+                "corte": 4.542,
+                "dice_vulnerable": true,
+                "es_vulnerable": false,
+                "acierta": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    "vulnminer_baseline@0.6": {
+      "proyectos": {
+        "dvna": {
+          "vulnerable": true,
+          "lineas": 698,
+          "puntajes": {
+            "bloqueantes_por_kloc": 5.731,
+            "bloqueantes": 4.0,
+            "hallazgos_por_kloc": 18.625,
+            "top5_confianza": 3.706
+          }
+        },
+        "nodegoat": {
+          "vulnerable": true,
+          "lineas": 1270,
+          "puntajes": {
+            "bloqueantes_por_kloc": 4.724,
+            "bloqueantes": 6.0,
+            "hallazgos_por_kloc": 8.661,
+            "top5_confianza": 3.856
+          }
+        },
+        "pygoat": {
+          "vulnerable": true,
+          "lineas": 5523,
+          "puntajes": {
+            "bloqueantes_por_kloc": 5.432,
+            "bloqueantes": 30.0,
+            "hallazgos_por_kloc": 24.805,
+            "top5_confianza": 4.915
+          }
+        },
+        "crapi": {
+          "vulnerable": true,
+          "lineas": 14151,
+          "puntajes": {
+            "bloqueantes_por_kloc": 3.392,
+            "bloqueantes": 48.0,
+            "hallazgos_por_kloc": 8.621,
+            "top5_confianza": 4.777
+          }
+        },
+        "flask": {
+          "vulnerable": false,
+          "lineas": 6691,
+          "puntajes": {
+            "bloqueantes_por_kloc": 0.598,
+            "bloqueantes": 4.0,
+            "hallazgos_por_kloc": 6.427,
+            "top5_confianza": 4.308
+          }
+        },
+        "joblib": {
+          "vulnerable": false,
+          "lineas": 9455,
+          "puntajes": {
+            "bloqueantes_por_kloc": 1.586,
+            "bloqueantes": 15.0,
+            "hallazgos_por_kloc": 9.519,
+            "top5_confianza": 4.71
+          }
+        }
+      },
+      "hechos_vulnerables": {
+        "dvna": {
+          "hallazgos": 13,
+          "verdaderos": 2,
+          "bloqueantes": 4,
+          "bloqueantes_verdaderos": 2
+        },
+        "nodegoat": {
+          "hallazgos": 11,
+          "verdaderos": 0,
+          "bloqueantes": 6,
+          "bloqueantes_verdaderos": 0
+        },
+        "pygoat": {
+          "hallazgos": 137,
+          "verdaderos": 8,
+          "bloqueantes": 30,
+          "bloqueantes_verdaderos": 5
+        },
+        "crapi": {
+          "hallazgos": 122,
+          "verdaderos": 0,
+          "bloqueantes": 48,
+          "bloqueantes_verdaderos": 0
+        }
+      },
+      "reglas": {
+        "bloqueantes_por_kloc": {
+          "auc": 1.0,
+          "p_exacto": 0.0667,
+          "menor_vulnerable": 3.392,
+          "mayor_limpio": 1.586,
+          "los_separa": true,
+          "dejar_uno_fuera": {
+            "aciertos": 6,
+            "de": 6,
+            "fallan": [],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 5.731,
+                "corte": 2.489,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 4.724,
+                "corte": 2.489,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 5.432,
+                "corte": 2.489,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 3.392,
+                "corte": 3.155,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "flask",
+                "valor": 0.598,
+                "corte": 2.489,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 1.586,
+                "corte": 1.995,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              }
+            ]
+          }
+        },
+        "bloqueantes": {
+          "auc": 0.688,
+          "p_exacto": 0.3333,
+          "menor_vulnerable": 4.0,
+          "mayor_limpio": 15.0,
+          "los_separa": false,
+          "dejar_uno_fuera": {
+            "aciertos": 2,
+            "de": 6,
+            "fallan": [
+              "dvna",
+              "nodegoat",
+              "pygoat",
+              "joblib"
+            ],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 4.0,
+                "corte": 22.5,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 6.0,
+                "corte": 22.5,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 30.0,
+                "corte": 31.5,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 48.0,
+                "corte": 22.5,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "flask",
+                "valor": 4.0,
+                "corte": 22.5,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 15.0,
+                "corte": 5.0,
+                "dice_vulnerable": true,
+                "es_vulnerable": false,
+                "acierta": false
+              }
+            ]
+          }
+        },
+        "hallazgos_por_kloc": {
+          "auc": 0.75,
+          "p_exacto": 0.2667,
+          "menor_vulnerable": 8.621,
+          "mayor_limpio": 9.519,
+          "los_separa": false,
+          "dejar_uno_fuera": {
+            "aciertos": 3,
+            "de": 6,
+            "fallan": [
+              "nodegoat",
+              "crapi",
+              "joblib"
+            ],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 18.625,
+                "corte": 7.524,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 8.661,
+                "corte": 14.072,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 24.805,
+                "corte": 7.524,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 8.621,
+                "corte": 14.072,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "flask",
+                "valor": 6.427,
+                "corte": 14.072,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 9.519,
+                "corte": 7.524,
+                "dice_vulnerable": true,
+                "es_vulnerable": false,
+                "acierta": false
+              }
+            ]
+          }
+        },
+        "top5_confianza": {
+          "auc": 0.5,
+          "p_exacto": 0.6,
+          "menor_vulnerable": 3.706,
+          "mayor_limpio": 4.71,
+          "los_separa": false,
+          "dejar_uno_fuera": {
+            "aciertos": 2,
+            "de": 6,
+            "fallan": [
+              "dvna",
+              "nodegoat",
+              "crapi",
+              "joblib"
+            ],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 3.706,
+                "corte": 4.743,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 3.856,
+                "corte": 4.743,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 4.915,
+                "corte": 4.743,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 4.777,
+                "corte": 4.812,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "flask",
+                "valor": 4.308,
+                "corte": 4.743,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 4.71,
+                "corte": 4.542,
+                "dice_vulnerable": true,
+                "es_vulnerable": false,
+                "acierta": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    "vulnminer_baseline@0.7": {
+      "proyectos": {
+        "dvna": {
+          "vulnerable": true,
+          "lineas": 698,
+          "puntajes": {
+            "bloqueantes_por_kloc": 2.865,
+            "bloqueantes": 2.0,
+            "hallazgos_por_kloc": 11.461,
+            "top5_confianza": 3.706
+          }
+        },
+        "nodegoat": {
+          "vulnerable": true,
+          "lineas": 1270,
+          "puntajes": {
+            "bloqueantes_por_kloc": 3.937,
+            "bloqueantes": 5.0,
+            "hallazgos_por_kloc": 5.512,
+            "top5_confianza": 3.856
+          }
+        },
+        "pygoat": {
+          "vulnerable": true,
+          "lineas": 5523,
+          "puntajes": {
+            "bloqueantes_por_kloc": 1.267,
+            "bloqueantes": 7.0,
+            "hallazgos_por_kloc": 13.761,
+            "top5_confianza": 4.915
+          }
+        },
+        "crapi": {
+          "vulnerable": true,
+          "lineas": 14151,
+          "puntajes": {
+            "bloqueantes_por_kloc": 2.191,
+            "bloqueantes": 31.0,
+            "hallazgos_por_kloc": 5.159,
+            "top5_confianza": 4.777
+          }
+        },
+        "flask": {
+          "vulnerable": false,
+          "lineas": 6691,
+          "puntajes": {
+            "bloqueantes_por_kloc": 0.0,
+            "bloqueantes": 0.0,
+            "hallazgos_por_kloc": 2.391,
+            "top5_confianza": 4.308
+          }
+        },
+        "joblib": {
+          "vulnerable": false,
+          "lineas": 9455,
+          "puntajes": {
+            "bloqueantes_por_kloc": 0.106,
+            "bloqueantes": 1.0,
+            "hallazgos_por_kloc": 3.702,
+            "top5_confianza": 4.71
+          }
+        }
+      },
+      "hechos_vulnerables": {
+        "dvna": {
+          "hallazgos": 8,
+          "verdaderos": 2,
+          "bloqueantes": 2,
+          "bloqueantes_verdaderos": 2
+        },
+        "nodegoat": {
+          "hallazgos": 7,
+          "verdaderos": 0,
+          "bloqueantes": 5,
+          "bloqueantes_verdaderos": 0
+        },
+        "pygoat": {
+          "hallazgos": 76,
+          "verdaderos": 6,
+          "bloqueantes": 7,
+          "bloqueantes_verdaderos": 4
+        },
+        "crapi": {
+          "hallazgos": 73,
+          "verdaderos": 0,
+          "bloqueantes": 31,
+          "bloqueantes_verdaderos": 0
+        }
+      },
+      "reglas": {
+        "bloqueantes_por_kloc": {
+          "auc": 1.0,
+          "p_exacto": 0.0667,
+          "menor_vulnerable": 1.267,
+          "mayor_limpio": 0.106,
+          "los_separa": true,
+          "dejar_uno_fuera": {
+            "aciertos": 6,
+            "de": 6,
+            "fallan": [],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 2.865,
+                "corte": 0.687,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 3.937,
+                "corte": 0.687,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 1.267,
+                "corte": 1.148,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 2.191,
+                "corte": 0.687,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "flask",
+                "valor": 0.0,
+                "corte": 0.687,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 0.106,
+                "corte": 0.634,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              }
+            ]
+          }
+        },
+        "bloqueantes": {
+          "auc": 1.0,
+          "p_exacto": 0.0667,
+          "menor_vulnerable": 2.0,
+          "mayor_limpio": 1.0,
+          "los_separa": true,
+          "dejar_uno_fuera": {
+            "aciertos": 4,
+            "de": 6,
+            "fallan": [
+              "dvna",
+              "joblib"
+            ],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 2.0,
+                "corte": 3.0,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 5.0,
+                "corte": 1.5,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 7.0,
+                "corte": 1.5,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 31.0,
+                "corte": 1.5,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "flask",
+                "valor": 0.0,
+                "corte": 1.5,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 1.0,
+                "corte": 1.0,
+                "dice_vulnerable": true,
+                "es_vulnerable": false,
+                "acierta": false
+              }
+            ]
+          }
+        },
+        "hallazgos_por_kloc": {
+          "auc": 1.0,
+          "p_exacto": 0.0667,
+          "menor_vulnerable": 5.159,
+          "mayor_limpio": 3.702,
+          "los_separa": true,
+          "dejar_uno_fuera": {
+            "aciertos": 6,
+            "de": 6,
+            "fallan": [],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 11.461,
+                "corte": 4.43,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 5.512,
+                "corte": 4.43,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 13.761,
+                "corte": 4.43,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 5.159,
+                "corte": 4.607,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "flask",
+                "valor": 2.391,
+                "corte": 4.43,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 3.702,
+                "corte": 3.775,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              }
+            ]
+          }
+        },
+        "top5_confianza": {
+          "auc": 0.5,
+          "p_exacto": 0.6,
+          "menor_vulnerable": 3.706,
+          "mayor_limpio": 4.71,
+          "los_separa": false,
+          "dejar_uno_fuera": {
+            "aciertos": 2,
+            "de": 6,
+            "fallan": [
+              "dvna",
+              "nodegoat",
+              "crapi",
+              "joblib"
+            ],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 3.706,
+                "corte": 4.743,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 3.856,
+                "corte": 4.743,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 4.915,
+                "corte": 4.743,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 4.777,
+                "corte": 4.812,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "flask",
+                "valor": 4.308,
+                "corte": 4.743,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 4.71,
+                "corte": 4.542,
+                "dice_vulnerable": true,
+                "es_vulnerable": false,
+                "acierta": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    "vulnminer_baseline@0.8": {
+      "proyectos": {
+        "dvna": {
+          "vulnerable": true,
+          "lineas": 698,
+          "puntajes": {
+            "bloqueantes_por_kloc": 2.865,
+            "bloqueantes": 2.0,
+            "hallazgos_por_kloc": 2.865,
+            "top5_confianza": 1.623
+          }
+        },
+        "nodegoat": {
+          "vulnerable": true,
+          "lineas": 1270,
+          "puntajes": {
+            "bloqueantes_por_kloc": 2.362,
+            "bloqueantes": 3.0,
+            "hallazgos_por_kloc": 3.15,
+            "top5_confianza": 3.225
+          }
+        },
+        "pygoat": {
+          "vulnerable": true,
+          "lineas": 5523,
+          "puntajes": {
+            "bloqueantes_por_kloc": 0.724,
+            "bloqueantes": 4.0,
+            "hallazgos_por_kloc": 9.958,
+            "top5_confianza": 4.915
+          }
+        },
+        "crapi": {
+          "vulnerable": true,
+          "lineas": 14151,
+          "puntajes": {
+            "bloqueantes_por_kloc": 1.131,
+            "bloqueantes": 16.0,
+            "hallazgos_por_kloc": 3.109,
+            "top5_confianza": 4.777
+          }
+        },
+        "flask": {
+          "vulnerable": false,
+          "lineas": 6691,
+          "puntajes": {
+            "bloqueantes_por_kloc": 0.0,
+            "bloqueantes": 0.0,
+            "hallazgos_por_kloc": 0.299,
+            "top5_confianza": 1.663
+          }
+        },
+        "joblib": {
+          "vulnerable": false,
+          "lineas": 9455,
+          "puntajes": {
+            "bloqueantes_por_kloc": 0.106,
+            "bloqueantes": 1.0,
+            "hallazgos_por_kloc": 0.74,
+            "top5_confianza": 4.71
+          }
+        }
+      },
+      "hechos_vulnerables": {
+        "dvna": {
+          "hallazgos": 2,
+          "verdaderos": 2,
+          "bloqueantes": 2,
+          "bloqueantes_verdaderos": 2
+        },
+        "nodegoat": {
+          "hallazgos": 4,
+          "verdaderos": 0,
+          "bloqueantes": 3,
+          "bloqueantes_verdaderos": 0
+        },
+        "pygoat": {
+          "hallazgos": 55,
+          "verdaderos": 3,
+          "bloqueantes": 4,
+          "bloqueantes_verdaderos": 3
+        },
+        "crapi": {
+          "hallazgos": 44,
+          "verdaderos": 0,
+          "bloqueantes": 16,
+          "bloqueantes_verdaderos": 0
+        }
+      },
+      "reglas": {
+        "bloqueantes_por_kloc": {
+          "auc": 1.0,
+          "p_exacto": 0.0667,
+          "menor_vulnerable": 0.724,
+          "mayor_limpio": 0.106,
+          "los_separa": true,
+          "dejar_uno_fuera": {
+            "aciertos": 6,
+            "de": 6,
+            "fallan": [],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 2.865,
+                "corte": 0.415,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 2.362,
+                "corte": 0.415,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 0.724,
+                "corte": 0.618,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 1.131,
+                "corte": 0.415,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "flask",
+                "valor": 0.0,
+                "corte": 0.415,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 0.106,
+                "corte": 0.362,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              }
+            ]
+          }
+        },
+        "bloqueantes": {
+          "auc": 1.0,
+          "p_exacto": 0.0667,
+          "menor_vulnerable": 2.0,
+          "mayor_limpio": 1.0,
+          "los_separa": true,
+          "dejar_uno_fuera": {
+            "aciertos": 5,
+            "de": 6,
+            "fallan": [
+              "joblib"
+            ],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 2.0,
+                "corte": 2.0,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 3.0,
+                "corte": 1.5,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 4.0,
+                "corte": 1.5,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 16.0,
+                "corte": 1.5,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "flask",
+                "valor": 0.0,
+                "corte": 1.5,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 1.0,
+                "corte": 1.0,
+                "dice_vulnerable": true,
+                "es_vulnerable": false,
+                "acierta": false
+              }
+            ]
+          }
+        },
+        "hallazgos_por_kloc": {
+          "auc": 1.0,
+          "p_exacto": 0.0667,
+          "menor_vulnerable": 2.865,
+          "mayor_limpio": 0.74,
+          "los_separa": true,
+          "dejar_uno_fuera": {
+            "aciertos": 6,
+            "de": 6,
+            "fallan": [],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 2.865,
+                "corte": 1.925,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 3.15,
+                "corte": 1.803,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 9.958,
+                "corte": 1.803,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 3.109,
+                "corte": 1.803,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "flask",
+                "valor": 0.299,
+                "corte": 1.803,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 0.74,
+                "corte": 1.582,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              }
+            ]
+          }
+        },
+        "top5_confianza": {
+          "auc": 0.625,
+          "p_exacto": 0.4,
+          "menor_vulnerable": 1.623,
+          "mayor_limpio": 4.71,
+          "los_separa": false,
+          "dejar_uno_fuera": {
+            "aciertos": 2,
+            "de": 6,
+            "fallan": [
+              "dvna",
+              "nodegoat",
+              "crapi",
+              "joblib"
+            ],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 1.623,
+                "corte": 4.743,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 3.225,
+                "corte": 4.743,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 4.915,
+                "corte": 4.743,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 4.777,
+                "corte": 4.812,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "flask",
+                "valor": 1.663,
+                "corte": 4.743,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 4.71,
+                "corte": 2.444,
+                "dice_vulnerable": true,
+                "es_vulnerable": false,
+                "acierta": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    "vulnminer_v2_candidato_A@0.5": {
+      "proyectos": {
+        "dvna": {
+          "vulnerable": true,
+          "lineas": 698,
+          "puntajes": {
+            "bloqueantes_por_kloc": 10.029,
+            "bloqueantes": 7.0,
+            "hallazgos_por_kloc": 25.788,
+            "top5_confianza": 4.696
+          }
+        },
+        "nodegoat": {
+          "vulnerable": true,
+          "lineas": 1270,
+          "puntajes": {
+            "bloqueantes_por_kloc": 9.449,
+            "bloqueantes": 12.0,
+            "hallazgos_por_kloc": 18.898,
+            "top5_confianza": 4.864
+          }
+        },
+        "pygoat": {
+          "vulnerable": true,
+          "lineas": 5523,
+          "puntajes": {
+            "bloqueantes_por_kloc": 9.777,
+            "bloqueantes": 54.0,
+            "hallazgos_por_kloc": 41.644,
+            "top5_confianza": 4.992
+          }
+        },
+        "crapi": {
+          "vulnerable": true,
+          "lineas": 14151,
+          "puntajes": {
+            "bloqueantes_por_kloc": 4.452,
+            "bloqueantes": 63.0,
+            "hallazgos_por_kloc": 12.72,
+            "top5_confianza": 4.993
+          }
+        },
+        "flask": {
+          "vulnerable": false,
+          "lineas": 6691,
+          "puntajes": {
+            "bloqueantes_por_kloc": 4.484,
+            "bloqueantes": 30.0,
+            "hallazgos_por_kloc": 14.647,
+            "top5_confianza": 4.682
+          }
+        },
+        "joblib": {
+          "vulnerable": false,
+          "lineas": 9455,
+          "puntajes": {
+            "bloqueantes_por_kloc": 7.721,
+            "bloqueantes": 73.0,
+            "hallazgos_por_kloc": 16.711,
+            "top5_confianza": 4.781
+          }
+        }
+      },
+      "hechos_vulnerables": {
+        "dvna": {
+          "hallazgos": 18,
+          "verdaderos": 3,
+          "bloqueantes": 7,
+          "bloqueantes_verdaderos": 3
+        },
+        "nodegoat": {
+          "hallazgos": 24,
+          "verdaderos": 3,
+          "bloqueantes": 12,
+          "bloqueantes_verdaderos": 2
+        },
+        "pygoat": {
+          "hallazgos": 230,
+          "verdaderos": 9,
+          "bloqueantes": 54,
+          "bloqueantes_verdaderos": 7
+        },
+        "crapi": {
+          "hallazgos": 180,
+          "verdaderos": 1,
+          "bloqueantes": 63,
+          "bloqueantes_verdaderos": 0
+        }
+      },
+      "reglas": {
+        "bloqueantes_por_kloc": {
+          "auc": 0.75,
+          "p_exacto": 0.2667,
+          "menor_vulnerable": 4.452,
+          "mayor_limpio": 7.721,
+          "los_separa": false,
+          "dejar_uno_fuera": {
+            "aciertos": 4,
+            "de": 6,
+            "fallan": [
+              "crapi",
+              "joblib"
+            ],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 10.029,
+                "corte": 8.585,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 9.449,
+                "corte": 8.749,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 9.777,
+                "corte": 8.585,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 4.452,
+                "corte": 8.585,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "flask",
+                "valor": 4.484,
+                "corte": 8.585,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 7.721,
+                "corte": 6.966,
+                "dice_vulnerable": true,
+                "es_vulnerable": false,
+                "acierta": false
+              }
+            ]
+          }
+        },
+        "bloqueantes": {
+          "auc": 0.25,
+          "p_exacto": 0.8667,
+          "menor_vulnerable": 7.0,
+          "mayor_limpio": 73.0,
+          "los_separa": false,
+          "dejar_uno_fuera": {
+            "aciertos": 1,
+            "de": 6,
+            "fallan": [
+              "dvna",
+              "nodegoat",
+              "pygoat",
+              "crapi",
+              "joblib"
+            ],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 7.0,
+                "corte": 42.0,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 12.0,
+                "corte": 42.0,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 54.0,
+                "corte": 74.0,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 63.0,
+                "corte": 74.0,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "flask",
+                "valor": 30.0,
+                "corte": 74.0,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 73.0,
+                "corte": 42.0,
+                "dice_vulnerable": true,
+                "es_vulnerable": false,
+                "acierta": false
+              }
+            ]
+          }
+        },
+        "hallazgos_por_kloc": {
+          "auc": 0.75,
+          "p_exacto": 0.2667,
+          "menor_vulnerable": 12.72,
+          "mayor_limpio": 16.711,
+          "los_separa": false,
+          "dejar_uno_fuera": {
+            "aciertos": 4,
+            "de": 6,
+            "fallan": [
+              "nodegoat",
+              "crapi"
+            ],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 25.788,
+                "corte": 17.804,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 18.898,
+                "corte": 21.249,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 41.644,
+                "corte": 17.804,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 12.72,
+                "corte": 17.804,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "flask",
+                "valor": 14.647,
+                "corte": 17.804,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 16.711,
+                "corte": 16.772,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              }
+            ]
+          }
+        },
+        "top5_confianza": {
+          "auc": 0.875,
+          "p_exacto": 0.1333,
+          "menor_vulnerable": 4.696,
+          "mayor_limpio": 4.781,
+          "los_separa": false,
+          "dejar_uno_fuera": {
+            "aciertos": 3,
+            "de": 6,
+            "fallan": [
+              "dvna",
+              "nodegoat",
+              "joblib"
+            ],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 4.696,
+                "corte": 4.823,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 4.864,
+                "corte": 4.887,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 4.992,
+                "corte": 4.823,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 4.993,
+                "corte": 4.823,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "flask",
+                "valor": 4.682,
+                "corte": 4.823,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 4.781,
+                "corte": 4.689,
+                "dice_vulnerable": true,
+                "es_vulnerable": false,
+                "acierta": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    "vulnminer_v2_candidato_A@0.6": {
+      "proyectos": {
+        "dvna": {
+          "vulnerable": true,
+          "lineas": 698,
+          "puntajes": {
+            "bloqueantes_por_kloc": 7.163,
+            "bloqueantes": 5.0,
+            "hallazgos_por_kloc": 24.355,
+            "top5_confianza": 4.696
+          }
+        },
+        "nodegoat": {
+          "vulnerable": true,
+          "lineas": 1270,
+          "puntajes": {
+            "bloqueantes_por_kloc": 9.449,
+            "bloqueantes": 12.0,
+            "hallazgos_por_kloc": 14.173,
+            "top5_confianza": 4.864
+          }
+        },
+        "pygoat": {
+          "vulnerable": true,
+          "lineas": 5523,
+          "puntajes": {
+            "bloqueantes_por_kloc": 6.699,
+            "bloqueantes": 37.0,
+            "hallazgos_por_kloc": 29.332,
+            "top5_confianza": 4.992
+          }
+        },
+        "crapi": {
+          "vulnerable": true,
+          "lineas": 14151,
+          "puntajes": {
+            "bloqueantes_por_kloc": 3.321,
+            "bloqueantes": 47.0,
+            "hallazgos_por_kloc": 7.915,
+            "top5_confianza": 4.993
+          }
+        },
+        "flask": {
+          "vulnerable": false,
+          "lineas": 6691,
+          "puntajes": {
+            "bloqueantes_por_kloc": 2.541,
+            "bloqueantes": 17.0,
+            "hallazgos_por_kloc": 8.818,
+            "top5_confianza": 4.682
+          }
+        },
+        "joblib": {
+          "vulnerable": false,
+          "lineas": 9455,
+          "puntajes": {
+            "bloqueantes_por_kloc": 3.279,
+            "bloqueantes": 31.0,
+            "hallazgos_por_kloc": 10.576,
+            "top5_confianza": 4.781
+          }
+        }
+      },
+      "hechos_vulnerables": {
+        "dvna": {
+          "hallazgos": 17,
+          "verdaderos": 3,
+          "bloqueantes": 5,
+          "bloqueantes_verdaderos": 3
+        },
+        "nodegoat": {
+          "hallazgos": 18,
+          "verdaderos": 3,
+          "bloqueantes": 12,
+          "bloqueantes_verdaderos": 2
+        },
+        "pygoat": {
+          "hallazgos": 162,
+          "verdaderos": 9,
+          "bloqueantes": 37,
+          "bloqueantes_verdaderos": 6
+        },
+        "crapi": {
+          "hallazgos": 112,
+          "verdaderos": 1,
+          "bloqueantes": 47,
+          "bloqueantes_verdaderos": 1
+        }
+      },
+      "reglas": {
+        "bloqueantes_por_kloc": {
+          "auc": 1.0,
+          "p_exacto": 0.0667,
+          "menor_vulnerable": 3.321,
+          "mayor_limpio": 3.279,
+          "los_separa": true,
+          "dejar_uno_fuera": {
+            "aciertos": 4,
+            "de": 6,
+            "fallan": [
+              "crapi",
+              "joblib"
+            ],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 7.163,
+                "corte": 3.3,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 9.449,
+                "corte": 3.3,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 6.699,
+                "corte": 3.3,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 3.321,
+                "corte": 4.989,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "flask",
+                "valor": 2.541,
+                "corte": 3.3,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 3.279,
+                "corte": 2.931,
+                "dice_vulnerable": true,
+                "es_vulnerable": false,
+                "acierta": false
+              }
+            ]
+          }
+        },
+        "bloqueantes": {
+          "auc": 0.5,
+          "p_exacto": 0.6,
+          "menor_vulnerable": 5.0,
+          "mayor_limpio": 31.0,
+          "los_separa": false,
+          "dejar_uno_fuera": {
+            "aciertos": 2,
+            "de": 6,
+            "fallan": [
+              "dvna",
+              "nodegoat",
+              "pygoat",
+              "joblib"
+            ],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 5.0,
+                "corte": 34.0,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 12.0,
+                "corte": 34.0,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 37.0,
+                "corte": 39.0,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 47.0,
+                "corte": 34.0,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "flask",
+                "valor": 17.0,
+                "corte": 34.0,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 31.0,
+                "corte": 27.0,
+                "dice_vulnerable": true,
+                "es_vulnerable": false,
+                "acierta": false
+              }
+            ]
+          }
+        },
+        "hallazgos_por_kloc": {
+          "auc": 0.75,
+          "p_exacto": 0.2667,
+          "menor_vulnerable": 7.915,
+          "mayor_limpio": 10.576,
+          "los_separa": false,
+          "dejar_uno_fuera": {
+            "aciertos": 4,
+            "de": 6,
+            "fallan": [
+              "nodegoat",
+              "crapi"
+            ],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 24.355,
+                "corte": 12.375,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 14.173,
+                "corte": 17.466,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 29.332,
+                "corte": 12.375,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 7.915,
+                "corte": 12.375,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "flask",
+                "valor": 8.818,
+                "corte": 12.375,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 10.576,
+                "corte": 11.496,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              }
+            ]
+          }
+        },
+        "top5_confianza": {
+          "auc": 0.875,
+          "p_exacto": 0.1333,
+          "menor_vulnerable": 4.696,
+          "mayor_limpio": 4.781,
+          "los_separa": false,
+          "dejar_uno_fuera": {
+            "aciertos": 3,
+            "de": 6,
+            "fallan": [
+              "dvna",
+              "nodegoat",
+              "joblib"
+            ],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 4.696,
+                "corte": 4.823,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 4.864,
+                "corte": 4.887,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 4.992,
+                "corte": 4.823,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 4.993,
+                "corte": 4.823,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "flask",
+                "valor": 4.682,
+                "corte": 4.823,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 4.781,
+                "corte": 4.689,
+                "dice_vulnerable": true,
+                "es_vulnerable": false,
+                "acierta": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    "vulnminer_v2_candidato_A@0.7": {
+      "proyectos": {
+        "dvna": {
+          "vulnerable": true,
+          "lineas": 698,
+          "puntajes": {
+            "bloqueantes_por_kloc": 5.731,
+            "bloqueantes": 4.0,
+            "hallazgos_por_kloc": 20.057,
+            "top5_confianza": 4.696
+          }
+        },
+        "nodegoat": {
+          "vulnerable": true,
+          "lineas": 1270,
+          "puntajes": {
+            "bloqueantes_por_kloc": 7.874,
+            "bloqueantes": 10.0,
+            "hallazgos_por_kloc": 11.024,
+            "top5_confianza": 4.864
+          }
+        },
+        "pygoat": {
+          "vulnerable": true,
+          "lineas": 5523,
+          "puntajes": {
+            "bloqueantes_por_kloc": 5.794,
+            "bloqueantes": 32.0,
+            "hallazgos_por_kloc": 20.098,
+            "top5_confianza": 4.992
+          }
+        },
+        "crapi": {
+          "vulnerable": true,
+          "lineas": 14151,
+          "puntajes": {
+            "bloqueantes_por_kloc": 1.979,
+            "bloqueantes": 28.0,
+            "hallazgos_por_kloc": 5.724,
+            "top5_confianza": 4.993
+          }
+        },
+        "flask": {
+          "vulnerable": false,
+          "lineas": 6691,
+          "puntajes": {
+            "bloqueantes_por_kloc": 1.345,
+            "bloqueantes": 9.0,
+            "hallazgos_por_kloc": 5.38,
+            "top5_confianza": 4.682
+          }
+        },
+        "joblib": {
+          "vulnerable": false,
+          "lineas": 9455,
+          "puntajes": {
+            "bloqueantes_por_kloc": 0.423,
+            "bloqueantes": 4.0,
+            "hallazgos_por_kloc": 5.817,
+            "top5_confianza": 4.781
+          }
+        }
+      },
+      "hechos_vulnerables": {
+        "dvna": {
+          "hallazgos": 14,
+          "verdaderos": 3,
+          "bloqueantes": 4,
+          "bloqueantes_verdaderos": 3
+        },
+        "nodegoat": {
+          "hallazgos": 14,
+          "verdaderos": 2,
+          "bloqueantes": 10,
+          "bloqueantes_verdaderos": 2
+        },
+        "pygoat": {
+          "hallazgos": 111,
+          "verdaderos": 9,
+          "bloqueantes": 32,
+          "bloqueantes_verdaderos": 6
+        },
+        "crapi": {
+          "hallazgos": 81,
+          "verdaderos": 1,
+          "bloqueantes": 28,
+          "bloqueantes_verdaderos": 1
+        }
+      },
+      "reglas": {
+        "bloqueantes_por_kloc": {
+          "auc": 1.0,
+          "p_exacto": 0.0667,
+          "menor_vulnerable": 1.979,
+          "mayor_limpio": 1.345,
+          "los_separa": true,
+          "dejar_uno_fuera": {
+            "aciertos": 4,
+            "de": 6,
+            "fallan": [
+              "crapi",
+              "flask"
+            ],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 5.731,
+                "corte": 1.662,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 7.874,
+                "corte": 1.662,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 5.794,
+                "corte": 1.662,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 1.979,
+                "corte": 3.538,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "flask",
+                "valor": 1.345,
+                "corte": 1.201,
+                "dice_vulnerable": true,
+                "es_vulnerable": false,
+                "acierta": false
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 0.423,
+                "corte": 1.662,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              }
+            ]
+          }
+        },
+        "bloqueantes": {
+          "auc": 0.812,
+          "p_exacto": 0.2,
+          "menor_vulnerable": 4.0,
+          "mayor_limpio": 9.0,
+          "los_separa": false,
+          "dejar_uno_fuera": {
+            "aciertos": 3,
+            "de": 6,
+            "fallan": [
+              "dvna",
+              "nodegoat",
+              "flask"
+            ],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 4.0,
+                "corte": 9.5,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 10.0,
+                "corte": 18.5,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 32.0,
+                "corte": 9.5,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 28.0,
+                "corte": 9.5,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "flask",
+                "valor": 9.0,
+                "corte": 7.0,
+                "dice_vulnerable": true,
+                "es_vulnerable": false,
+                "acierta": false
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 4.0,
+                "corte": 9.5,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              }
+            ]
+          }
+        },
+        "hallazgos_por_kloc": {
+          "auc": 0.875,
+          "p_exacto": 0.1333,
+          "menor_vulnerable": 5.724,
+          "mayor_limpio": 5.817,
+          "los_separa": false,
+          "dejar_uno_fuera": {
+            "aciertos": 3,
+            "de": 6,
+            "fallan": [
+              "nodegoat",
+              "crapi",
+              "joblib"
+            ],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 20.057,
+                "corte": 8.42,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 11.024,
+                "corte": 12.937,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 20.098,
+                "corte": 8.42,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 5.724,
+                "corte": 8.42,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "flask",
+                "valor": 5.38,
+                "corte": 8.42,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 5.817,
+                "corte": 5.552,
+                "dice_vulnerable": true,
+                "es_vulnerable": false,
+                "acierta": false
+              }
+            ]
+          }
+        },
+        "top5_confianza": {
+          "auc": 0.875,
+          "p_exacto": 0.1333,
+          "menor_vulnerable": 4.696,
+          "mayor_limpio": 4.781,
+          "los_separa": false,
+          "dejar_uno_fuera": {
+            "aciertos": 3,
+            "de": 6,
+            "fallan": [
+              "dvna",
+              "nodegoat",
+              "joblib"
+            ],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 4.696,
+                "corte": 4.823,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 4.864,
+                "corte": 4.887,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 4.992,
+                "corte": 4.823,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 4.993,
+                "corte": 4.823,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "flask",
+                "valor": 4.682,
+                "corte": 4.823,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 4.781,
+                "corte": 4.689,
+                "dice_vulnerable": true,
+                "es_vulnerable": false,
+                "acierta": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    "vulnminer_v2_candidato_A@0.8": {
+      "proyectos": {
+        "dvna": {
+          "vulnerable": true,
+          "lineas": 698,
+          "puntajes": {
+            "bloqueantes_por_kloc": 5.731,
+            "bloqueantes": 4.0,
+            "hallazgos_por_kloc": 12.894,
+            "top5_confianza": 4.696
+          }
+        },
+        "nodegoat": {
+          "vulnerable": true,
+          "lineas": 1270,
+          "puntajes": {
+            "bloqueantes_por_kloc": 7.087,
+            "bloqueantes": 9.0,
+            "hallazgos_por_kloc": 9.449,
+            "top5_confianza": 4.864
+          }
+        },
+        "pygoat": {
+          "vulnerable": true,
+          "lineas": 5523,
+          "puntajes": {
+            "bloqueantes_por_kloc": 5.07,
+            "bloqueantes": 28.0,
+            "hallazgos_por_kloc": 15.209,
+            "top5_confianza": 4.992
+          }
+        },
+        "crapi": {
+          "vulnerable": true,
+          "lineas": 14151,
+          "puntajes": {
+            "bloqueantes_por_kloc": 1.555,
+            "bloqueantes": 22.0,
+            "hallazgos_por_kloc": 3.251,
+            "top5_confianza": 4.993
+          }
+        },
+        "flask": {
+          "vulnerable": false,
+          "lineas": 6691,
+          "puntajes": {
+            "bloqueantes_por_kloc": 0.747,
+            "bloqueantes": 5.0,
+            "hallazgos_por_kloc": 2.989,
+            "top5_confianza": 4.682
+          }
+        },
+        "joblib": {
+          "vulnerable": false,
+          "lineas": 9455,
+          "puntajes": {
+            "bloqueantes_por_kloc": 0.106,
+            "bloqueantes": 1.0,
+            "hallazgos_por_kloc": 1.269,
+            "top5_confianza": 4.781
+          }
+        }
+      },
+      "hechos_vulnerables": {
+        "dvna": {
+          "hallazgos": 9,
+          "verdaderos": 3,
+          "bloqueantes": 4,
+          "bloqueantes_verdaderos": 3
+        },
+        "nodegoat": {
+          "hallazgos": 12,
+          "verdaderos": 1,
+          "bloqueantes": 9,
+          "bloqueantes_verdaderos": 1
+        },
+        "pygoat": {
+          "hallazgos": 84,
+          "verdaderos": 8,
+          "bloqueantes": 28,
+          "bloqueantes_verdaderos": 6
+        },
+        "crapi": {
+          "hallazgos": 46,
+          "verdaderos": 1,
+          "bloqueantes": 22,
+          "bloqueantes_verdaderos": 0
+        }
+      },
+      "reglas": {
+        "bloqueantes_por_kloc": {
+          "auc": 1.0,
+          "p_exacto": 0.0667,
+          "menor_vulnerable": 1.555,
+          "mayor_limpio": 0.747,
+          "los_separa": true,
+          "dejar_uno_fuera": {
+            "aciertos": 5,
+            "de": 6,
+            "fallan": [
+              "crapi"
+            ],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 5.731,
+                "corte": 1.151,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 7.087,
+                "corte": 1.151,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 5.07,
+                "corte": 1.151,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 1.555,
+                "corte": 2.908,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "flask",
+                "valor": 0.747,
+                "corte": 0.83,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 0.106,
+                "corte": 1.151,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              }
+            ]
+          }
+        },
+        "bloqueantes": {
+          "auc": 0.875,
+          "p_exacto": 0.1333,
+          "menor_vulnerable": 4.0,
+          "mayor_limpio": 5.0,
+          "los_separa": false,
+          "dejar_uno_fuera": {
+            "aciertos": 3,
+            "de": 6,
+            "fallan": [
+              "dvna",
+              "nodegoat",
+              "flask"
+            ],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 4.0,
+                "corte": 7.0,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 9.0,
+                "corte": 13.5,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 28.0,
+                "corte": 7.0,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 22.0,
+                "corte": 7.0,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "flask",
+                "valor": 5.0,
+                "corte": 2.5,
+                "dice_vulnerable": true,
+                "es_vulnerable": false,
+                "acierta": false
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 1.0,
+                "corte": 7.0,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              }
+            ]
+          }
+        },
+        "hallazgos_por_kloc": {
+          "auc": 1.0,
+          "p_exacto": 0.0667,
+          "menor_vulnerable": 3.251,
+          "mayor_limpio": 2.989,
+          "los_separa": true,
+          "dejar_uno_fuera": {
+            "aciertos": 4,
+            "de": 6,
+            "fallan": [
+              "crapi",
+              "flask"
+            ],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 12.894,
+                "corte": 3.12,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 9.449,
+                "corte": 3.12,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 15.209,
+                "corte": 3.12,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 3.251,
+                "corte": 6.219,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "flask",
+                "valor": 2.989,
+                "corte": 2.26,
+                "dice_vulnerable": true,
+                "es_vulnerable": false,
+                "acierta": false
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 1.269,
+                "corte": 3.12,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              }
+            ]
+          }
+        },
+        "top5_confianza": {
+          "auc": 0.875,
+          "p_exacto": 0.1333,
+          "menor_vulnerable": 4.696,
+          "mayor_limpio": 4.781,
+          "los_separa": false,
+          "dejar_uno_fuera": {
+            "aciertos": 3,
+            "de": 6,
+            "fallan": [
+              "dvna",
+              "nodegoat",
+              "joblib"
+            ],
+            "detalle": [
+              {
+                "proyecto": "dvna",
+                "valor": 4.696,
+                "corte": 4.823,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "nodegoat",
+                "valor": 4.864,
+                "corte": 4.887,
+                "dice_vulnerable": false,
+                "es_vulnerable": true,
+                "acierta": false
+              },
+              {
+                "proyecto": "pygoat",
+                "valor": 4.992,
+                "corte": 4.823,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "crapi",
+                "valor": 4.993,
+                "corte": 4.823,
+                "dice_vulnerable": true,
+                "es_vulnerable": true,
+                "acierta": true
+              },
+              {
+                "proyecto": "flask",
+                "valor": 4.682,
+                "corte": 4.823,
+                "dice_vulnerable": false,
+                "es_vulnerable": false,
+                "acierta": true
+              },
+              {
+                "proyecto": "joblib",
+                "valor": 4.781,
+                "corte": 4.689,
+                "dice_vulnerable": true,
+                "es_vulnerable": false,
+                "acierta": false
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

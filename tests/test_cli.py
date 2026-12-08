@@ -31,6 +31,43 @@ class CliBase(unittest.TestCase):
                 self.assertTrue(hallazgo["recomendacion"])
                 self.assertTrue(hallazgo["cwe"])
 
+    def test_excluye_ruido_y_lo_cuenta_salvo_con_no_exclude(self):
+        peligroso = "def run(request):\n    return subprocess.check_output(request.args['c'], shell=True)\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "proyecto"
+            servicio = root / "servicio_a"
+            for ruta in ("app.py", "tests/test_app.py", "vendor/lib.py", "migrations/0001.py"):
+                (servicio / ruta).parent.mkdir(parents=True, exist_ok=True)
+                (servicio / ruta).write_text(peligroso, encoding="utf-8")
+            (servicio / "requirements.txt").write_text("flask\n", encoding="utf-8")
+            por_defecto = escanear(parser().parse_args(["scan", str(root)]))
+            self.assertEqual(por_defecto["archivos_analizados"], 1)
+            self.assertEqual(por_defecto["archivos_excluidos"], 3)
+            self.assertEqual(por_defecto["excluidos_por_motivo"], {"pruebas": 1, "vendor": 1, "migraciones": 1})
+            self.assertEqual({h["archivo"] for h in por_defecto["hallazgos"]}, {"servicio_a/app.py"})
+            todo = escanear(parser().parse_args(["scan", str(root), "--no-exclude"]))
+            self.assertEqual((todo["archivos_analizados"], todo["archivos_excluidos"]), (4, 0))
+            salida = io.StringIO()
+            with contextlib.redirect_stdout(salida), mock.patch.object(sys, "argv", [
+                    "vulnminer", "scan", str(root), "--output", str(Path(tmp) / "r"), "--format", "json,html"]):
+                self.assertEqual(main(), 0)
+            self.assertIn("Archivos excluidos (1 migraciones, 1 pruebas, 1 vendor): 3", salida.getvalue())
+            self.assertIn("se excluyeron del análisis", (Path(tmp) / "r" / "reporte.html").read_text(encoding="utf-8"))
+
+    def test_analyze_all_analiza_un_monolito_sin_servicios(self):
+        peligroso = "def run(request):\n    return subprocess.check_output(request.args['c'], shell=True)\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "monolito"
+            (root / "app").mkdir(parents=True)
+            (root / "requirements.txt").write_text("flask\n", encoding="utf-8")
+            (root / "app" / "views.py").write_text(peligroso, encoding="utf-8")
+            with self.assertRaises(SinMicroservicios):  # por defecto la raíz no es un microservicio
+                escanear(parser().parse_args(["scan", str(root)]))
+            reporte = escanear(parser().parse_args(["scan", str(root), "--analyze-all"]))
+            self.assertEqual(reporte["microservicios"], ["(sin servicio)"])
+            self.assertEqual(reporte["archivos_analizados"], 1)
+            self.assertEqual({h["microservicio"] for h in reporte["hallazgos"]}, {"(sin servicio)"})
+
     def test_reporte_html_agrupa_por_microservicio_y_escapa_html(self):
         reporte = {"modelo": "test", "raiz": "/tmp/<proyecto>", "archivos_analizados": 1,
                    "fragmentos_analizados": 1, "hallazgos": [{

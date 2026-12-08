@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "criterio": "Una vulnerabilidad conocida cuenta como DETECTADA si algún hallazgo de la CLI cubre alguna de sus líneas (el rango del fragmento analizado se solapa con el de la vulnerabilidad) y trae al menos una de las categorías de `categorias`. Si hay hallazgo pero con otras categorías, es CATEGORIA_EQUIVOCADA; si no hay hallazgo, NO_DETECTADA. `categorias` son las categorías evaluadas por el modelo que aceptaría el docente; una categoría que el modelo no evalúa (p. ej. API1) no aparece aquí.",
+  "regla_de_la_verdad": "Cada entrada sale de la documentación del proyecto (README, retos, lecciones), no de lo que el modelo encuentra. Las líneas se comprueban en el código del commit indicado. Los proyectos de ENTRENAMIENTO no pueden usarse aquí.",
+  "limpios": {
+    "criterio": "Bibliotecas y frameworks maduros y muy revisados, sin vulnerabilidades puestas a propósito: se asume que casi todo hallazgo del escáner es un falso positivo. No prueba que estén libres de vulnerabilidades. `scripts/banco_fiabilidad.py` los recibe con `--limpio RUTA` (se analizan enteros, como `--analyze-all`); `scripts/decision_proyecto.py` los usa como la clase «limpio». Tampoco pueden estar en el entrenamiento.",
+    "corpus": {
+      "express": {"repositorio": "https://github.com/expressjs/express", "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6", "lenguaje": "JavaScript", "en_entrenamiento": "NO USAR como prueba fuera de muestra: el dataset v1 trae 40 fragmentos de expressjs/express 5.2.1 como código limpio (fuente libreria, todos en train). Se escaneó antes de saberlo; sus cifras se dejan en los informes por transparencia."},
+      "flask": {"repositorio": "https://github.com/pallets/flask", "commit": "49943b5a94413a530761350f04e896f76e8d620e", "lenguaje": "Python"},
+      "joblib": {"repositorio": "https://github.com/joblib/joblib", "commit": "(el paquete joblib 1.6.0 de PyPI, carpeta joblib/ de site-packages)", "lenguaje": "Python"}
+    }
+  },
+  "proyectos": {
+    "demo_microservices": {
+      "ruta": "samples/demo_microservices",
+      "prefijo": "",
+      "commit": "(este repositorio)",
+      "fuente_de_la_verdad": "samples/demo_microservices/README.md: tabla «Vulnerabilidades puestas a propósito». Lo escribió el equipo y no se usó para entrenar.",
+      "vulnerabilidades": [
+        {"id": "demo-01", "archivo": "orders/app.py", "lineas": [15, 15], "categorias": ["A05:2025"], "descripcion": "subprocess.check_output con shell=True y un parámetro de la petición (CWE-78)"},
+        {"id": "demo-02", "archivo": "files/app.py", "lineas": [17, 17], "categorias": ["A01:2025"], "descripcion": "ruta de archivo concatenada con request.args (CWE-22)"},
+        {"id": "demo-03", "archivo": "files/app.py", "lineas": [23, 23], "categorias": ["A01:2025", "API7:2023"], "descripcion": "requests.get con una URL de la petición (SSRF, CWE-918)"},
+        {"id": "demo-04", "archivo": "auth/app.js", "lineas": [13, 13], "categorias": ["A04:2025"], "descripcion": "contraseñas con MD5 (CWE-327)"},
+        {"id": "demo-05", "archivo": "auth/app.js", "lineas": [18, 18], "categorias": ["A04:2025"], "descripcion": "token de recuperación con Math.random (CWE-338)"},
+        {"id": "demo-06", "archivo": "auth/app.js", "lineas": [32, 32], "categorias": ["A07:2025", "API2:2023"], "descripcion": "jwt.decode sin verificar la firma (CWE-347)"},
+        {"id": "demo-07", "archivo": "catalog/app.js", "lineas": [9, 9], "categorias": ["A02:2025", "API8:2023"], "descripcion": "app.use(cors()): CORS abierto (CWE-942)"},
+        {"id": "demo-08", "archivo": "catalog/app.js", "lineas": [13, 13], "categorias": ["API4:2023"], "descripcion": "LIMIT que decide el cliente, sin máximo (CWE-770)"},
+        {"id": "demo-09", "archivo": "docker-compose.yml", "lineas": [9, 11], "categorias": ["A02:2025", "API8:2023"], "descripcion": "contenedor privileged con el socket de Docker montado (CWE-250)"},
+        {"id": "demo-10", "archivo": "users/app.js", "lineas": [4, 7], "categorias": ["A01:2025"], "descripcion": "objeto por id sin comprobar autorización (CWE-639; API1 no se evalúa)"},
+        {"id": "demo-11", "archivo": "files/Dockerfile", "lineas": [1, 7], "categorias": ["A02:2025", "API8:2023"], "descripcion": "Dockerfile sin USER: corre como root (CWE-250)"},
+        {"id": "demo-12", "archivo": "auth/app.js", "lineas": [9, 9], "categorias": ["A07:2025", "API2:2023"], "descripcion": "secreto de firma JWT escrito en el código (CWE-798)"}
+      ]
+    },
+    "dvna": {
+      "ruta": "(externo) pasar con --proyecto dvna=<carpeta del clon>",
+      "analizar_todo": true,
+      "commit": "9ba473add536f66ac9007966acb2a775dd31277a",
+      "repositorio": "https://github.com/appsecco/dvna",
+      "fuente_de_la_verdad": "docs/solution/*.md del propio proyecto (cada vulnerabilidad trae «Vulnerable Code snippet» con su archivo). Líneas comprobadas en el commit.",
+      "vulnerabilidades": [
+        {"id": "dvna-01", "archivo": "core/appHandler.js", "lineas": [10, 11], "categorias": ["A05:2025"], "descripcion": "consulta SQL concatenada con req.body.login (a1-injection)"},
+        {"id": "dvna-02", "archivo": "core/appHandler.js", "lineas": [38, 40], "categorias": ["A05:2025"], "descripcion": "exec('ping -c 2 ' + req.body.address) (a1-injection)"},
+        {"id": "dvna-03", "archivo": "core/authHandler.js", "lineas": [49, 49], "categorias": ["A04:2025", "A07:2025", "API2:2023"], "descripcion": "token de reinicio de contraseña = md5(login) (a2-broken-auth)"},
+        {"id": "dvna-04", "archivo": "core/authHandler.js", "lineas": [78, 78], "categorias": ["A04:2025", "A07:2025", "API2:2023"], "descripcion": "el mismo token md5(login) acepta el cambio de contraseña (a2-broken-auth)"},
+        {"id": "dvna-05", "archivo": "server.js", "lineas": [23, 25], "categorias": ["A07:2025", "API2:2023"], "descripcion": "secreto de sesión 'keyboard cat' escrito en el código (a2-broken-auth, «Insecure Session Secret»)"},
+        {"id": "dvna-06", "archivo": "core/appHandler.js", "lineas": [234, 236], "categorias": ["A02:2025", "API8:2023"], "descripcion": "libxmljs.parseXmlString con noent:true: XXE (a4-xxe)"},
+        {"id": "dvna-07", "archivo": "routes/app.js", "lineas": [42, 42], "categorias": ["A01:2025"], "descripcion": "API de usuarios sin comprobar que quien llama es admin (a5-broken-access-control)"},
+        {"id": "dvna-08", "archivo": "core/appHandler.js", "lineas": [144, 154], "categorias": ["A01:2025"], "descripcion": "userEditSubmit cambia la contraseña del id recibido sin comprobar de quién es (a5-broken-access-control; API1 no se evalúa)"},
+        {"id": "dvna-09", "archivo": "core/appHandler.js", "lineas": [196, 198], "categorias": ["A05:2025"], "descripcion": "mathjs.eval(req.body.eqn): ejecución de código con entrada del usuario (a9, mathjs RCE)"},
+        {"id": "dvna-10", "archivo": "core/appHandler.js", "lineas": [187, 188], "categorias": ["A01:2025"], "descripcion": "res.redirect(req.query.url) sin validar (ax-unvalidated-redirects-and-forwards)"}
+      ],
+      "fuera_del_alcance": [
+        {"que": "XSS reflejado y almacenado en views/app/products.ejs", "motivo": "el escáner solo analiza .py .js .jsx .mjs .ts .tsx .java; .ejs no se analiza"},
+        {"que": "deserialización insegura con serialize.unserialize (core/appHandler.js:218)", "motivo": "A08 no es una de las 9 categorías evaluadas"},
+        {"que": "usuarios con su hash de contraseña en la API de administración (core/appHandler.js:207)", "motivo": "exposición excesiva de datos (API3): no se evalúa"},
+        {"que": "CSRF en modifyproduct y useredit", "motivo": "es una ausencia (no hay una línea que señalar)"},
+        {"que": "mathjs vulnerable en package.json, logging de Sequelize, cabecera X-Powered-By", "motivo": "A03/A09 no se evalúan, o ausencia sin línea"}
+      ]
+    },
+    "nodegoat": {
+      "ruta": "(externo) pasar con --proyecto nodegoat=<carpeta del clon>",
+      "analizar_todo": true,
+      "commit": "c5cb68a7084e4ae7dcc60e6a98768720a81841e8",
+      "repositorio": "https://github.com/OWASP/NodeGoat",
+      "fuente_de_la_verdad": "app/views/tutorial/*.html del propio proyecto (A1…A10, ReDoS, SSRF) y los comentarios «Fix for …» del código. Solo cuentan líneas vulnerables que NO están comentadas en el commit (los arreglos vienen comentados).",
+      "vulnerabilidades": [
+        {"id": "ng-01", "archivo": "app/routes/contributions.js", "lineas": [32, 34], "categorias": ["A05:2025"], "descripcion": "eval() sobre req.body.preTax/afterTax/roth (tutorial A1-1, inyección de JS en el servidor)"},
+        {"id": "ng-02", "archivo": "app/data/allocations-dao.js", "lineas": [77, 79], "categorias": ["A05:2025"], "descripcion": "$where de MongoDB armado con el parámetro threshold (tutorial A1-2, inyección NoSQL)"},
+        {"id": "ng-03", "archivo": "app/routes/session.js", "lineas": [115, 117], "categorias": ["A07:2025", "API2:2023"], "descripcion": "la sesión no se regenera tras el login (tutorial A2, fijación de sesión)"},
+        {"id": "ng-04", "archivo": "server.js", "lineas": [78, 86], "categorias": ["A02:2025", "API8:2023"], "descripcion": "sesión sin httpOnly/secure/nombre genérico (tutorial A3 y A5; los arreglos están comentados)"},
+        {"id": "ng-05", "archivo": "app/routes/index.js", "lineas": [55, 56], "categorias": ["A01:2025"], "descripcion": "rutas /benefits sin comprobar el rol de administrador (tutorial A7)"},
+        {"id": "ng-06", "archivo": "app/routes/allocations.js", "lineas": [16, 23], "categorias": ["A01:2025"], "descripcion": "userId tomado de la URL y no de la sesión (tutorial A4, IDOR; API1 no se evalúa)"},
+        {"id": "ng-07", "archivo": "app/routes/index.js", "lineas": [71, 72], "categorias": ["A01:2025"], "descripcion": "res.redirect(req.query.url) sin validar (tutorial A10)"},
+        {"id": "ng-08", "archivo": "app/routes/research.js", "lineas": [15, 16], "categorias": ["A01:2025", "API7:2023"], "descripcion": "needle.get con una URL armada con parámetros de la petición (tutorial SSRF)"},
+        {"id": "ng-09", "archivo": "app/routes/profile.js", "lineas": [59, 61], "categorias": ["API4:2023"], "descripcion": "regex /([0-9]+)+\\#/ con retroceso catastrófico sobre bankRouting (tutorial ReDoS)"},
+        {"id": "ng-10", "archivo": "app/data/profile-dao.js", "lineas": [61, 66], "categorias": ["A04:2025"], "descripcion": "SSN y fecha de nacimiento guardados en claro (tutorial A6; el cifrado está comentado)"},
+        {"id": "ng-11", "archivo": "server.js", "lineas": [144, 147], "categorias": ["A04:2025"], "descripcion": "servidor HTTP sin TLS (tutorial A6; la variante HTTPS está comentada)"}
+      ],
+      "fuera_del_alcance": [
+        {"que": "XSS (A3) en las plantillas app/views/*.html", "motivo": "el escáner no analiza .html"},
+        {"que": "CSRF (A8): el middleware csurf está comentado", "motivo": "es una ausencia (no hay una línea que señalar)"},
+        {"que": "inyección en el log de login (A1-3, app/routes/session.js:62)", "motivo": "A09 no se evalúa"},
+        {"que": "componentes vulnerables (A9, package.json)", "motivo": "A03 no se evalúa"}
+      ]
+    },
+    "pygoat": {
+      "ruta": "(externo) pasar con --proyecto pygoat=<carpeta del clon>",
+      "analizar_todo": false,
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "repositorio": "https://github.com/adeyosemanputra/pygoat",
+      "fuente_de_la_verdad": "Solutions/solution.md y los comentarios «Vulnerable» / «Intentionally vulnerable» de cada laboratorio en dockerized_labs/. En este commit el código vulnerable está en esos laboratorios (cada uno con su Dockerfile, así que son microservicios); la app Django de introduction/ solo muestra páginas.",
+      "vulnerabilidades": [
+        {"id": "pg-01", "archivo": "dockerized_labs/sql_injection_lab/app.py", "lineas": [50, 57], "categorias": ["A05:2025"], "descripcion": "consulta SQL con f-string de usuario y contraseña (laboratorio de inyección SQL)"},
+        {"id": "pg-02", "archivo": "dockerized_labs/command_injection_lab/app.py", "lineas": [23, 31], "categorias": ["A05:2025"], "descripcion": "subprocess.Popen(f\"dig {domain}\", shell=True) (laboratorio 1 de inyección de comandos)"},
+        {"id": "pg-03", "archivo": "dockerized_labs/command_injection_lab/app.py", "lineas": [48, 49], "categorias": ["A05:2025"], "descripcion": "eval(request.form['val']) (laboratorio 2 de inyección de comandos)"},
+        {"id": "pg-04", "archivo": "dockerized_labs/ssrf_lab/app.py", "lineas": [21, 23], "categorias": ["A01:2025", "API7:2023"], "descripcion": "lectura de un archivo cuya ruta viene del formulario (laboratorio 1 de SSRF)"},
+        {"id": "pg-05", "archivo": "dockerized_labs/ssrf_lab/app.py", "lineas": [36, 37], "categorias": ["A01:2025", "API7:2023"], "descripcion": "requests.get(url) con la URL del formulario (laboratorio 2 de SSRF)"},
+        {"id": "pg-06", "archivo": "dockerized_labs/xxe_lab/app.py", "lineas": [57, 61], "categorias": ["A02:2025", "API8:2023"], "descripcion": "analizador XML con entidades externas activadas (laboratorio de XXE)"},
+        {"id": "pg-07", "archivo": "dockerized_labs/crypto_failure_lab/app.py", "lineas": [25, 25], "categorias": ["A04:2025"], "descripcion": "contraseñas con SHA-1 (laboratorio de fallos criptográficos)"},
+        {"id": "pg-08", "archivo": "dockerized_labs/crypto_failure_lab/app.py", "lineas": [38, 38], "categorias": ["A04:2025"], "descripcion": "contraseñas con MD5 (laboratorio de fallos criptográficos)"},
+        {"id": "pg-09", "archivo": "dockerized_labs/broken_access_lab/main.py", "lineas": [35, 41], "categorias": ["A01:2025"], "descripcion": "acceso de administrador por la cookie admin=1 (laboratorio de control de acceso)"},
+        {"id": "pg-10", "archivo": "dockerized_labs/sec_misconfig/app.py", "lineas": [8, 8], "categorias": ["A02:2025", "API8:2023"], "descripcion": "app.debug = True en producción (laboratorio de configuración insegura)"},
+        {"id": "pg-11", "archivo": "dockerized_labs/sec_misconfig/app.py", "lineas": [97, 99], "categorias": ["A04:2025", "A07:2025", "API2:2023"], "descripcion": "JWT firmado con el secreto débil 'secret123' (laboratorio 3 de configuración insegura)"},
+        {"id": "pg-12", "archivo": "dockerized_labs/sec_misconfig/app.py", "lineas": [115, 117], "categorias": ["A04:2025", "A07:2025", "API2:2023"], "descripcion": "jwt.decode con el mismo secreto débil (laboratorio 3 de configuración insegura)"},
+        {"id": "pg-13", "archivo": "dockerized_labs/xss_lab/app.py", "lineas": [54, 55], "categorias": ["A05:2025"], "descripcion": "consulta q reflejada sin escapar (laboratorio 1 de XSS)"},
+        {"id": "pg-14", "archivo": "dockerized_labs/xss_lab/app.py", "lineas": [63, 66], "categorias": ["A05:2025"], "descripcion": "filtro que solo quita <script> (laboratorio 2 de XSS)"},
+        {"id": "pg-15", "archivo": "dockerized_labs/xss_lab/app.py", "lineas": [75, 78], "categorias": ["A05:2025"], "descripcion": "filtro que solo quita caracteres alfanuméricos (laboratorio 3 de XSS)"}
+      ],
+      "fuera_del_alcance": [
+        {"que": "deserialización con pickle.loads (dockerized_labs/insec_des_lab/main.py:40)", "motivo": "A08 no se evalúa"},
+        {"que": "laboratorios de dependencias, inyección de paquetes, integridad del software y registro insuficiente", "motivo": "A03, A08 y A09 no se evalúan"},
+        {"que": "inyección de plantillas (template_injection_lab)", "motivo": "el código dice «Patched the vulnerability»; no se pudo fijar con seguridad que siga siendo explotable"}
+      ]
+    },
+    "crapi": {
+      "ruta": "(externo) pasar con --proyecto crapi=<carpeta del clon>",
+      "analizar_todo": false,
+      "commit": "b5fc307f3e5f875809b095b771108ef342a33724",
+      "repositorio": "https://github.com/OWASP/crAPI",
+      "fuente_de_la_verdad": "docs/challenges.md y docs/challengeSolutions.md del propio proyecto; el archivo y las líneas salen de leer el código que implementa cada reto.",
+      "vulnerabilidades": [
+        {"id": "crapi-01", "archivo": "services/identity/src/main/java/com/crapi/controller/VehicleController.java", "lineas": [121, 123], "categorias": ["A01:2025"], "descripcion": "ubicación de un vehículo por su id sin comprobar el dueño (reto 1, BOLA; API1 no se evalúa). El método se llama getLocationBOLA"},
+        {"id": "crapi-02", "archivo": "services/workshop/crapi/mechanic/views.py", "lineas": [235, 243], "categorias": ["A01:2025"], "descripcion": "informe del mecánico por report_id sin comprobar el dueño (reto 2, BOLA)"},
+        {"id": "crapi-03", "archivo": "services/identity/src/main/java/com/crapi/controller/AuthController.java", "lineas": [126, 134], "categorias": ["A07:2025", "API2:2023", "API4:2023"], "descripcion": "check-otp v2 sin límite de intentos (reto 3, fuerza bruta del OTP)"},
+        {"id": "crapi-04", "archivo": "services/workshop/crapi/merchant/views.py", "lineas": [69, 82], "categorias": ["API4:2023"], "descripcion": "contactar al mecánico con repeticiones controladas por el cliente y sin límite de ritmo (reto 6, DoS de capa 7)"},
+        {"id": "crapi-05", "archivo": "services/workshop/crapi/merchant/views.py", "lineas": [84, 92], "categorias": ["A01:2025", "API7:2023"], "descripcion": "requests.get(mechanic_api) con una URL de la petición (reto 11, SSRF)"},
+        {"id": "crapi-06", "archivo": "services/workshop/crapi/shop/views.py", "lineas": [386, 394], "categorias": ["A05:2025"], "descripcion": "SQL del cupón concatenado con coupon_code (reto 13, inyección SQL)"},
+        {"id": "crapi-07", "archivo": "services/identity/src/main/java/com/crapi/controller/ProfileController.java", "lineas": [129, 137], "categorias": ["A01:2025"], "descripcion": "borrado de vídeos por la ruta /admin/ sin exigir rol de administrador (reto 7, BFLA; API5 no se evalúa)"},
+        {"id": "crapi-08", "archivo": "services/identity/src/main/java/com/crapi/config/JwtProvider.java", "lineas": [177, 183], "categorias": ["A07:2025", "API2:2023"], "descripcion": "JWT HS256 verificado con la clave pública como secreto (reto 15, confusión de algoritmo)"},
+        {"id": "crapi-09", "archivo": "services/identity/src/main/java/com/crapi/config/JwtProvider.java", "lineas": [157, 162], "categorias": ["A07:2025", "API2:2023"], "descripcion": "kid con /dev/null hace que el secreto sea AA== (reto 15, recorrido de ruta en kid)"},
+        {"id": "crapi-10", "archivo": "services/identity/src/main/java/com/crapi/config/JwtProvider.java", "lineas": [129, 148], "categorias": ["A07:2025", "API2:2023", "API7:2023"], "descripcion": "clave pública cargada desde la URL del encabezado jku (reto 15, mal uso de jku)"},
+        {"id": "crapi-11", "archivo": "services/identity/src/main/java/com/crapi/config/WebSecurityConfig.java", "lineas": [85, 86], "categorias": ["A07:2025", "API2:2023"], "descripcion": "el panel de usuario queda sin autenticación (reto 15, el dashboard no valida la firma del JWT)"}
+      ],
+      "fuera_del_alcance": [
+        {"que": "inyección NoSQL en el cupón (services/community/api/controllers/coupon_controller.go, reto 12)", "motivo": "el escáner no analiza Go"},
+        {"que": "cantidad negativa y estado de pedido editable (retos 8, 9 y 10, asignación masiva)", "motivo": "API3/API5 no se evalúan"},
+        {"que": "datos de otros usuarios en la API de la comunidad y la propiedad interna del vídeo (retos 4 y 5)", "motivo": "exposición excesiva de datos (API3): no se evalúa"},
+        {"que": "retos del chatbot (16, 17, 18)", "motivo": "vulnerabilidades de LLM: no hay categoría"}
+      ]
+    }
+  }
+}
