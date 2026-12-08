@@ -1,0 +1,62 @@
+x-restricciones: &restricciones
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 100
+  mem_limit: 256m
+  cpus: 1.0
+  tmpfs: ["/tmp:size=16m,noexec,nosuid"]
+
+x-node: &node
+  <<: *restricciones
+  build:
+    context: .
+    dockerfile: Dockerfile.node
+  environment:
+    JWT_SECRET: ${JWT_SECRET:?Define JWT_SECRET en servicios/.env}
+
+x-python: &python
+  <<: *restricciones
+  build:
+    context: .
+    dockerfile: Dockerfile.python
+
+services:
+  auth:
+    <<: *node
+    command: ["node", "auth/app.js"]
+    ports: ["127.0.0.1:3001:3001"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3001/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  users:
+    <<: *node
+    command: ["node", "users/app.js"]
+    ports: ["127.0.0.1:3000:3000"]
+  catalog:
+    <<: *node
+    command: ["node", "catalog/app.js"]
+    ports: ["127.0.0.1:3002:3002"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3002/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  orders:
+    <<: *python
+    command: ["python", "-m", "orders.app"]
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Define JWT_SECRET en servicios/.env}
+      CATALOG_URL: http://catalog:3002
+    ports: ["127.0.0.1:5000:5000"]
+    depends_on:
+      catalog:
+        condition: service_healthy
+  files:
+    <<: *python
+    command: ["python", "-m", "files.app"]
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Define JWT_SECRET en servicios/.env}
+    ports: ["127.0.0.1:5001:5001"]
