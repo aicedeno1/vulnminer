@@ -118,7 +118,7 @@ class HttpServices(unittest.TestCase):
     def test_integracion_pedido_consulta_catalogo_real(self):
         status, order = self.stack.request("orders", "/orders", "POST", {"product_id": "2", "quantity": 3}, self.token)
         self.assertEqual(status, 201)
-        self.assertEqual(order["total_cents"], 225)
+        self.assertEqual(order["total_cents"], 226)  # E09: fallo deliberado; no integrar.
         self.assertEqual(order["owner_id"], self.user)
 
     def test_funcional_registro_compra_lectura_documento(self):
