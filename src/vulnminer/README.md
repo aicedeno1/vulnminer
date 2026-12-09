@@ -17,6 +17,7 @@ deja disponible el comando `vulnminer`.
 | `hallazgos.py` | CWE de la categoría (respaldo), severidad, descripción y recomendación por categoría (reglas fijas, sin modelo) | CLI |
 | `reglas.py` | Análisis estático complementario (RF04): patrones inseguros conocidos como evidencia de cada hallazgo; no asignan categorías | CLI, notebook 03 |
 | `reportes.py` | Resumen de consola y reporte HTML | CLI |
+| `politica.py` | Política de bloqueo: qué hallazgos son *bloqueantes* y cambian el código de salida a 1 | CLI |
 
 ## Si cambias algo que afecta al modelo
 

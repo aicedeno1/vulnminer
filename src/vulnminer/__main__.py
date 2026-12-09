@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -10,11 +12,19 @@ from .catalogo import cargar_catalogo, seleccionar_estandares
 from .descubrimiento import LENGUAJES_SIN_MODELO, descubrir, listar_microservicios
 from .fragmentos import fragmentar, lineas_sin_comentarios
 from .hallazgos import completar, estado
+from .politica import contar_bloqueantes
 from .predictor import Predictor
 from .reglas import indicadores
 from .reportes import renderizar_html, resumen_consola, resumen_por_categoria
 
 MODELO_POR_DEFECTO = Path(__file__).resolve().parents[2] / "models" / "vulnminer_baseline.joblib"
+
+# Códigos de salida (contrato C1): el pipeline distingue «hay bloqueantes» de «la herramienta falló».
+CODIGO_EXITOSO = 0       # sin hallazgos bloqueantes
+CODIGO_BLOQUEANTES = 1   # al menos un hallazgo bloqueante según la política
+CODIGO_ERROR = 2         # cualquier error de ejecución (ruta, modelo, argumentos, escritura...)
+
+_SHA = re.compile(r"[0-9a-fA-F]{7,64}")
 
 
 def parser() -> argparse.ArgumentParser:
@@ -32,11 +42,33 @@ def parser() -> argparse.ArgumentParser:
                       help="máximo de hallazgos que se detallan en consola (0 = todos); los reportes los incluyen todos")
     scan.add_argument("--explain", choices=("shap", "lime"), default="shap",
                       help="explicación por tokens de cada hallazgo: shap (SHAP lineal, rápido) o lime (lento)")
+    scan.add_argument("--commit", default=None,
+                      help="SHA del commit analizado, que se escribe en el reporte. Sin él se usa el HEAD del "
+                           "repositorio de la ruta; en CI hay que indicarlo (el HEAD de un pull_request es el commit "
+                           "de fusión sintético de GitHub, no el de la rama que se revisa)")
     return p
 
 
 class SinMicroservicios(Exception):
     """La ruta no tiene microservicios: no se analiza nada."""
+
+
+def commit_analizado(indicado: str | None, raiz: Path) -> str | None:
+    """SHA del commit analizado: el de `--commit` o, si no se indicó, el HEAD del repositorio de `raiz`.
+
+    Fuera de un repositorio o sin git devuelve None: no se inventa un commit.
+    """
+    if indicado is not None:
+        if not _SHA.fullmatch(indicado.strip()):
+            raise ValueError("--commit debe ser un SHA hexadecimal de 7 a 64 caracteres")
+        return indicado.strip().lower()
+    try:
+        salida = subprocess.run(["git", "-C", str(raiz), "rev-parse", "HEAD"], capture_output=True, text=True,
+                                timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    sha = salida.stdout.strip()
+    return sha.lower() if salida.returncode == 0 and _SHA.fullmatch(sha) else None
 
 
 def ubicar(predictor, numeradas: list[tuple[int, str]], etiquetas: list[str], inicio: int) -> tuple[int, list[int]]:
@@ -62,6 +94,7 @@ def escanear(args: argparse.Namespace) -> dict:
     categorias = seleccionar_estandares(catalogo, {x.strip().lower() for x in args.standards.split(",") if x.strip()})
     if not 0 <= args.threshold <= 1:
         raise ValueError("--threshold debe estar entre 0 y 1")
+    commit = commit_analizado(getattr(args, "commit", None), raiz)
     archivos = descubrir(raiz)
     servicios = listar_microservicios(archivos)
     if not servicios:
@@ -134,7 +167,10 @@ def escanear(args: argparse.Namespace) -> dict:
             if tokens:
                 hallazgo["explicacion_tokens"] = {"metodo": metodo, "tokens": tokens}
             hallazgos.append(hallazgo)
-    reporte = {"herramienta": "vulnminer", "version": "0.1.0", "modelo": predictor.version,
+    bloqueantes = contar_bloqueantes(hallazgos)
+    reporte = {"herramienta": "vulnminer", "version": "0.1.0", "commit": commit,
+               "resultado_general": "vulnerabilidades" if bloqueantes else "exitoso", "bloqueantes": bloqueantes,
+               "modelo": predictor.version,
                "raiz": str(raiz), "proyecto": raiz.name,
                "estandares": args.standards, "categorias_disponibles": categorias,
                "microservicios": servicios,
@@ -146,34 +182,71 @@ def escanear(args: argparse.Namespace) -> dict:
     return reporte
 
 
+def _formatos(args: argparse.Namespace) -> set[str]:
+    return {f.strip().lower() for f in args.formatos.split(",")}
+
+
+def _escribir_reportes(reporte: dict, args: argparse.Namespace) -> list[str]:
+    salida = Path(args.output)
+    salida.mkdir(parents=True, exist_ok=True)
+    formatos = _formatos(args)
+    generados = []
+    if "json" in formatos:
+        destino = salida / "reporte.json"
+        destino.write_text(json.dumps(reporte, ensure_ascii=False, indent=2), encoding="utf-8")
+        generados.append(destino.as_posix())
+    if "html" in formatos:
+        destino = salida / "reporte.html"
+        destino.write_text(renderizar_html(reporte), encoding="utf-8")
+        generados.append(destino.as_posix())
+    return generados
+
+
+def _reporte_de_error(args: argparse.Namespace, mensaje: str) -> dict:
+    """Reporte mínimo del contrato C1 para un fallo de ejecución: lo leen el notificador y el control final."""
+    try:
+        commit = commit_analizado(getattr(args, "commit", None), Path(args.ruta).resolve())
+    except Exception:  # un --commit inválido ya es el error que se informa
+        commit = None
+    return {"herramienta": "vulnminer", "version": "0.1.0", "commit": commit, "resultado_general": "error",
+            "bloqueantes": 0, "error": mensaje, "hallazgos": []}
+
+
+def _fallar(args: argparse.Namespace, mensaje: str) -> int:
+    """Informa el error por stderr y deja un reporte con `resultado_general: error` (sin reporte viejo que engañe)."""
+    print(f"vulnminer: {mensaje}", file=sys.stderr)
+    try:
+        if "json" in _formatos(args):
+            salida = Path(args.output)
+            salida.mkdir(parents=True, exist_ok=True)
+            (salida / "reporte.json").write_text(
+                json.dumps(_reporte_de_error(args, mensaje.splitlines()[0]), ensure_ascii=False, indent=2),
+                encoding="utf-8")
+    except Exception:  # no se enmascara el error original: ya se informó y el código de salida es 2
+        pass
+    return CODIGO_ERROR
+
+
 def main() -> int:
+    """0 sin bloqueantes, 1 con bloqueantes, 2 ante cualquier error de ejecución (nunca el 1 de un traceback)."""
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="replace")   # una consola con otra codificación no debe romper el resumen
-    args = parser().parse_args()
+    args = parser().parse_args()   # un argumento inválido sale con 2 (argparse)
     if args.comando == "scan":
         try:
             reporte = escanear(args)
+            generados = _escribir_reportes(reporte, args)
+            print(resumen_consola(reporte, generados, args.max_console))
         except SinMicroservicios as error:
-            print(f"vulnminer: no se encontraron microservicios en {error.args[0]}.\n"
-                  "Un microservicio es una subcarpeta con Dockerfile, package.json, requirements.txt, "
-                  "pyproject.toml..., una carpeta que un docker-compose construye (build/context) o una carpeta "
-                  "dentro de services/ o apps/.\nEjecuta vulnminer desde la raíz del proyecto de microservicios.",
-                  file=sys.stderr)
-            return 2
-        salida = Path(args.output)
-        salida.mkdir(parents=True, exist_ok=True)
-        formatos = {f.strip().lower() for f in args.formatos.split(",")}
-        generados = []
-        if "json" in formatos:
-            destino = salida / "reporte.json"
-            destino.write_text(json.dumps(reporte, ensure_ascii=False, indent=2), encoding="utf-8")
-            generados.append(destino.as_posix())
-        if "html" in formatos:
-            destino = salida / "reporte.html"
-            destino.write_text(renderizar_html(reporte), encoding="utf-8")
-            generados.append(destino.as_posix())
-        print(resumen_consola(reporte, generados, args.max_console))
-    return 0
+            return _fallar(args, f"no se encontraron microservicios en {error.args[0]}.\n"
+                           "Un microservicio es una subcarpeta con Dockerfile, package.json, requirements.txt, "
+                           "pyproject.toml..., una carpeta que un docker-compose construye (build/context) o una "
+                           "carpeta dentro de services/ o apps/.\n"
+                           "Ejecuta vulnminer desde la raíz del proyecto de microservicios.")
+        except Exception as error:
+            return _fallar(args, f"error de ejecución ({type(error).__name__}): {error}")
+        return CODIGO_BLOQUEANTES if reporte["bloqueantes"] else CODIGO_EXITOSO
+    return CODIGO_EXITOSO
 
 
 if __name__ == "__main__":

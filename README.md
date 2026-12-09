@@ -32,6 +32,16 @@ carpeta dentro de `services/`, `apps/`... Los Dockerfile y docker-compose de la 
 pertenece a ningún microservicio (scripts, pruebas, este mismo repositorio) solo se cuenta; si no hay ningún
 microservicio, la CLI no analiza nada y termina con código 2.
 
+**Códigos de salida** (contrato con el pipeline): `0` sin hallazgos bloqueantes, `1` con al menos uno y `2` ante
+cualquier error de ejecución (ruta o modelo inválidos, argumentos, escritura). Un error nunca sale con el `1` de un
+traceback, para que el pipeline no lo lea como «vulnerabilidades». Es *bloqueante* un hallazgo de severidad alta y
+estado `potencial (requiere verificación)`; los de severidad media y los pendientes de revisión se listan como
+advertencia (`src/vulnminer/politica.py`). El `reporte.json` trae además `commit`, `resultado_general`
+(`exitoso`, `vulnerabilidades` o `error`) y `bloqueantes`. El commit es el de `--commit <sha>` o, si no se indica, el
+`HEAD` del repositorio de la ruta (en CI hay que indicarlo: el `HEAD` de un `pull_request` es un commit de fusión
+sintético). Si la ejecución falla, escribe un `reporte.json` con `resultado_general: error` en lugar de dejar el de una
+ejecución anterior.
+
 Cada hallazgo indica el fragmento analizado (`linea_inicio`-`linea_fin`, y su código en `fragmento`) y la `linea` que
 más pesó en la predicción: la que, al quitarla del fragmento, más baja la puntuación del modelo (oclusión, sin reglas).
 `lineas_relevantes` son las que pesaron al menos la mitad que ella. Es la línea en la que se apoya el modelo, que
