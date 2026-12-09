@@ -42,6 +42,21 @@ advertencia (`src/vulnminer/politica.py`). El `reporte.json` trae además `commi
 sintético). Si la ejecución falla, escribe un `reporte.json` con `resultado_general: error` en lugar de dejar el de una
 ejecución anterior.
 
+**Modo PR:** con `--changed-files cambios.txt` solo se analizan los archivos de esa lista (la salida de
+`git diff --name-only <base>...HEAD`, una ruta por línea), pero los microservicios se descubren en todo el proyecto,
+así que cada archivo modificado se atribuye a su servicio. Lo que el PR no tocó no se analiza ni bloquea:
+
+```bash
+git -c core.quotePath=false diff --name-only origin/dev...HEAD > cambios.txt
+vulnminer scan servicios --changed-files cambios.txt --commit "$SHA" --format json,html --output reportes
+```
+
+Las rutas se buscan desde el directorio actual (la raíz del repositorio, donde corre `git diff`) y, si no están ahí,
+desde la ruta escaneada. Un archivo borrado en el PR, de otra carpeta o de un tipo que no se analiza no se lee y se
+cuenta en `archivos_modificados_ignorados`; una ruta con `..` nunca saca la lectura de la ruta escaneada. El reporte
+añade `modo` (`cambios` o `completo`), `archivos_modificados` y `microservicios_modificados`. La lista puede estar en
+UTF-8 o en UTF-16 (el `>` de PowerShell 5). Una lista vacía no es un error: no hay nada que analizar y sale con 0.
+
 Cada hallazgo indica el fragmento analizado (`linea_inicio`-`linea_fin`, y su código en `fragmento`) y la `linea` que
 más pesó en la predicción: la que, al quitarla del fragmento, más baja la puntuación del modelo (oclusión, sin reglas).
 `lineas_relevantes` son las que pesaron al menos la mitad que ella. Es la línea en la que se apoya el modelo, que

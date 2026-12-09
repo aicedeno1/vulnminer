@@ -197,6 +197,10 @@ def resumen_consola(reporte: dict, generados=(), max_hallazgos: int = 20) -> str
               f"Proyecto: {reporte.get('proyecto') or Path(str(reporte.get('raiz', '.'))).name or '.'}", "",
               f"Microservicios identificados: {len(servicios) if servicios is not None else '?'}",
               f"Archivos analizados: {reporte.get('archivos_analizados', 0)}"]
+    if reporte.get("modo") == "cambios":   # modo PR: lo que no se analizó es lo que el PR no tocó o no es analizable
+        lineas.append(f"Modo PR: {reporte.get('archivos_modificados', 0)} archivo(s) en la lista de cambios, "
+                      f"{reporte.get('archivos_modificados_ignorados', 0)} sin analizar (borrados, fuera de la ruta "
+                      "o de un tipo que no se analiza)")
     if reporte.get("archivos_sin_modelo"):
         lineas.append(f"Archivos sin cobertura del modelo ({_SIN_MODELO}): {reporte['archivos_sin_modelo']}")
     if reporte.get("archivos_fuera_de_microservicios"):

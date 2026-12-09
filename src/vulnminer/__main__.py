@@ -8,8 +8,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+from .cambios import leer_lista, seleccionar
 from .catalogo import cargar_catalogo, seleccionar_estandares
-from .descubrimiento import LENGUAJES_SIN_MODELO, descubrir, listar_microservicios
+from .descubrimiento import LENGUAJES_SIN_MODELO, RAIZ_SERVICIO, descubrir, listar_microservicios
 from .fragmentos import fragmentar, lineas_sin_comentarios
 from .hallazgos import completar, estado
 from .politica import contar_bloqueantes
@@ -42,6 +43,10 @@ def parser() -> argparse.ArgumentParser:
                       help="máximo de hallazgos que se detallan en consola (0 = todos); los reportes los incluyen todos")
     scan.add_argument("--explain", choices=("shap", "lime"), default="shap",
                       help="explicación por tokens de cada hallazgo: shap (SHAP lineal, rápido) o lime (lento)")
+    scan.add_argument("--changed-files", type=Path, default=None, metavar="ARCHIVO",
+                      help="modo PR: analiza solo los archivos de esta lista (salida de `git diff --name-only "
+                           "<base>...HEAD`, una ruta por línea, relativas al directorio actual o a la ruta "
+                           "escaneada). Los microservicios se descubren en todo el proyecto")
     scan.add_argument("--commit", default=None,
                       help="SHA del commit analizado, que se escribe en el reporte. Sin él se usa el HEAD del "
                            "repositorio de la ruta; en CI hay que indicarlo (el HEAD de un pull_request es el commit "
@@ -99,6 +104,10 @@ def escanear(args: argparse.Namespace) -> dict:
     servicios = listar_microservicios(archivos)
     if not servicios:
         raise SinMicroservicios(raiz)
+    listados = None   # modo PR: solo se analiza lo que cambió, pero `servicios` ya sale de todo el proyecto
+    if getattr(args, "changed_files", None) is not None:
+        listados = leer_lista(args.changed_files)
+        archivos = seleccionar(archivos, listados, raiz)
     predictor = Predictor(args.model, args.threshold)
     permitidas = {item["id"] for item in categorias}
     metodo = "lime" if getattr(args, "explain", "shap") == "lime" else "shap-lineal"
@@ -179,6 +188,11 @@ def escanear(args: argparse.Namespace) -> dict:
                "fragmentos_analizados": fragmentos_analizados,
                "hallazgos": hallazgos}
     reporte["resumen_por_categoria"] = resumen_por_categoria(reporte)
+    reporte["modo"] = "completo" if listados is None else "cambios"
+    if listados is not None:
+        reporte["archivos_modificados"] = len(listados)
+        reporte["archivos_modificados_ignorados"] = len(listados) - len(archivos)
+        reporte["microservicios_modificados"] = sorted({a["microservicio"] for a in de_servicios} - {RAIZ_SERVICIO})
     return reporte
 
 
