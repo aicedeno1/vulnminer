@@ -2,6 +2,7 @@
 import contextlib
 import copy
 import io
+from http.client import HTTPException, IncompleteRead
 import json
 from pathlib import Path
 import sys
@@ -22,6 +23,40 @@ def report():
 
 
 class Telegram(unittest.TestCase):
+    def test_reporte_ausente_no_envia_y_explica_la_ausencia(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = io.StringIO()
+            with patch.object(telegram, "send_message") as send, contextlib.redirect_stderr(output):
+                self.assertEqual(telegram.main(["--reporte", str(Path(directory) / "ausente.json")], {}), 2)
+                send.assert_not_called()
+            self.assertIn("análisis sin resultado disponible", output.getvalue())
+
+    def test_dry_run_en_consola_cp1252(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "reporte.json"
+            value = report()
+            value["hallazgos"][0]["archivo"] = "📁/app.py"
+            path.write_text(json.dumps(value), encoding="utf-8")
+            raw = io.BytesIO()
+            stream = io.TextIOWrapper(raw, encoding="cp1252", errors="strict")
+            with contextlib.redirect_stdout(stream), patch.object(telegram, "send_message") as send:
+                self.assertEqual(telegram.main(["--reporte", str(path), "--dry-run"], {}), 0)
+                send.assert_not_called()
+            stream.flush()
+            self.assertIn("Estado: vulnerabilidades", raw.getvalue().decode("cp1252"))
+            stream.detach()
+
+    def test_error_de_protocolo_en_apertura_y_lectura_no_filtra_detalles(self):
+        for phase in ("open", "read"):
+            opener = Mock()
+            if phase == "open":
+                opener.open.side_effect = HTTPException("TOKEN_PRIVADO")
+            else:
+                opener.open.return_value.__enter__.return_value.read.side_effect = IncompleteRead(b"TOKEN_PRIVADO")
+            with self.subTest(phase=phase), self.assertRaises(telegram.NotificationError) as error:
+                telegram.send_message("mensaje", "123:token_Prueba", "-456", opener)
+            self.assertNotIn("TOKEN_PRIVADO", str(error.exception))
+
     def setUp(self):
         self.env = {"GITHUB_REPOSITORY": "equipo/repo", "GITHUB_ACTOR": "stefany", "GITHUB_RUN_ID": "456",
                     "GITHUB_HEAD_REF": "feature/st-f4", "GITHUB_BASE_REF": "dev", "GITHUB_SHA": "a" * 40}
