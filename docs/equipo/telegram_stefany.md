@@ -52,6 +52,7 @@ Después de esos pasos, el paso de envío tendrá esta configuración dentro del
 
 ```yaml
 - name: Notificar resultado a Telegram
+  if: always()
   continue-on-error: true
   env:
     TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -60,6 +61,21 @@ Después de esos pasos, el paso de envío tendrá esta configuración dentro del
 ```
 
 `control-de-integracion` debe conservar la decisión de los checks de seguridad y pruebas.
+El job de notificación con `needs` también requiere `if: always()` para ejecutarse si falla
+el análisis; la condición del paso por sí sola no habilita un job omitido. La descarga del
+artefacto debe permitir continuar ante ausencia, para que el notificador registre el diagnóstico.
+
+Si no existe `reporte.json`, la política es **no enviar un resultado a Telegram**: se registra
+«análisis sin resultado disponible» en stderr y se devuelve 2, también en dry-run. No se
+fabrica un reporte vacío ni se interpreta como cero vulnerabilidades. F3 debe mostrar ese
+aviso en Actions y mantener bloqueado el merge cuando falte el resultado del análisis.
+Un JSON corrupto o que incumpla C1 también se rechaza sin envío. Si el reporte válido
+contiene `resultado_general: error`, sí se notifica ese estado por el flujo normal.
+
+En consolas cp1252, dry-run conserva esa codificación y representa los caracteres no
+compatibles mediante escapes; el envío real conserva Unicode. Los fallos de protocolo
+HTTP (incluida una respuesta incompleta) se registran sin publicar la excepción ni el token.
+
 No debe usar el éxito del envío como permiso para mezclar. El fallo de Telegram se registra
 como aviso; el fallo del modelo o pruebas debe seguir bloqueando. No usar
 `pull_request_target` para ejecutar código de la rama propuesta con secretos.

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from http.client import HTTPException
 import json
 import os
 from pathlib import Path
@@ -136,18 +137,28 @@ def send_message(message, token, chat_id, opener=None):
     except HTTPError as error:
         error.close()
         raise NotificationError(f"Telegram devolvió HTTP {error.code}") from None
-    except (URLError, TimeoutError, OSError, ValueError):
+    except (URLError, TimeoutError, OSError, ValueError, HTTPException):
         raise NotificationError("No se pudo confirmar el envío a Telegram") from None
 
 
 def main(argv=None, env=None):
+    # Conserva la codificación de la consola, sustituyendo símbolos no representables.
+    # El mensaje enviado por HTTPS conserva su Unicode original.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="backslashreplace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reporte", required=True, type=Path)
     parser.add_argument("--dry-run", action="store_true", help="muestra solo los metadatos; no envía ni necesita secretos")
     args = parser.parse_args(argv)
     env = os.environ if env is None else env
     try:
-        report = read_json(args.reporte)
+        try:
+            report = read_json(args.reporte)
+        except FileNotFoundError:
+            print("Telegram: no existe reporte.json; análisis sin resultado disponible. "
+                  "No se envió ninguna notificación; revisar el job de análisis y sus artefactos.", file=sys.stderr)
+            return 2
         event = read_json(env["GITHUB_EVENT_PATH"]) if env.get("GITHUB_EVENT_PATH") else {}
         message = build_message(report, env, event)
         if args.dry_run:
