@@ -12,6 +12,12 @@ _ORDEN_SEVERIDAD = {"alta": 0, "media": 1, "baja": 2}
 _SIN_MODELO = "dependencias, OpenAPI, application.yml/properties o Java"  # descubrimiento.LENGUAJES_SIN_MODELO
 
 
+def _texto_excluidos(reporte: dict) -> str:
+    """«2 minificado, 1 pruebas»: por qué se excluyeron los archivos de código (descubrimiento.MOTIVOS_EXCLUSION)."""
+    motivos = reporte.get("excluidos_por_motivo") or {}
+    return ", ".join(f"{n} {motivo}" for motivo, n in sorted(motivos.items())) or "minificados, librerías, pruebas"
+
+
 def _lista(valores: list[str]) -> str:
     return escape(", ".join(valores) if valores else "—")
 
@@ -124,6 +130,10 @@ def renderizar_html(reporte: dict) -> str:
     sin_modelo = reporte.get("archivos_sin_modelo", 0)
     nota_sin_modelo = (f"<p>{sin_modelo} archivo(s) de {_SIN_MODELO} se descubrieron pero no se clasificaron: "
                        "el modelo no se entrenó con ese tipo de archivos.</p>") if sin_modelo else ""
+    excluidos = reporte.get("archivos_excluidos", 0)
+    if excluidos:
+        nota_sin_modelo += (f"<p>{excluidos} archivo(s) de código se excluyeron del análisis "
+                            f"({escape(_texto_excluidos(reporte))}).</p>")
     fuera = reporte.get("archivos_fuera_de_microservicios", 0)
     if fuera:
         nota_sin_modelo += (f"<p>{fuera} archivo(s) no pertenecen a ningún microservicio y no se analizaron.</p>")
@@ -199,6 +209,8 @@ def resumen_consola(reporte: dict, generados=(), max_hallazgos: int = 20) -> str
               f"Archivos analizados: {reporte.get('archivos_analizados', 0)}"]
     if reporte.get("archivos_sin_modelo"):
         lineas.append(f"Archivos sin cobertura del modelo ({_SIN_MODELO}): {reporte['archivos_sin_modelo']}")
+    if reporte.get("archivos_excluidos"):
+        lineas.append(f"Archivos excluidos ({_texto_excluidos(reporte)}): {reporte['archivos_excluidos']}")
     if reporte.get("archivos_fuera_de_microservicios"):
         lineas.append("Archivos fuera de microservicios (no analizados): "
                       f"{reporte['archivos_fuera_de_microservicios']}")

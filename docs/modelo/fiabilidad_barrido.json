@@ -1,0 +1,3240 @@
+{
+  "modelos": {
+    "vulnminer_baseline@0.5": {
+      "modelo": "vulnminer_baseline.joblib",
+      "umbral_cli": 0.5,
+      "proyectos": {
+        "demo_microservices": {
+          "version_modelo": "0.3.0",
+          "archivos_analizados": 7,
+          "archivos_excluidos": 0,
+          "fragmentos": 30,
+          "lineas": 97,
+          "hallazgos": 16,
+          "hallazgos_por_kloc": 164.95,
+          "pendientes": 2,
+          "pendientes_pct": 12.5,
+          "con_regla_que_coincide": 9,
+          "bloqueantes": 9,
+          "bloqueantes_por_kloc": 92.78,
+          "vulnerabilidades": 12,
+          "detectadas": 9,
+          "categoria_equivocada": 1,
+          "no_detectadas": 2,
+          "recall": 0.75,
+          "hallazgos_sin_verdad": 6,
+          "detalle": [
+            {
+              "id": "demo-01",
+              "archivo": "orders/app.py",
+              "lineas": [
+                15,
+                15
+              ],
+              "esperadas": [
+                "A05:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A05:2025"
+              ],
+              "confianza": 0.7312,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-02",
+              "archivo": "files/app.py",
+              "lineas": [
+                17,
+                17
+              ],
+              "esperadas": [
+                "A01:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A01:2025"
+              ],
+              "confianza": 0.8484,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-03",
+              "archivo": "files/app.py",
+              "lineas": [
+                23,
+                23
+              ],
+              "esperadas": [
+                "A01:2025",
+                "API7:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A01:2025",
+                "API7:2023"
+              ],
+              "confianza": 0.712,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-04",
+              "archivo": "auth/app.js",
+              "lineas": [
+                13,
+                13
+              ],
+              "esperadas": [
+                "A04:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A04:2025"
+              ],
+              "confianza": 0.7253,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-05",
+              "archivo": "auth/app.js",
+              "lineas": [
+                18,
+                18
+              ],
+              "esperadas": [
+                "A04:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A04:2025"
+              ],
+              "confianza": 0.7278,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-06",
+              "archivo": "auth/app.js",
+              "lineas": [
+                32,
+                32
+              ],
+              "esperadas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A07:2025",
+                "API2:2023",
+                "API4:2023"
+              ],
+              "confianza": 0.5961,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-07",
+              "archivo": "catalog/app.js",
+              "lineas": [
+                9,
+                9
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "confianza": 0.7075,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-08",
+              "archivo": "catalog/app.js",
+              "lineas": [
+                13,
+                13
+              ],
+              "esperadas": [
+                "API4:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A05:2025",
+                "API4:2023"
+              ],
+              "confianza": 0.4594,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-09",
+              "archivo": "docker-compose.yml",
+              "lineas": [
+                9,
+                11
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "confianza": 0.9099,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-10",
+              "archivo": "users/app.js",
+              "lineas": [
+                4,
+                7
+              ],
+              "esperadas": [
+                "A01:2025"
+              ],
+              "estado": "categoria_equivocada",
+              "encontradas": [
+                "A05:2025"
+              ],
+              "confianza": 0.3945,
+              "estado_verificacion": "pendiente de revisión (evidencia insuficiente)"
+            },
+            {
+              "id": "demo-11",
+              "archivo": "files/Dockerfile",
+              "lineas": [
+                1,
+                7
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-12",
+              "archivo": "auth/app.js",
+              "lineas": [
+                9,
+                9
+              ],
+              "esperadas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            }
+          ],
+          "segundos": 7
+        }
+      },
+      "limpio": {
+        "vulnminer": {
+          "version_modelo": "0.3.0",
+          "archivos_analizados": 12,
+          "archivos_excluidos": 0,
+          "fragmentos": 150,
+          "lineas": 1556,
+          "hallazgos": 9,
+          "hallazgos_por_kloc": 5.78,
+          "pendientes": 8,
+          "pendientes_pct": 88.9,
+          "con_regla_que_coincide": 0,
+          "bloqueantes": 1,
+          "bloqueantes_por_kloc": 0.64,
+          "segundos": 5
+        },
+        "joblib": {
+          "version_modelo": "0.3.0",
+          "archivos_analizados": 44,
+          "archivos_excluidos": 27,
+          "fragmentos": 886,
+          "lineas": 9455,
+          "hallazgos": 162,
+          "hallazgos_por_kloc": 17.13,
+          "pendientes": 105,
+          "pendientes_pct": 64.8,
+          "con_regla_que_coincide": 0,
+          "bloqueantes": 57,
+          "bloqueantes_por_kloc": 6.03,
+          "segundos": 16
+        }
+      }
+    },
+    "vulnminer_baseline@0.6": {
+      "modelo": "vulnminer_baseline.joblib",
+      "umbral_cli": 0.6,
+      "proyectos": {
+        "demo_microservices": {
+          "version_modelo": "0.3.0",
+          "archivos_analizados": 7,
+          "archivos_excluidos": 0,
+          "fragmentos": 30,
+          "lineas": 97,
+          "hallazgos": 13,
+          "hallazgos_por_kloc": 134.02,
+          "pendientes": 1,
+          "pendientes_pct": 7.7,
+          "con_regla_que_coincide": 8,
+          "bloqueantes": 7,
+          "bloqueantes_por_kloc": 72.16,
+          "vulnerabilidades": 12,
+          "detectadas": 8,
+          "categoria_equivocada": 0,
+          "no_detectadas": 4,
+          "recall": 0.667,
+          "hallazgos_sin_verdad": 5,
+          "detalle": [
+            {
+              "id": "demo-01",
+              "archivo": "orders/app.py",
+              "lineas": [
+                15,
+                15
+              ],
+              "esperadas": [
+                "A05:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A05:2025"
+              ],
+              "confianza": 0.7312,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-02",
+              "archivo": "files/app.py",
+              "lineas": [
+                17,
+                17
+              ],
+              "esperadas": [
+                "A01:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A01:2025"
+              ],
+              "confianza": 0.8484,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-03",
+              "archivo": "files/app.py",
+              "lineas": [
+                23,
+                23
+              ],
+              "esperadas": [
+                "A01:2025",
+                "API7:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A01:2025",
+                "API7:2023"
+              ],
+              "confianza": 0.712,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-04",
+              "archivo": "auth/app.js",
+              "lineas": [
+                13,
+                13
+              ],
+              "esperadas": [
+                "A04:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A04:2025"
+              ],
+              "confianza": 0.7253,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-05",
+              "archivo": "auth/app.js",
+              "lineas": [
+                18,
+                18
+              ],
+              "esperadas": [
+                "A04:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A04:2025"
+              ],
+              "confianza": 0.7278,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-06",
+              "archivo": "auth/app.js",
+              "lineas": [
+                32,
+                32
+              ],
+              "esperadas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "API2:2023",
+                "API4:2023"
+              ],
+              "confianza": 0.5961,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-07",
+              "archivo": "catalog/app.js",
+              "lineas": [
+                9,
+                9
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "confianza": 0.7075,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-08",
+              "archivo": "catalog/app.js",
+              "lineas": [
+                13,
+                13
+              ],
+              "esperadas": [
+                "API4:2023"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-09",
+              "archivo": "docker-compose.yml",
+              "lineas": [
+                9,
+                11
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "confianza": 0.9099,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-10",
+              "archivo": "users/app.js",
+              "lineas": [
+                4,
+                7
+              ],
+              "esperadas": [
+                "A01:2025"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-11",
+              "archivo": "files/Dockerfile",
+              "lineas": [
+                1,
+                7
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-12",
+              "archivo": "auth/app.js",
+              "lineas": [
+                9,
+                9
+              ],
+              "esperadas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            }
+          ],
+          "segundos": 3
+        }
+      },
+      "limpio": {
+        "vulnminer": {
+          "version_modelo": "0.3.0",
+          "archivos_analizados": 12,
+          "archivos_excluidos": 0,
+          "fragmentos": 150,
+          "lineas": 1556,
+          "hallazgos": 2,
+          "hallazgos_por_kloc": 1.29,
+          "pendientes": 1,
+          "pendientes_pct": 50.0,
+          "con_regla_que_coincide": 0,
+          "bloqueantes": 1,
+          "bloqueantes_por_kloc": 0.64,
+          "segundos": 5
+        },
+        "joblib": {
+          "version_modelo": "0.3.0",
+          "archivos_analizados": 44,
+          "archivos_excluidos": 27,
+          "fragmentos": 886,
+          "lineas": 9455,
+          "hallazgos": 90,
+          "hallazgos_por_kloc": 9.52,
+          "pendientes": 75,
+          "pendientes_pct": 83.3,
+          "con_regla_que_coincide": 0,
+          "bloqueantes": 15,
+          "bloqueantes_por_kloc": 1.59,
+          "segundos": 14
+        }
+      }
+    },
+    "vulnminer_baseline@0.7": {
+      "modelo": "vulnminer_baseline.joblib",
+      "umbral_cli": 0.7,
+      "proyectos": {
+        "demo_microservices": {
+          "version_modelo": "0.3.0",
+          "archivos_analizados": 7,
+          "archivos_excluidos": 0,
+          "fragmentos": 30,
+          "lineas": 97,
+          "hallazgos": 11,
+          "hallazgos_por_kloc": 113.4,
+          "pendientes": 4,
+          "pendientes_pct": 36.4,
+          "con_regla_que_coincide": 6,
+          "bloqueantes": 5,
+          "bloqueantes_por_kloc": 51.55,
+          "vulnerabilidades": 12,
+          "detectadas": 6,
+          "categoria_equivocada": 0,
+          "no_detectadas": 6,
+          "recall": 0.5,
+          "hallazgos_sin_verdad": 5,
+          "detalle": [
+            {
+              "id": "demo-01",
+              "archivo": "orders/app.py",
+              "lineas": [
+                15,
+                15
+              ],
+              "esperadas": [
+                "A05:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A05:2025"
+              ],
+              "confianza": 0.7312,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-02",
+              "archivo": "files/app.py",
+              "lineas": [
+                17,
+                17
+              ],
+              "esperadas": [
+                "A01:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A01:2025"
+              ],
+              "confianza": 0.8484,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-03",
+              "archivo": "files/app.py",
+              "lineas": [
+                23,
+                23
+              ],
+              "esperadas": [
+                "A01:2025",
+                "API7:2023"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-04",
+              "archivo": "auth/app.js",
+              "lineas": [
+                13,
+                13
+              ],
+              "esperadas": [
+                "A04:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A04:2025"
+              ],
+              "confianza": 0.7253,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-05",
+              "archivo": "auth/app.js",
+              "lineas": [
+                18,
+                18
+              ],
+              "esperadas": [
+                "A04:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A04:2025"
+              ],
+              "confianza": 0.7278,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-06",
+              "archivo": "auth/app.js",
+              "lineas": [
+                32,
+                32
+              ],
+              "esperadas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-07",
+              "archivo": "catalog/app.js",
+              "lineas": [
+                9,
+                9
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "confianza": 0.7075,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-08",
+              "archivo": "catalog/app.js",
+              "lineas": [
+                13,
+                13
+              ],
+              "esperadas": [
+                "API4:2023"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-09",
+              "archivo": "docker-compose.yml",
+              "lineas": [
+                9,
+                11
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "confianza": 0.9099,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-10",
+              "archivo": "users/app.js",
+              "lineas": [
+                4,
+                7
+              ],
+              "esperadas": [
+                "A01:2025"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-11",
+              "archivo": "files/Dockerfile",
+              "lineas": [
+                1,
+                7
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-12",
+              "archivo": "auth/app.js",
+              "lineas": [
+                9,
+                9
+              ],
+              "esperadas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            }
+          ],
+          "segundos": 4
+        }
+      },
+      "limpio": {
+        "vulnminer": {
+          "version_modelo": "0.3.0",
+          "archivos_analizados": 12,
+          "archivos_excluidos": 0,
+          "fragmentos": 150,
+          "lineas": 1556,
+          "hallazgos": 1,
+          "hallazgos_por_kloc": 0.64,
+          "pendientes": 1,
+          "pendientes_pct": 100.0,
+          "con_regla_que_coincide": 0,
+          "bloqueantes": 0,
+          "bloqueantes_por_kloc": 0.0,
+          "segundos": 4
+        },
+        "joblib": {
+          "version_modelo": "0.3.0",
+          "archivos_analizados": 44,
+          "archivos_excluidos": 27,
+          "fragmentos": 886,
+          "lineas": 9455,
+          "hallazgos": 35,
+          "hallazgos_por_kloc": 3.7,
+          "pendientes": 34,
+          "pendientes_pct": 97.1,
+          "con_regla_que_coincide": 0,
+          "bloqueantes": 1,
+          "bloqueantes_por_kloc": 0.11,
+          "segundos": 12
+        }
+      }
+    },
+    "vulnminer_baseline@0.8": {
+      "modelo": "vulnminer_baseline.joblib",
+      "umbral_cli": 0.8,
+      "proyectos": {
+        "demo_microservices": {
+          "version_modelo": "0.3.0",
+          "archivos_analizados": 7,
+          "archivos_excluidos": 0,
+          "fragmentos": 30,
+          "lineas": 97,
+          "hallazgos": 7,
+          "hallazgos_por_kloc": 72.16,
+          "pendientes": 2,
+          "pendientes_pct": 28.6,
+          "con_regla_que_coincide": 5,
+          "bloqueantes": 3,
+          "bloqueantes_por_kloc": 30.93,
+          "vulnerabilidades": 12,
+          "detectadas": 5,
+          "categoria_equivocada": 0,
+          "no_detectadas": 7,
+          "recall": 0.417,
+          "hallazgos_sin_verdad": 2,
+          "detalle": [
+            {
+              "id": "demo-01",
+              "archivo": "orders/app.py",
+              "lineas": [
+                15,
+                15
+              ],
+              "esperadas": [
+                "A05:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A05:2025"
+              ],
+              "confianza": 0.7312,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-02",
+              "archivo": "files/app.py",
+              "lineas": [
+                17,
+                17
+              ],
+              "esperadas": [
+                "A01:2025"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-03",
+              "archivo": "files/app.py",
+              "lineas": [
+                23,
+                23
+              ],
+              "esperadas": [
+                "A01:2025",
+                "API7:2023"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-04",
+              "archivo": "auth/app.js",
+              "lineas": [
+                13,
+                13
+              ],
+              "esperadas": [
+                "A04:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A04:2025"
+              ],
+              "confianza": 0.7253,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-05",
+              "archivo": "auth/app.js",
+              "lineas": [
+                18,
+                18
+              ],
+              "esperadas": [
+                "A04:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A04:2025"
+              ],
+              "confianza": 0.7278,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-06",
+              "archivo": "auth/app.js",
+              "lineas": [
+                32,
+                32
+              ],
+              "esperadas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-07",
+              "archivo": "catalog/app.js",
+              "lineas": [
+                9,
+                9
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A02:2025"
+              ],
+              "confianza": 0.7075,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-08",
+              "archivo": "catalog/app.js",
+              "lineas": [
+                13,
+                13
+              ],
+              "esperadas": [
+                "API4:2023"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-09",
+              "archivo": "docker-compose.yml",
+              "lineas": [
+                9,
+                11
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "confianza": 0.9099,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-10",
+              "archivo": "users/app.js",
+              "lineas": [
+                4,
+                7
+              ],
+              "esperadas": [
+                "A01:2025"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-11",
+              "archivo": "files/Dockerfile",
+              "lineas": [
+                1,
+                7
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-12",
+              "archivo": "auth/app.js",
+              "lineas": [
+                9,
+                9
+              ],
+              "esperadas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            }
+          ],
+          "segundos": 4
+        }
+      },
+      "limpio": {
+        "vulnminer": {
+          "version_modelo": "0.3.0",
+          "archivos_analizados": 12,
+          "archivos_excluidos": 0,
+          "fragmentos": 150,
+          "lineas": 1556,
+          "hallazgos": 0,
+          "hallazgos_por_kloc": 0.0,
+          "pendientes": 0,
+          "pendientes_pct": 0.0,
+          "con_regla_que_coincide": 0,
+          "bloqueantes": 0,
+          "bloqueantes_por_kloc": 0.0,
+          "segundos": 3
+        },
+        "joblib": {
+          "version_modelo": "0.3.0",
+          "archivos_analizados": 44,
+          "archivos_excluidos": 27,
+          "fragmentos": 886,
+          "lineas": 9455,
+          "hallazgos": 7,
+          "hallazgos_por_kloc": 0.74,
+          "pendientes": 6,
+          "pendientes_pct": 85.7,
+          "con_regla_que_coincide": 0,
+          "bloqueantes": 1,
+          "bloqueantes_por_kloc": 0.11,
+          "segundos": 11
+        }
+      }
+    },
+    "cand_A_indicadores@0.5": {
+      "modelo": "cand_A_indicadores.joblib",
+      "umbral_cli": 0.5,
+      "proyectos": {
+        "demo_microservices": {
+          "version_modelo": "0.4.0-candidato-A",
+          "archivos_analizados": 7,
+          "archivos_excluidos": 0,
+          "fragmentos": 30,
+          "lineas": 97,
+          "hallazgos": 19,
+          "hallazgos_por_kloc": 195.88,
+          "pendientes": 4,
+          "pendientes_pct": 21.1,
+          "con_regla_que_coincide": 10,
+          "bloqueantes": 8,
+          "bloqueantes_por_kloc": 82.47,
+          "vulnerabilidades": 12,
+          "detectadas": 10,
+          "categoria_equivocada": 1,
+          "no_detectadas": 1,
+          "recall": 0.833,
+          "hallazgos_sin_verdad": 8,
+          "detalle": [
+            {
+              "id": "demo-01",
+              "archivo": "orders/app.py",
+              "lineas": [
+                15,
+                15
+              ],
+              "esperadas": [
+                "A05:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A05:2025"
+              ],
+              "confianza": 0.9986,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-02",
+              "archivo": "files/app.py",
+              "lineas": [
+                17,
+                17
+              ],
+              "esperadas": [
+                "A01:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A01:2025"
+              ],
+              "confianza": 0.9878,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-03",
+              "archivo": "files/app.py",
+              "lineas": [
+                23,
+                23
+              ],
+              "esperadas": [
+                "A01:2025",
+                "API7:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A01:2025",
+                "API7:2023"
+              ],
+              "confianza": 0.9592,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-04",
+              "archivo": "auth/app.js",
+              "lineas": [
+                13,
+                13
+              ],
+              "esperadas": [
+                "A04:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A04:2025"
+              ],
+              "confianza": 0.894,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-05",
+              "archivo": "auth/app.js",
+              "lineas": [
+                18,
+                18
+              ],
+              "esperadas": [
+                "A04:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A04:2025"
+              ],
+              "confianza": 0.9695,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-06",
+              "archivo": "auth/app.js",
+              "lineas": [
+                32,
+                32
+              ],
+              "esperadas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A07:2025",
+                "API2:2023",
+                "API4:2023"
+              ],
+              "confianza": 0.672,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-07",
+              "archivo": "catalog/app.js",
+              "lineas": [
+                9,
+                9
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A02:2025",
+                "API4:2023",
+                "API8:2023"
+              ],
+              "confianza": 0.7573,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-08",
+              "archivo": "catalog/app.js",
+              "lineas": [
+                13,
+                13
+              ],
+              "esperadas": [
+                "API4:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "API4:2023"
+              ],
+              "confianza": 0.9633,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-09",
+              "archivo": "docker-compose.yml",
+              "lineas": [
+                9,
+                11
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "confianza": 0.9604,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-10",
+              "archivo": "users/app.js",
+              "lineas": [
+                4,
+                7
+              ],
+              "esperadas": [
+                "A01:2025"
+              ],
+              "estado": "categoria_equivocada",
+              "encontradas": [
+                "API4:2023"
+              ],
+              "confianza": 0.4538,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-11",
+              "archivo": "files/Dockerfile",
+              "lineas": [
+                1,
+                7
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-12",
+              "archivo": "auth/app.js",
+              "lineas": [
+                9,
+                9
+              ],
+              "esperadas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "confianza": 0.9793,
+              "estado_verificacion": "potencial (requiere verificación)"
+            }
+          ],
+          "segundos": 6
+        }
+      },
+      "limpio": {
+        "vulnminer": {
+          "version_modelo": "0.4.0-candidato-A",
+          "archivos_analizados": 12,
+          "archivos_excluidos": 0,
+          "fragmentos": 150,
+          "lineas": 1556,
+          "hallazgos": 9,
+          "hallazgos_por_kloc": 5.78,
+          "pendientes": 6,
+          "pendientes_pct": 66.7,
+          "con_regla_que_coincide": 2,
+          "bloqueantes": 3,
+          "bloqueantes_por_kloc": 1.93,
+          "segundos": 10
+        },
+        "joblib": {
+          "version_modelo": "0.4.0-candidato-A",
+          "archivos_analizados": 44,
+          "archivos_excluidos": 27,
+          "fragmentos": 886,
+          "lineas": 9455,
+          "hallazgos": 158,
+          "hallazgos_por_kloc": 16.71,
+          "pendientes": 85,
+          "pendientes_pct": 53.8,
+          "con_regla_que_coincide": 1,
+          "bloqueantes": 73,
+          "bloqueantes_por_kloc": 7.72,
+          "segundos": 24
+        }
+      }
+    },
+    "cand_A_indicadores@0.6": {
+      "modelo": "cand_A_indicadores.joblib",
+      "umbral_cli": 0.6,
+      "proyectos": {
+        "demo_microservices": {
+          "version_modelo": "0.4.0-candidato-A",
+          "archivos_analizados": 7,
+          "archivos_excluidos": 0,
+          "fragmentos": 30,
+          "lineas": 97,
+          "hallazgos": 19,
+          "hallazgos_por_kloc": 195.88,
+          "pendientes": 4,
+          "pendientes_pct": 21.1,
+          "con_regla_que_coincide": 10,
+          "bloqueantes": 8,
+          "bloqueantes_por_kloc": 82.47,
+          "vulnerabilidades": 12,
+          "detectadas": 10,
+          "categoria_equivocada": 1,
+          "no_detectadas": 1,
+          "recall": 0.833,
+          "hallazgos_sin_verdad": 8,
+          "detalle": [
+            {
+              "id": "demo-01",
+              "archivo": "orders/app.py",
+              "lineas": [
+                15,
+                15
+              ],
+              "esperadas": [
+                "A05:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A05:2025"
+              ],
+              "confianza": 0.9986,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-02",
+              "archivo": "files/app.py",
+              "lineas": [
+                17,
+                17
+              ],
+              "esperadas": [
+                "A01:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A01:2025"
+              ],
+              "confianza": 0.9878,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-03",
+              "archivo": "files/app.py",
+              "lineas": [
+                23,
+                23
+              ],
+              "esperadas": [
+                "A01:2025",
+                "API7:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A01:2025",
+                "API7:2023"
+              ],
+              "confianza": 0.9592,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-04",
+              "archivo": "auth/app.js",
+              "lineas": [
+                13,
+                13
+              ],
+              "esperadas": [
+                "A04:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A04:2025"
+              ],
+              "confianza": 0.894,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-05",
+              "archivo": "auth/app.js",
+              "lineas": [
+                18,
+                18
+              ],
+              "esperadas": [
+                "A04:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A04:2025"
+              ],
+              "confianza": 0.9695,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-06",
+              "archivo": "auth/app.js",
+              "lineas": [
+                32,
+                32
+              ],
+              "esperadas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A07:2025",
+                "API2:2023",
+                "API4:2023"
+              ],
+              "confianza": 0.672,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-07",
+              "archivo": "catalog/app.js",
+              "lineas": [
+                9,
+                9
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "confianza": 0.7573,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-08",
+              "archivo": "catalog/app.js",
+              "lineas": [
+                13,
+                13
+              ],
+              "esperadas": [
+                "API4:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "API4:2023"
+              ],
+              "confianza": 0.9633,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-09",
+              "archivo": "docker-compose.yml",
+              "lineas": [
+                9,
+                11
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "confianza": 0.9604,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-10",
+              "archivo": "users/app.js",
+              "lineas": [
+                4,
+                7
+              ],
+              "esperadas": [
+                "A01:2025"
+              ],
+              "estado": "categoria_equivocada",
+              "encontradas": [
+                "API4:2023"
+              ],
+              "confianza": 0.4538,
+              "estado_verificacion": "pendiente de revisión (evidencia insuficiente)"
+            },
+            {
+              "id": "demo-11",
+              "archivo": "files/Dockerfile",
+              "lineas": [
+                1,
+                7
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-12",
+              "archivo": "auth/app.js",
+              "lineas": [
+                9,
+                9
+              ],
+              "esperadas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "confianza": 0.9793,
+              "estado_verificacion": "potencial (requiere verificación)"
+            }
+          ],
+          "segundos": 5
+        }
+      },
+      "limpio": {
+        "vulnminer": {
+          "version_modelo": "0.4.0-candidato-A",
+          "archivos_analizados": 12,
+          "archivos_excluidos": 0,
+          "fragmentos": 150,
+          "lineas": 1556,
+          "hallazgos": 3,
+          "hallazgos_por_kloc": 1.93,
+          "pendientes": 0,
+          "pendientes_pct": 0.0,
+          "con_regla_que_coincide": 2,
+          "bloqueantes": 3,
+          "bloqueantes_por_kloc": 1.93,
+          "segundos": 9
+        },
+        "joblib": {
+          "version_modelo": "0.4.0-candidato-A",
+          "archivos_analizados": 44,
+          "archivos_excluidos": 27,
+          "fragmentos": 886,
+          "lineas": 9455,
+          "hallazgos": 100,
+          "hallazgos_por_kloc": 10.58,
+          "pendientes": 69,
+          "pendientes_pct": 69.0,
+          "con_regla_que_coincide": 1,
+          "bloqueantes": 31,
+          "bloqueantes_por_kloc": 3.28,
+          "segundos": 19
+        }
+      }
+    },
+    "cand_A_indicadores@0.7": {
+      "modelo": "cand_A_indicadores.joblib",
+      "umbral_cli": 0.7,
+      "proyectos": {
+        "demo_microservices": {
+          "version_modelo": "0.4.0-candidato-A",
+          "archivos_analizados": 7,
+          "archivos_excluidos": 0,
+          "fragmentos": 30,
+          "lineas": 97,
+          "hallazgos": 19,
+          "hallazgos_por_kloc": 195.88,
+          "pendientes": 5,
+          "pendientes_pct": 26.3,
+          "con_regla_que_coincide": 10,
+          "bloqueantes": 7,
+          "bloqueantes_por_kloc": 72.16,
+          "vulnerabilidades": 12,
+          "detectadas": 10,
+          "categoria_equivocada": 1,
+          "no_detectadas": 1,
+          "recall": 0.833,
+          "hallazgos_sin_verdad": 8,
+          "detalle": [
+            {
+              "id": "demo-01",
+              "archivo": "orders/app.py",
+              "lineas": [
+                15,
+                15
+              ],
+              "esperadas": [
+                "A05:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A05:2025"
+              ],
+              "confianza": 0.9986,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-02",
+              "archivo": "files/app.py",
+              "lineas": [
+                17,
+                17
+              ],
+              "esperadas": [
+                "A01:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A01:2025"
+              ],
+              "confianza": 0.9878,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-03",
+              "archivo": "files/app.py",
+              "lineas": [
+                23,
+                23
+              ],
+              "esperadas": [
+                "A01:2025",
+                "API7:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A01:2025"
+              ],
+              "confianza": 0.9592,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-04",
+              "archivo": "auth/app.js",
+              "lineas": [
+                13,
+                13
+              ],
+              "esperadas": [
+                "A04:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A04:2025"
+              ],
+              "confianza": 0.894,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-05",
+              "archivo": "auth/app.js",
+              "lineas": [
+                18,
+                18
+              ],
+              "esperadas": [
+                "A04:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A04:2025"
+              ],
+              "confianza": 0.9695,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-06",
+              "archivo": "auth/app.js",
+              "lineas": [
+                32,
+                32
+              ],
+              "esperadas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A07:2025",
+                "API2:2023",
+                "API4:2023"
+              ],
+              "confianza": 0.672,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-07",
+              "archivo": "catalog/app.js",
+              "lineas": [
+                9,
+                9
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "confianza": 0.7573,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-08",
+              "archivo": "catalog/app.js",
+              "lineas": [
+                13,
+                13
+              ],
+              "esperadas": [
+                "API4:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "API4:2023"
+              ],
+              "confianza": 0.9633,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-09",
+              "archivo": "docker-compose.yml",
+              "lineas": [
+                9,
+                11
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "confianza": 0.9604,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-10",
+              "archivo": "users/app.js",
+              "lineas": [
+                4,
+                7
+              ],
+              "esperadas": [
+                "A01:2025"
+              ],
+              "estado": "categoria_equivocada",
+              "encontradas": [
+                "API4:2023"
+              ],
+              "confianza": 0.4538,
+              "estado_verificacion": "pendiente de revisión (evidencia insuficiente)"
+            },
+            {
+              "id": "demo-11",
+              "archivo": "files/Dockerfile",
+              "lineas": [
+                1,
+                7
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-12",
+              "archivo": "auth/app.js",
+              "lineas": [
+                9,
+                9
+              ],
+              "esperadas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "confianza": 0.9793,
+              "estado_verificacion": "potencial (requiere verificación)"
+            }
+          ],
+          "segundos": 5
+        }
+      },
+      "limpio": {
+        "vulnminer": {
+          "version_modelo": "0.4.0-candidato-A",
+          "archivos_analizados": 12,
+          "archivos_excluidos": 0,
+          "fragmentos": 150,
+          "lineas": 1556,
+          "hallazgos": 3,
+          "hallazgos_por_kloc": 1.93,
+          "pendientes": 1,
+          "pendientes_pct": 33.3,
+          "con_regla_que_coincide": 2,
+          "bloqueantes": 2,
+          "bloqueantes_por_kloc": 1.29,
+          "segundos": 10
+        },
+        "joblib": {
+          "version_modelo": "0.4.0-candidato-A",
+          "archivos_analizados": 44,
+          "archivos_excluidos": 27,
+          "fragmentos": 886,
+          "lineas": 9455,
+          "hallazgos": 55,
+          "hallazgos_por_kloc": 5.82,
+          "pendientes": 51,
+          "pendientes_pct": 92.7,
+          "con_regla_que_coincide": 1,
+          "bloqueantes": 4,
+          "bloqueantes_por_kloc": 0.42,
+          "segundos": 16
+        }
+      }
+    },
+    "cand_A_indicadores@0.8": {
+      "modelo": "cand_A_indicadores.joblib",
+      "umbral_cli": 0.8,
+      "proyectos": {
+        "demo_microservices": {
+          "version_modelo": "0.4.0-candidato-A",
+          "archivos_analizados": 7,
+          "archivos_excluidos": 0,
+          "fragmentos": 30,
+          "lineas": 97,
+          "hallazgos": 16,
+          "hallazgos_por_kloc": 164.95,
+          "pendientes": 3,
+          "pendientes_pct": 18.8,
+          "con_regla_que_coincide": 10,
+          "bloqueantes": 7,
+          "bloqueantes_por_kloc": 72.16,
+          "vulnerabilidades": 12,
+          "detectadas": 10,
+          "categoria_equivocada": 0,
+          "no_detectadas": 2,
+          "recall": 0.833,
+          "hallazgos_sin_verdad": 6,
+          "detalle": [
+            {
+              "id": "demo-01",
+              "archivo": "orders/app.py",
+              "lineas": [
+                15,
+                15
+              ],
+              "esperadas": [
+                "A05:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A05:2025"
+              ],
+              "confianza": 0.9986,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-02",
+              "archivo": "files/app.py",
+              "lineas": [
+                17,
+                17
+              ],
+              "esperadas": [
+                "A01:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A01:2025"
+              ],
+              "confianza": 0.9878,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-03",
+              "archivo": "files/app.py",
+              "lineas": [
+                23,
+                23
+              ],
+              "esperadas": [
+                "A01:2025",
+                "API7:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A01:2025"
+              ],
+              "confianza": 0.9592,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-04",
+              "archivo": "auth/app.js",
+              "lineas": [
+                13,
+                13
+              ],
+              "esperadas": [
+                "A04:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A04:2025"
+              ],
+              "confianza": 0.894,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-05",
+              "archivo": "auth/app.js",
+              "lineas": [
+                18,
+                18
+              ],
+              "esperadas": [
+                "A04:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A04:2025"
+              ],
+              "confianza": 0.9695,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-06",
+              "archivo": "auth/app.js",
+              "lineas": [
+                32,
+                32
+              ],
+              "esperadas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A07:2025",
+                "API4:2023"
+              ],
+              "confianza": 0.672,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-07",
+              "archivo": "catalog/app.js",
+              "lineas": [
+                9,
+                9
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "confianza": 0.7573,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-08",
+              "archivo": "catalog/app.js",
+              "lineas": [
+                13,
+                13
+              ],
+              "esperadas": [
+                "API4:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "API4:2023"
+              ],
+              "confianza": 0.9633,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-09",
+              "archivo": "docker-compose.yml",
+              "lineas": [
+                9,
+                11
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "confianza": 0.9604,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-10",
+              "archivo": "users/app.js",
+              "lineas": [
+                4,
+                7
+              ],
+              "esperadas": [
+                "A01:2025"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-11",
+              "archivo": "files/Dockerfile",
+              "lineas": [
+                1,
+                7
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-12",
+              "archivo": "auth/app.js",
+              "lineas": [
+                9,
+                9
+              ],
+              "esperadas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "confianza": 0.9793,
+              "estado_verificacion": "potencial (requiere verificación)"
+            }
+          ],
+          "segundos": 6
+        }
+      },
+      "limpio": {
+        "vulnminer": {
+          "version_modelo": "0.4.0-candidato-A",
+          "archivos_analizados": 12,
+          "archivos_excluidos": 0,
+          "fragmentos": 150,
+          "lineas": 1556,
+          "hallazgos": 1,
+          "hallazgos_por_kloc": 0.64,
+          "pendientes": 0,
+          "pendientes_pct": 0.0,
+          "con_regla_que_coincide": 1,
+          "bloqueantes": 1,
+          "bloqueantes_por_kloc": 0.64,
+          "segundos": 8
+        },
+        "joblib": {
+          "version_modelo": "0.4.0-candidato-A",
+          "archivos_analizados": 44,
+          "archivos_excluidos": 27,
+          "fragmentos": 886,
+          "lineas": 9455,
+          "hallazgos": 12,
+          "hallazgos_por_kloc": 1.27,
+          "pendientes": 11,
+          "pendientes_pct": 91.7,
+          "con_regla_que_coincide": 1,
+          "bloqueantes": 1,
+          "bloqueantes_por_kloc": 0.11,
+          "segundos": 14
+        }
+      }
+    },
+    "cand_B_literales3@0.5": {
+      "modelo": "cand_B_literales3.joblib",
+      "umbral_cli": 0.5,
+      "proyectos": {
+        "demo_microservices": {
+          "version_modelo": "0.4.0-candidato-B",
+          "archivos_analizados": 7,
+          "archivos_excluidos": 0,
+          "fragmentos": 30,
+          "lineas": 97,
+          "hallazgos": 19,
+          "hallazgos_por_kloc": 195.88,
+          "pendientes": 5,
+          "pendientes_pct": 26.3,
+          "con_regla_que_coincide": 9,
+          "bloqueantes": 8,
+          "bloqueantes_por_kloc": 82.47,
+          "vulnerabilidades": 12,
+          "detectadas": 9,
+          "categoria_equivocada": 1,
+          "no_detectadas": 2,
+          "recall": 0.75,
+          "hallazgos_sin_verdad": 9,
+          "detalle": [
+            {
+              "id": "demo-01",
+              "archivo": "orders/app.py",
+              "lineas": [
+                15,
+                15
+              ],
+              "esperadas": [
+                "A05:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A05:2025"
+              ],
+              "confianza": 1.0,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-02",
+              "archivo": "files/app.py",
+              "lineas": [
+                17,
+                17
+              ],
+              "esperadas": [
+                "A01:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A01:2025"
+              ],
+              "confianza": 0.9916,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-03",
+              "archivo": "files/app.py",
+              "lineas": [
+                23,
+                23
+              ],
+              "esperadas": [
+                "A01:2025",
+                "API7:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A01:2025",
+                "API7:2023"
+              ],
+              "confianza": 0.9907,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-04",
+              "archivo": "auth/app.js",
+              "lineas": [
+                13,
+                13
+              ],
+              "esperadas": [
+                "A04:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A04:2025"
+              ],
+              "confianza": 0.9294,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-05",
+              "archivo": "auth/app.js",
+              "lineas": [
+                18,
+                18
+              ],
+              "esperadas": [
+                "A04:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A04:2025"
+              ],
+              "confianza": 0.9875,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-06",
+              "archivo": "auth/app.js",
+              "lineas": [
+                32,
+                32
+              ],
+              "esperadas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A07:2025",
+                "API2:2023",
+                "API4:2023"
+              ],
+              "confianza": 0.8783,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-07",
+              "archivo": "catalog/app.js",
+              "lineas": [
+                9,
+                9
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-08",
+              "archivo": "catalog/app.js",
+              "lineas": [
+                13,
+                13
+              ],
+              "esperadas": [
+                "API4:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "API4:2023"
+              ],
+              "confianza": 0.9841,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-09",
+              "archivo": "docker-compose.yml",
+              "lineas": [
+                9,
+                11
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "confianza": 0.9697,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-10",
+              "archivo": "users/app.js",
+              "lineas": [
+                4,
+                7
+              ],
+              "esperadas": [
+                "A01:2025"
+              ],
+              "estado": "categoria_equivocada",
+              "encontradas": [
+                "API4:2023"
+              ],
+              "confianza": 0.6071,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-11",
+              "archivo": "files/Dockerfile",
+              "lineas": [
+                1,
+                7
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-12",
+              "archivo": "auth/app.js",
+              "lineas": [
+                9,
+                9
+              ],
+              "esperadas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "confianza": 0.9769,
+              "estado_verificacion": "potencial (requiere verificación)"
+            }
+          ],
+          "segundos": 5
+        }
+      },
+      "limpio": {
+        "vulnminer": {
+          "version_modelo": "0.4.0-candidato-B",
+          "archivos_analizados": 12,
+          "archivos_excluidos": 0,
+          "fragmentos": 150,
+          "lineas": 1556,
+          "hallazgos": 12,
+          "hallazgos_por_kloc": 7.71,
+          "pendientes": 6,
+          "pendientes_pct": 50.0,
+          "con_regla_que_coincide": 1,
+          "bloqueantes": 4,
+          "bloqueantes_por_kloc": 2.57,
+          "segundos": 7
+        },
+        "joblib": {
+          "version_modelo": "0.4.0-candidato-B",
+          "archivos_analizados": 44,
+          "archivos_excluidos": 27,
+          "fragmentos": 886,
+          "lineas": 9455,
+          "hallazgos": 221,
+          "hallazgos_por_kloc": 23.37,
+          "pendientes": 107,
+          "pendientes_pct": 48.4,
+          "con_regla_que_coincide": 1,
+          "bloqueantes": 114,
+          "bloqueantes_por_kloc": 12.06,
+          "segundos": 21
+        }
+      }
+    },
+    "cand_B_literales3@0.6": {
+      "modelo": "cand_B_literales3.joblib",
+      "umbral_cli": 0.6,
+      "proyectos": {
+        "demo_microservices": {
+          "version_modelo": "0.4.0-candidato-B",
+          "archivos_analizados": 7,
+          "archivos_excluidos": 0,
+          "fragmentos": 30,
+          "lineas": 97,
+          "hallazgos": 16,
+          "hallazgos_por_kloc": 164.95,
+          "pendientes": 1,
+          "pendientes_pct": 6.2,
+          "con_regla_que_coincide": 9,
+          "bloqueantes": 8,
+          "bloqueantes_por_kloc": 82.47,
+          "vulnerabilidades": 12,
+          "detectadas": 9,
+          "categoria_equivocada": 1,
+          "no_detectadas": 2,
+          "recall": 0.75,
+          "hallazgos_sin_verdad": 6,
+          "detalle": [
+            {
+              "id": "demo-01",
+              "archivo": "orders/app.py",
+              "lineas": [
+                15,
+                15
+              ],
+              "esperadas": [
+                "A05:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A05:2025"
+              ],
+              "confianza": 1.0,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-02",
+              "archivo": "files/app.py",
+              "lineas": [
+                17,
+                17
+              ],
+              "esperadas": [
+                "A01:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A01:2025"
+              ],
+              "confianza": 0.9916,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-03",
+              "archivo": "files/app.py",
+              "lineas": [
+                23,
+                23
+              ],
+              "esperadas": [
+                "A01:2025",
+                "API7:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A01:2025"
+              ],
+              "confianza": 0.9907,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-04",
+              "archivo": "auth/app.js",
+              "lineas": [
+                13,
+                13
+              ],
+              "esperadas": [
+                "A04:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A04:2025"
+              ],
+              "confianza": 0.9294,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-05",
+              "archivo": "auth/app.js",
+              "lineas": [
+                18,
+                18
+              ],
+              "esperadas": [
+                "A04:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A04:2025"
+              ],
+              "confianza": 0.9875,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-06",
+              "archivo": "auth/app.js",
+              "lineas": [
+                32,
+                32
+              ],
+              "esperadas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A07:2025",
+                "API2:2023",
+                "API4:2023"
+              ],
+              "confianza": 0.8783,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-07",
+              "archivo": "catalog/app.js",
+              "lineas": [
+                9,
+                9
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-08",
+              "archivo": "catalog/app.js",
+              "lineas": [
+                13,
+                13
+              ],
+              "esperadas": [
+                "API4:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "API4:2023"
+              ],
+              "confianza": 0.9841,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-09",
+              "archivo": "docker-compose.yml",
+              "lineas": [
+                9,
+                11
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "confianza": 0.9697,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-10",
+              "archivo": "users/app.js",
+              "lineas": [
+                4,
+                7
+              ],
+              "esperadas": [
+                "A01:2025"
+              ],
+              "estado": "categoria_equivocada",
+              "encontradas": [
+                "API4:2023"
+              ],
+              "confianza": 0.6071,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-11",
+              "archivo": "files/Dockerfile",
+              "lineas": [
+                1,
+                7
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-12",
+              "archivo": "auth/app.js",
+              "lineas": [
+                9,
+                9
+              ],
+              "esperadas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "confianza": 0.9769,
+              "estado_verificacion": "potencial (requiere verificación)"
+            }
+          ],
+          "segundos": 5
+        }
+      },
+      "limpio": {
+        "vulnminer": {
+          "version_modelo": "0.4.0-candidato-B",
+          "archivos_analizados": 12,
+          "archivos_excluidos": 0,
+          "fragmentos": 150,
+          "lineas": 1556,
+          "hallazgos": 9,
+          "hallazgos_por_kloc": 5.78,
+          "pendientes": 7,
+          "pendientes_pct": 77.8,
+          "con_regla_que_coincide": 1,
+          "bloqueantes": 2,
+          "bloqueantes_por_kloc": 1.29,
+          "segundos": 7
+        },
+        "joblib": {
+          "version_modelo": "0.4.0-candidato-B",
+          "archivos_analizados": 44,
+          "archivos_excluidos": 27,
+          "fragmentos": 886,
+          "lineas": 9455,
+          "hallazgos": 148,
+          "hallazgos_por_kloc": 15.65,
+          "pendientes": 84,
+          "pendientes_pct": 56.8,
+          "con_regla_que_coincide": 1,
+          "bloqueantes": 64,
+          "bloqueantes_por_kloc": 6.77,
+          "segundos": 17
+        }
+      }
+    },
+    "cand_B_literales3@0.7": {
+      "modelo": "cand_B_literales3.joblib",
+      "umbral_cli": 0.7,
+      "proyectos": {
+        "demo_microservices": {
+          "version_modelo": "0.4.0-candidato-B",
+          "archivos_analizados": 7,
+          "archivos_excluidos": 0,
+          "fragmentos": 30,
+          "lineas": 97,
+          "hallazgos": 15,
+          "hallazgos_por_kloc": 154.64,
+          "pendientes": 2,
+          "pendientes_pct": 13.3,
+          "con_regla_que_coincide": 9,
+          "bloqueantes": 7,
+          "bloqueantes_por_kloc": 72.16,
+          "vulnerabilidades": 12,
+          "detectadas": 9,
+          "categoria_equivocada": 1,
+          "no_detectadas": 2,
+          "recall": 0.75,
+          "hallazgos_sin_verdad": 5,
+          "detalle": [
+            {
+              "id": "demo-01",
+              "archivo": "orders/app.py",
+              "lineas": [
+                15,
+                15
+              ],
+              "esperadas": [
+                "A05:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A05:2025"
+              ],
+              "confianza": 1.0,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-02",
+              "archivo": "files/app.py",
+              "lineas": [
+                17,
+                17
+              ],
+              "esperadas": [
+                "A01:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A01:2025"
+              ],
+              "confianza": 0.9916,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-03",
+              "archivo": "files/app.py",
+              "lineas": [
+                23,
+                23
+              ],
+              "esperadas": [
+                "A01:2025",
+                "API7:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A01:2025"
+              ],
+              "confianza": 0.9907,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-04",
+              "archivo": "auth/app.js",
+              "lineas": [
+                13,
+                13
+              ],
+              "esperadas": [
+                "A04:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A04:2025"
+              ],
+              "confianza": 0.9294,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-05",
+              "archivo": "auth/app.js",
+              "lineas": [
+                18,
+                18
+              ],
+              "esperadas": [
+                "A04:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A04:2025"
+              ],
+              "confianza": 0.9875,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-06",
+              "archivo": "auth/app.js",
+              "lineas": [
+                32,
+                32
+              ],
+              "esperadas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "confianza": 0.8783,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-07",
+              "archivo": "catalog/app.js",
+              "lineas": [
+                9,
+                9
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-08",
+              "archivo": "catalog/app.js",
+              "lineas": [
+                13,
+                13
+              ],
+              "esperadas": [
+                "API4:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "API4:2023"
+              ],
+              "confianza": 0.9841,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-09",
+              "archivo": "docker-compose.yml",
+              "lineas": [
+                9,
+                11
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "confianza": 0.9697,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-10",
+              "archivo": "users/app.js",
+              "lineas": [
+                4,
+                7
+              ],
+              "esperadas": [
+                "A01:2025"
+              ],
+              "estado": "categoria_equivocada",
+              "encontradas": [
+                "API4:2023"
+              ],
+              "confianza": 0.6071,
+              "estado_verificacion": "pendiente de revisión (evidencia insuficiente)"
+            },
+            {
+              "id": "demo-11",
+              "archivo": "files/Dockerfile",
+              "lineas": [
+                1,
+                7
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-12",
+              "archivo": "auth/app.js",
+              "lineas": [
+                9,
+                9
+              ],
+              "esperadas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "confianza": 0.9769,
+              "estado_verificacion": "potencial (requiere verificación)"
+            }
+          ],
+          "segundos": 5
+        }
+      },
+      "limpio": {
+        "vulnminer": {
+          "version_modelo": "0.4.0-candidato-B",
+          "archivos_analizados": 12,
+          "archivos_excluidos": 0,
+          "fragmentos": 150,
+          "lineas": 1556,
+          "hallazgos": 3,
+          "hallazgos_por_kloc": 1.93,
+          "pendientes": 1,
+          "pendientes_pct": 33.3,
+          "con_regla_que_coincide": 1,
+          "bloqueantes": 2,
+          "bloqueantes_por_kloc": 1.29,
+          "segundos": 6
+        },
+        "joblib": {
+          "version_modelo": "0.4.0-candidato-B",
+          "archivos_analizados": 44,
+          "archivos_excluidos": 27,
+          "fragmentos": 886,
+          "lineas": 9455,
+          "hallazgos": 92,
+          "hallazgos_por_kloc": 9.73,
+          "pendientes": 73,
+          "pendientes_pct": 79.3,
+          "con_regla_que_coincide": 1,
+          "bloqueantes": 19,
+          "bloqueantes_por_kloc": 2.01,
+          "segundos": 15
+        }
+      }
+    },
+    "cand_B_literales3@0.8": {
+      "modelo": "cand_B_literales3.joblib",
+      "umbral_cli": 0.8,
+      "proyectos": {
+        "demo_microservices": {
+          "version_modelo": "0.4.0-candidato-B",
+          "archivos_analizados": 7,
+          "archivos_excluidos": 0,
+          "fragmentos": 30,
+          "lineas": 97,
+          "hallazgos": 14,
+          "hallazgos_por_kloc": 144.33,
+          "pendientes": 2,
+          "pendientes_pct": 14.3,
+          "con_regla_que_coincide": 9,
+          "bloqueantes": 7,
+          "bloqueantes_por_kloc": 72.16,
+          "vulnerabilidades": 12,
+          "detectadas": 9,
+          "categoria_equivocada": 0,
+          "no_detectadas": 3,
+          "recall": 0.75,
+          "hallazgos_sin_verdad": 5,
+          "detalle": [
+            {
+              "id": "demo-01",
+              "archivo": "orders/app.py",
+              "lineas": [
+                15,
+                15
+              ],
+              "esperadas": [
+                "A05:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A05:2025"
+              ],
+              "confianza": 1.0,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-02",
+              "archivo": "files/app.py",
+              "lineas": [
+                17,
+                17
+              ],
+              "esperadas": [
+                "A01:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A01:2025"
+              ],
+              "confianza": 0.9916,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-03",
+              "archivo": "files/app.py",
+              "lineas": [
+                23,
+                23
+              ],
+              "esperadas": [
+                "A01:2025",
+                "API7:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A01:2025"
+              ],
+              "confianza": 0.9907,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-04",
+              "archivo": "auth/app.js",
+              "lineas": [
+                13,
+                13
+              ],
+              "esperadas": [
+                "A04:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A04:2025"
+              ],
+              "confianza": 0.9294,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-05",
+              "archivo": "auth/app.js",
+              "lineas": [
+                18,
+                18
+              ],
+              "esperadas": [
+                "A04:2025"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A04:2025"
+              ],
+              "confianza": 0.9875,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-06",
+              "archivo": "auth/app.js",
+              "lineas": [
+                32,
+                32
+              ],
+              "esperadas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "confianza": 0.8783,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-07",
+              "archivo": "catalog/app.js",
+              "lineas": [
+                9,
+                9
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-08",
+              "archivo": "catalog/app.js",
+              "lineas": [
+                13,
+                13
+              ],
+              "esperadas": [
+                "API4:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "API4:2023"
+              ],
+              "confianza": 0.9841,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-09",
+              "archivo": "docker-compose.yml",
+              "lineas": [
+                9,
+                11
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "confianza": 0.9697,
+              "estado_verificacion": "potencial (requiere verificación)"
+            },
+            {
+              "id": "demo-10",
+              "archivo": "users/app.js",
+              "lineas": [
+                4,
+                7
+              ],
+              "esperadas": [
+                "A01:2025"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-11",
+              "archivo": "files/Dockerfile",
+              "lineas": [
+                1,
+                7
+              ],
+              "esperadas": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "estado": "no_detectada",
+              "encontradas": [],
+              "confianza": null,
+              "estado_verificacion": null
+            },
+            {
+              "id": "demo-12",
+              "archivo": "auth/app.js",
+              "lineas": [
+                9,
+                9
+              ],
+              "esperadas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "estado": "detectada",
+              "encontradas": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "confianza": 0.9769,
+              "estado_verificacion": "potencial (requiere verificación)"
+            }
+          ],
+          "segundos": 4
+        }
+      },
+      "limpio": {
+        "vulnminer": {
+          "version_modelo": "0.4.0-candidato-B",
+          "archivos_analizados": 12,
+          "archivos_excluidos": 0,
+          "fragmentos": 150,
+          "lineas": 1556,
+          "hallazgos": 2,
+          "hallazgos_por_kloc": 1.29,
+          "pendientes": 1,
+          "pendientes_pct": 50.0,
+          "con_regla_que_coincide": 1,
+          "bloqueantes": 1,
+          "bloqueantes_por_kloc": 0.64,
+          "segundos": 7
+        },
+        "joblib": {
+          "version_modelo": "0.4.0-candidato-B",
+          "archivos_analizados": 44,
+          "archivos_excluidos": 27,
+          "fragmentos": 886,
+          "lineas": 9455,
+          "hallazgos": 42,
+          "hallazgos_por_kloc": 4.44,
+          "pendientes": 39,
+          "pendientes_pct": 92.9,
+          "con_regla_que_coincide": 1,
+          "bloqueantes": 3,
+          "bloqueantes_por_kloc": 0.32,
+          "segundos": 12
+        }
+      }
+    }
+  }
+}

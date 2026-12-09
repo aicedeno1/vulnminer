@@ -3,6 +3,25 @@
 | Archivo | Qué es |
 |---|---|
 | `vulnminer_baseline.joblib` | El modelo que usa la CLI, versión **0.3.0**. Se carga con `joblib.load` y no se reentrena al ejecutar la CLI |
+| `vulnminer_v2_candidato_A.joblib` | **Candidato**, versión `0.4.0-candidato-A`: la misma receta con la representación v2 (reglas + estructura como columnas, `src/vulnminer/representacion_v2.py`). **No es el modelo por defecto**: la CLI lo usa solo con `--model models/vulnminer_v2_candidato_A.joblib`. Lo medido está en [`../docs/modelo/fiabilidad_a_b.md`](../docs/modelo/fiabilidad_a_b.md) |
+
+### Candidato A: cómo usarlo y qué esperar
+
+```bash
+vulnminer scan <proyecto> --model models/vulnminer_v2_candidato_A.joblib --threshold 0.8
+```
+
+- **El umbral importa.** Con el valor por defecto (0,5) no mejora al 0.3.0 fuera del demo. Con `--threshold 0.8` detecta 13 de
+  47 vulnerabilidades externas (el 0.3.0 con 0,5, 15) con entre 4 y 55 veces menos bloqueantes en código limpio.
+- **El recall es bajo** (28 %) y casi no ve control de acceso. **Java no se analiza:** la CLI descubre los `.java` pero no los clasifica
+  (`LENGUAJES_SIN_MODELO`). No sirve como garantía de que un proyecto esté limpio.
+- **No hay una regla validada para decidir «este proyecto tiene vulnerabilidades».** La mejor probada (1,012 bloqueantes por 1000 líneas)
+  acertó 10 de 13 en proyectos reservados y el criterio era 12 de 13: ordena bien (AUC 0,9) pero da falsos positivos en proyectos chicos y
+  en bibliotecas que generan SQL. Úsalo para priorizar qué revisar, no como veredicto. Ver
+  [`../docs/modelo/ampliacion_banco.md`](../docs/modelo/ampliacion_banco.md).
+- Se regenera con `python scripts/construir_candidato_v2.py --config v2_indicadores --salida models/vulnminer_v2_candidato_A.joblib
+  --version 0.4.0-candidato-A` (unos 3 minutos; con la misma versión de scikit-learn). No usa `test`.
+- Está entrenado con train + val del dataset v1, como el 0.3.0.
 
 ## Qué hay dentro
 

@@ -1,0 +1,158 @@
+{
+  "combinacion": "vulnminer_v2_candidato_A@0.8",
+  "regla": "bloqueantes_por_kloc",
+  "corte": 1.012,
+  "proyectos": 13,
+  "aciertos": 10,
+  "exactitud": 0.769,
+  "wilson_95": [
+    0.497,
+    0.918
+  ],
+  "sensibilidad": 1.0,
+  "especificidad": 0.571,
+  "auc": 0.905,
+  "fallan": [
+    "knex",
+    "realworld-django",
+    "json-server"
+  ],
+  "minimo_aciertos": 12,
+  "cumple_el_criterio": false,
+  "por_tipo": {
+    "aplicacion": {
+      "aciertos": 6,
+      "de": 8,
+      "fallan": [
+        "realworld-django",
+        "json-server"
+      ]
+    },
+    "biblioteca": {
+      "aciertos": 4,
+      "de": 5,
+      "fallan": [
+        "knex"
+      ]
+    }
+  },
+  "filas": [
+    {
+      "proyecto": "vulnerable-node",
+      "es_vulnerable": true,
+      "tipo": "aplicacion",
+      "lineas": 1328,
+      "valor": 15.06,
+      "dice_vulnerable": true,
+      "acierta": true
+    },
+    {
+      "proyecto": "pixi",
+      "es_vulnerable": true,
+      "tipo": "aplicacion",
+      "lineas": 1907,
+      "valor": 4.719,
+      "dice_vulnerable": true,
+      "acierta": true
+    },
+    {
+      "proyecto": "juice-shop",
+      "es_vulnerable": true,
+      "tipo": "aplicacion",
+      "lineas": 21402,
+      "valor": 1.168,
+      "dice_vulnerable": true,
+      "acierta": true
+    },
+    {
+      "proyecto": "tiredful-api",
+      "es_vulnerable": true,
+      "tipo": "aplicacion",
+      "lineas": 662,
+      "valor": 6.042,
+      "dice_vulnerable": true,
+      "acierta": true
+    },
+    {
+      "proyecto": "vulnshop",
+      "es_vulnerable": true,
+      "tipo": "aplicacion",
+      "lineas": 2198,
+      "valor": 5.46,
+      "dice_vulnerable": true,
+      "acierta": true
+    },
+    {
+      "proyecto": "lets-be-bad-guys",
+      "es_vulnerable": true,
+      "tipo": "aplicacion",
+      "lineas": 336,
+      "valor": 2.976,
+      "dice_vulnerable": true,
+      "acierta": true
+    },
+    {
+      "proyecto": "koa",
+      "es_vulnerable": false,
+      "tipo": "biblioteca",
+      "lineas": 934,
+      "valor": 0.0,
+      "dice_vulnerable": false,
+      "acierta": true
+    },
+    {
+      "proyecto": "hapi",
+      "es_vulnerable": false,
+      "tipo": "biblioteca",
+      "lineas": 4472,
+      "valor": 0.224,
+      "dice_vulnerable": false,
+      "acierta": true
+    },
+    {
+      "proyecto": "knex",
+      "es_vulnerable": false,
+      "tipo": "biblioteca",
+      "lineas": 24297,
+      "valor": 1.893,
+      "dice_vulnerable": true,
+      "acierta": false
+    },
+    {
+      "proyecto": "starlette",
+      "es_vulnerable": false,
+      "tipo": "biblioteca",
+      "lineas": 6605,
+      "valor": 0.303,
+      "dice_vulnerable": false,
+      "acierta": true
+    },
+    {
+      "proyecto": "httpx",
+      "es_vulnerable": false,
+      "tipo": "biblioteca",
+      "lineas": 6550,
+      "valor": 0.305,
+      "dice_vulnerable": false,
+      "acierta": true
+    },
+    {
+      "proyecto": "realworld-django",
+      "es_vulnerable": false,
+      "tipo": "aplicacion",
+      "lineas": 772,
+      "valor": 3.886,
+      "dice_vulnerable": true,
+      "acierta": false
+    },
+    {
+      "proyecto": "json-server",
+      "es_vulnerable": false,
+      "tipo": "aplicacion",
+      "lineas": 738,
+      "valor": 1.355,
+      "dice_vulnerable": true,
+      "acierta": false
+    }
+  ]
+}

@@ -32,6 +32,12 @@ def parser() -> argparse.ArgumentParser:
                       help="máximo de hallazgos que se detallan en consola (0 = todos); los reportes los incluyen todos")
     scan.add_argument("--explain", choices=("shap", "lime"), default="shap",
                       help="explicación por tokens de cada hallazgo: shap (SHAP lineal, rápido) o lime (lento)")
+    scan.add_argument("--no-exclude", action="store_true",
+                      help="analiza también los archivos que se excluyen por defecto (minificados, librerías de "
+                           "terceros, JavaScript de static/public/assets, pruebas, migraciones y código generado)")
+    scan.add_argument("--analyze-all", action="store_true",
+                      help="analiza también el código que no pertenece a ningún microservicio (monolitos, aplicaciones "
+                           "sin marcador de servicio); sus hallazgos salen con el servicio «(sin servicio)»")
     return p
 
 
@@ -62,7 +68,7 @@ def escanear(args: argparse.Namespace) -> dict:
     categorias = seleccionar_estandares(catalogo, {x.strip().lower() for x in args.standards.split(",") if x.strip()})
     if not 0 <= args.threshold <= 1:
         raise ValueError("--threshold debe estar entre 0 y 1")
-    archivos = descubrir(raiz)
+    archivos = descubrir(raiz, incluir_todo=getattr(args, "analyze_all", False))
     servicios = listar_microservicios(archivos)
     if not servicios:
         raise SinMicroservicios(raiz)
@@ -72,9 +78,17 @@ def escanear(args: argparse.Namespace) -> dict:
     explicar = getattr(predictor, "explicar_lime" if metodo == "lime" else "explicar_tokens", None)
     hallazgos = []
     fragmentos_analizados = 0
+    lineas_analizadas = 0  # líneas con código de los fragmentos que llegaron al modelo (para medir hallazgos por 1000 líneas)
     de_servicios = [a for a in archivos if a["microservicio"]]
     # Dependencias y OpenAPI se cuentan pero no se clasifican: el modelo no vio ese tipo de archivos al entrenar.
-    clasificables = [a for a in de_servicios if a["lenguaje"] not in LENGUAJES_SIN_MODELO]
+    candidatos = [a for a in de_servicios if a["lenguaje"] not in LENGUAJES_SIN_MODELO]
+    # Minificados, librerías de terceros, pruebas, migraciones y código generado dan ruido: se cuentan, no se analizan.
+    excluidos = [] if getattr(args, "no_exclude", False) else [a for a in candidatos if a.get("excluido")]
+    ids_excluidos = {id(a) for a in excluidos}
+    clasificables = [a for a in candidatos if id(a) not in ids_excluidos]
+    excluidos_por_motivo: dict[str, int] = {}
+    for a in excluidos:
+        excluidos_por_motivo[a["excluido"]] = excluidos_por_motivo.get(a["excluido"], 0) + 1
     for item in clasificables:
         texto = item["ruta"].read_text(encoding="utf-8", errors="replace")
         for fr in fragmentar(texto, item["lenguaje"]):
@@ -87,6 +101,7 @@ def escanear(args: argparse.Namespace) -> dict:
                 continue
             codigo = "\n".join(linea for _, linea in numeradas)  # igual que quitar_comentarios(fr.texto)
             fragmentos_analizados += 1
+            lineas_analizadas += len(numeradas)
             etiquetas, confianza = predictor.predecir(codigo)
             etiquetas = [etiqueta for etiqueta in etiquetas if etiqueta in permitidas]
             if not etiquetas:
@@ -138,9 +153,11 @@ def escanear(args: argparse.Namespace) -> dict:
                "raiz": str(raiz), "proyecto": raiz.name,
                "estandares": args.standards, "categorias_disponibles": categorias,
                "microservicios": servicios,
-               "archivos_analizados": len(clasificables), "archivos_sin_modelo": len(de_servicios) - len(clasificables),
+               "archivos_analizados": len(clasificables),
+               "archivos_sin_modelo": len(de_servicios) - len(candidatos),
+               "archivos_excluidos": len(excluidos), "excluidos_por_motivo": excluidos_por_motivo,
                "archivos_fuera_de_microservicios": len(archivos) - len(de_servicios),
-               "fragmentos_analizados": fragmentos_analizados,
+               "fragmentos_analizados": fragmentos_analizados, "lineas_analizadas": lineas_analizadas,
                "hallazgos": hallazgos}
     reporte["resumen_por_categoria"] = resumen_por_categoria(reporte)
     return reporte

@@ -4,8 +4,8 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from vulnminer.descubrimiento import (LENGUAJES_SIN_MODELO, RAIZ_SERVICIO, descubrir, listar_microservicios,
-                                      microservicio_de)
+from vulnminer.descubrimiento import (LENGUAJES_SIN_MODELO, RAIZ_SERVICIO, SIN_SERVICIO, descubrir,
+                                      listar_microservicios, microservicio_de, motivo_exclusion)
 
 
 def crear(raiz: Path, archivos) -> None:
@@ -96,6 +96,111 @@ class Microservicios(unittest.TestCase):
         self.assertEqual(microservicio_de("docker-compose.yml", set(), "docker-compose"), RAIZ_SERVICIO)
         self.assertEqual(microservicio_de("Dockerfile", set(), "dockerfile"), RAIZ_SERVICIO)
         self.assertIsNone(microservicio_de("setup.py", set(), "python"))
+
+
+class Exclusiones(unittest.TestCase):
+    """Archivos de código de un microservicio que dan ruido: se marcan con `excluido` y la CLI no los analiza."""
+
+    def test_motivos(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp) / "tienda"
+            crear(raiz, {"api/package.json": "{}", "api/server.js": "x = 1\n",
+                         "api/public/jquery.min.js": "x = 1\n", "api/public/app.bundle.js": "x = 1\n",
+                         "api/public/vendor/raphael.js": "x = 1\n",
+                         "api/tests/helpers.py": "x = 1\n", "api/test_api.py": "x = 1\n", "api/api_test.py": "x = 1\n",
+                         "api/src/users.spec.ts": "x = 1\n", "api/src/users.test.js": "x = 1\n",
+                         "api/migrations/0001_initial.py": "x = 1\n", "api/proto/service_pb2.py": "x = 1\n",
+                         "api/src/tipos.d.ts": "x = 1\n",
+                         "api/public/bundle_largo.js": "var a=" + "1+" * 800 + "1;\n"})
+            motivos = {a["relativa"]: a["excluido"] for a in descubrir(raiz)}
+            self.assertIsNone(motivos["api/server.js"])
+            self.assertEqual(motivos["api/public/jquery.min.js"], "minificado")
+            self.assertEqual(motivos["api/public/app.bundle.js"], "minificado")
+            self.assertEqual(motivos["api/public/bundle_largo.js"], "minificado")  # por contenido: línea de 1 600 caracteres
+            self.assertEqual(motivos["api/public/vendor/raphael.js"], "vendor")
+            for archivo in ("api/tests/helpers.py", "api/test_api.py", "api/api_test.py", "api/src/users.spec.ts",
+                            "api/src/users.test.js"):
+                self.assertEqual(motivos[archivo], "pruebas", archivo)
+            self.assertEqual(motivos["api/migrations/0001_initial.py"], "migraciones")
+            self.assertEqual(motivos["api/proto/service_pb2.py"], "generado")
+            self.assertEqual(motivos["api/src/tipos.d.ts"], "generado")
+
+    def test_las_configuraciones_nunca_se_excluyen(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp) / "tienda"
+            crear(raiz, ["api/tests/Dockerfile", "api/vendor/requirements.txt", "api/package.json"])
+            self.assertTrue(all(a["excluido"] is None for a in descubrir(raiz)))
+
+    def test_un_nombre_parecido_no_es_una_prueba(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp) / "tienda"
+            crear(raiz, ["api/package.json", "api/attestation.js", "api/contest.py", "api/latest/app.py"])
+            self.assertTrue(all(a["excluido"] is None for a in descubrir(raiz)))
+
+    def test_motivo_exclusion_sin_ruta_no_lee_contenido(self):
+        self.assertIsNone(motivo_exclusion(("api",), "app.js", "javascript"))
+        self.assertEqual(motivo_exclusion(("api", "Tests"), "app.js", "javascript"), "pruebas")
+
+    def test_recursos_del_navegador_y_librerias_de_terceros(self):
+        """jquery, bootstrap, three.js… sin minificar ni en vendor/ no son código del servicio."""
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp) / "tienda"
+            crear(raiz, {"web/package.json": "{}",
+                         "web/static/jquery/jquery.js": "x = 1\n", "web/static/bootstrap/js/bootstrap.js": "x = 1\n",
+                         "web/public/js/angular-route.js": "x = 1\n", "web/src/assets/private/three.js": "x = 1\n",
+                         "web/src/assets/tipos.ts": "x = 1\n", "web/static/materialize.js": "x = 1\n",
+                         "web/lib/jquery-3.3.1.js": "x = 1\n", "web/js/jquery.sparkline.js": "x = 1\n",
+                         "web/src/server.js": "x = 1\n", "web/src/bootstrap.js": "x = 1\n", "web/src/three.ts": "x = 1\n",
+                         "web/src/jqueryish.js": "x = 1\n", "web/static/helpers.py": "x = 1\n", "web/static/Dockerfile": "FROM x\n"})
+            motivos = {a["relativa"]: a["excluido"] for a in descubrir(raiz)}
+            for archivo in ("web/static/bootstrap/js/bootstrap.js", "web/public/js/angular-route.js",
+                            "web/src/assets/private/three.js", "web/src/assets/tipos.ts"):
+                self.assertEqual(motivos[archivo], "estaticos", archivo)
+            self.assertEqual(motivos["web/static/jquery/jquery.js"], "libreria")  # el nombre de la librería manda sobre la carpeta
+            self.assertEqual(motivos["web/static/materialize.js"], "libreria")
+            for archivo in ("web/lib/jquery-3.3.1.js", "web/js/jquery.sparkline.js"):
+                self.assertEqual(motivos[archivo], "libreria", archivo)
+            # Un `bootstrap.js` o `three.ts` fuera de las carpetas estáticas puede ser el arranque de la aplicación: se analiza.
+            for archivo in ("web/src/server.js", "web/src/bootstrap.js", "web/src/three.ts", "web/src/jqueryish.js",
+                            "web/static/helpers.py", "web/static/Dockerfile"):
+                self.assertIsNone(motivos[archivo], archivo)
+
+    def test_el_motivo_nuevo_se_informa(self):
+        self.assertEqual(motivo_exclusion(("api", "public"), "app.js", "javascript"), "estaticos")
+        self.assertEqual(motivo_exclusion(("api", "Static"), "app.js", "javascript"), "estaticos")  # sin distinguir mayúsculas
+        self.assertEqual(motivo_exclusion(("api",), "jquery.min.js", "javascript"), "minificado")  # lo anterior no cambia
+        self.assertEqual(motivo_exclusion(("api", "vendor"), "jquery.js", "javascript"), "vendor")
+        self.assertIsNone(motivo_exclusion(("api", "public"), "app.py", "python"))
+
+
+class CodigoFueraDeServicios(unittest.TestCase):
+    """`incluir_todo` (--analyze-all): el código que no es de ningún microservicio se agrupa en SIN_SERVICIO."""
+
+    def test_por_defecto_el_codigo_suelto_queda_fuera(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp) / "monolito"
+            crear(raiz, ["requirements.txt", "manage.py", "app/views.py", "Dockerfile"])
+            por_defecto = por_archivo(descubrir(raiz))
+            self.assertIsNone(por_defecto["app/views.py"])
+            self.assertIsNone(por_defecto["manage.py"])
+            self.assertEqual(listar_microservicios(descubrir(raiz)), [])
+
+    def test_con_incluir_todo_el_codigo_suelto_se_analiza(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp) / "monolito"
+            crear(raiz, ["requirements.txt", "manage.py", "app/views.py", "Dockerfile", "api/package.json", "api/x.js"])
+            servicios = por_archivo(descubrir(raiz, incluir_todo=True))
+            self.assertEqual(servicios["app/views.py"], SIN_SERVICIO)
+            self.assertEqual(servicios["manage.py"], SIN_SERVICIO)
+            self.assertEqual(servicios["api/x.js"], "api")           # un servicio real no cambia
+            self.assertEqual(servicios["Dockerfile"], RAIZ_SERVICIO)  # el despliegue sigue siendo la raíz
+            self.assertIsNone(servicios["requirements.txt"])         # las dependencias no son código
+            self.assertEqual(listar_microservicios(descubrir(raiz, incluir_todo=True)), [SIN_SERVICIO, "api"])
+
+    def test_microservicio_de_con_incluir_todo(self):
+        self.assertEqual(microservicio_de("scripts/x.py", {("api",)}, "python", incluir_todo=True), SIN_SERVICIO)
+        self.assertIsNone(microservicio_de("scripts/x.txt", {("api",)}, "dependencias", incluir_todo=True))
+        self.assertIsNone(microservicio_de("scripts/x.py", {("api",)}, "python"))
 
 
 class Archivos(unittest.TestCase):

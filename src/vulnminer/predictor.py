@@ -160,11 +160,12 @@ class Predictor:
         orden = [k for k in np.argsort(-aporte) if aporte[k] > 0][:n]
         tokens = []
         for k in orden:
-            # «palabras__x» / «caracteres__x» en un FeatureUnion; sin prefijo si es un solo vectorizador.
+            # «palabras__x» / «caracteres__x» en un FeatureUnion; sin prefijo si es un solo vectorizador. La
+            # representación v2 suma «reglas__x»: indicadores binarios de seguridad (reglas y estructura).
             nombre = str(self._nombres[presentes[k]])
-            tipo = next((p for p in ("palabras", "caracteres") if nombre.startswith(p + "__")), "palabras")
+            tipo = next((p for p in ("palabras", "caracteres", "reglas") if nombre.startswith(p + "__")), "palabras")
             token = nombre[len(tipo) + 2:] if nombre.startswith(tipo + "__") else nombre
-            tokens.append({"token": token, "tipo": "caracteres" if tipo == "caracteres" else "palabra",
+            tokens.append({"token": token, "tipo": {"caracteres": "caracteres", "reglas": "indicador"}.get(tipo, "palabra"),
                            "peso": round(float(aporte[k]), 4)})
         return tokens
 

@@ -1,0 +1,1439 @@
+{
+  "semilla": 0,
+  "C": 10,
+  "pliegues": 5,
+  "registros": {
+    "train": 1337,
+    "val": 288
+  },
+  "configuraciones": [
+    {
+      "nombre": "v1_base",
+      "descripcion": "Representación del 0.3.0 (palabras 1-2 + caracteres 3-5)",
+      "vocabulario_por": null,
+      "cv": {
+        "puntaje": 0.5569,
+        "f1_macro": 0.4695,
+        "f1_no_vulnerable": 0.6442,
+        "f1_vulnerable": 0.6886,
+        "desvio_entre_pliegues": 0.0484,
+        "por_categoria": {
+          "A01:2025": 0.4931,
+          "A02:2025": 0.6606,
+          "A04:2025": 0.3509,
+          "A05:2025": 0.6936,
+          "A07:2025": 0.1,
+          "API2:2023": 0.1163,
+          "API4:2023": 0.4516,
+          "API7:2023": 0.7059,
+          "API8:2023": 0.6535
+        }
+      },
+      "val": {
+        "puntaje": 0.5279,
+        "f1_macro": 0.4921,
+        "f1_no_vulnerable": 0.5637,
+        "f1_vulnerable": 0.6435,
+        "por_categoria": {
+          "A01:2025": 0.5333,
+          "A02:2025": 0.6923,
+          "A04:2025": 0.7647,
+          "A05:2025": 0.5565,
+          "A07:2025": 0.1333,
+          "API2:2023": 0.1667,
+          "API4:2023": 0.1905,
+          "API7:2023": 0.7826,
+          "API8:2023": 0.6087
+        }
+      },
+      "loso": {
+        "puntaje": 0.315,
+        "f1_macro": 0.0729,
+        "f1_no_vulnerable": 0.5571,
+        "f1_vulnerable": 0.3033,
+        "por_categoria": {
+          "A01:2025": 0.1067,
+          "A02:2025": 0.0656,
+          "A04:2025": 0.1682,
+          "A05:2025": 0.0103,
+          "A07:2025": 0.1151,
+          "API2:2023": 0.1562,
+          "API4:2023": 0.0,
+          "API7:2023": 0.0,
+          "API8:2023": 0.0339
+        },
+        "por_fuente": {
+          "codeql": {
+            "filas": 456,
+            "vulnerables": 400,
+            "recall_deteccion": 0.302,
+            "recall_categorias": 0.026,
+            "fpr_no_vulnerables": 0.161
+          },
+          "controlado": {
+            "filas": 74,
+            "vulnerables": 37,
+            "recall_deteccion": 0.27,
+            "recall_categorias": 0.0,
+            "fpr_no_vulnerables": 0.108
+          },
+          "crossvul": {
+            "filas": 488,
+            "vulnerables": 211,
+            "recall_deteccion": 0.213,
+            "recall_categorias": 0.139,
+            "fpr_no_vulnerables": 0.206
+          },
+          "cvefixes": {
+            "filas": 270,
+            "vulnerables": 266,
+            "recall_deteccion": 0.053,
+            "recall_categorias": 0.028,
+            "fpr_no_vulnerables": 0.0
+          },
+          "kics": {
+            "filas": 60,
+            "vulnerables": 35,
+            "recall_deteccion": 0.0,
+            "recall_categorias": 0.0,
+            "fpr_no_vulnerables": 0.08
+          },
+          "libreria": {
+            "filas": 264,
+            "vulnerables": 0,
+            "recall_deteccion": null,
+            "recall_categorias": null,
+            "fpr_no_vulnerables": 0.159
+          }
+        }
+      },
+      "segundos": 43
+    },
+    {
+      "nombre": "v2_credenciales",
+      "descripcion": "+ docstrings y valores de credenciales fuera",
+      "vocabulario_por": null,
+      "cv": {
+        "puntaje": 0.5596,
+        "f1_macro": 0.4742,
+        "f1_no_vulnerable": 0.6451,
+        "f1_vulnerable": 0.7084,
+        "desvio_entre_pliegues": 0.0447,
+        "por_categoria": {
+          "A01:2025": 0.5077,
+          "A02:2025": 0.6542,
+          "A04:2025": 0.3684,
+          "A05:2025": 0.7011,
+          "A07:2025": 0.1099,
+          "API2:2023": 0.1136,
+          "API4:2023": 0.4468,
+          "API7:2023": 0.7059,
+          "API8:2023": 0.66
+        }
+      },
+      "val": {
+        "puntaje": 0.5102,
+        "f1_macro": 0.4932,
+        "f1_no_vulnerable": 0.5272,
+        "f1_vulnerable": 0.6647,
+        "por_categoria": {
+          "A01:2025": 0.5172,
+          "A02:2025": 0.6923,
+          "A04:2025": 0.7429,
+          "A05:2025": 0.6129,
+          "A07:2025": 0.125,
+          "API2:2023": 0.1667,
+          "API4:2023": 0.1905,
+          "API7:2023": 0.7826,
+          "API8:2023": 0.6087
+        }
+      },
+      "loso": {
+        "puntaje": 0.312,
+        "f1_macro": 0.0721,
+        "f1_no_vulnerable": 0.5519,
+        "f1_vulnerable": 0.3333,
+        "por_categoria": {
+          "A01:2025": 0.0623,
+          "A02:2025": 0.1176,
+          "A04:2025": 0.1359,
+          "A05:2025": 0.0103,
+          "A07:2025": 0.1286,
+          "API2:2023": 0.1504,
+          "API4:2023": 0.009,
+          "API7:2023": 0.0,
+          "API8:2023": 0.0351
+        },
+        "por_fuente": {
+          "codeql": {
+            "filas": 456,
+            "vulnerables": 400,
+            "recall_deteccion": 0.362,
+            "recall_categorias": 0.019,
+            "fpr_no_vulnerables": 0.214
+          },
+          "controlado": {
+            "filas": 74,
+            "vulnerables": 37,
+            "recall_deteccion": 0.243,
+            "recall_categorias": 0.0,
+            "fpr_no_vulnerables": 0.108
+          },
+          "crossvul": {
+            "filas": 488,
+            "vulnerables": 211,
+            "recall_deteccion": 0.223,
+            "recall_categorias": 0.122,
+            "fpr_no_vulnerables": 0.224
+          },
+          "cvefixes": {
+            "filas": 270,
+            "vulnerables": 266,
+            "recall_deteccion": 0.049,
+            "recall_categorias": 0.024,
+            "fpr_no_vulnerables": 0.0
+          },
+          "kics": {
+            "filas": 60,
+            "vulnerables": 35,
+            "recall_deteccion": 0.057,
+            "recall_categorias": 0.029,
+            "fpr_no_vulnerables": 0.08
+          },
+          "libreria": {
+            "filas": 264,
+            "vulnerables": 0,
+            "recall_deteccion": null,
+            "recall_categorias": null,
+            "fpr_no_vulnerables": 0.193
+          }
+        }
+      },
+      "segundos": 38
+    },
+    {
+      "nombre": "v2_grupos3",
+      "descripcion": "+ vocabulario: palabras de ≥ 3 grupos",
+      "vocabulario_por": "grupo_particion",
+      "cv": {
+        "puntaje": 0.53,
+        "f1_macro": 0.4297,
+        "f1_no_vulnerable": 0.6302,
+        "f1_vulnerable": 0.6783,
+        "desvio_entre_pliegues": 0.057,
+        "por_categoria": {
+          "A01:2025": 0.5117,
+          "A02:2025": 0.5714,
+          "A04:2025": 0.2532,
+          "A05:2025": 0.6755,
+          "A07:2025": 0.0541,
+          "API2:2023": 0.0625,
+          "API4:2023": 0.433,
+          "API7:2023": 0.7083,
+          "API8:2023": 0.5974
+        }
+      },
+      "val": {
+        "puntaje": 0.5126,
+        "f1_macro": 0.4582,
+        "f1_no_vulnerable": 0.5669,
+        "f1_vulnerable": 0.6584,
+        "por_categoria": {
+          "A01:2025": 0.4526,
+          "A02:2025": 0.6667,
+          "A04:2025": 0.72,
+          "A05:2025": 0.5273,
+          "A07:2025": 0.0,
+          "API2:2023": 0.0,
+          "API4:2023": 0.1429,
+          "API7:2023": 0.9,
+          "API8:2023": 0.7143
+        }
+      },
+      "loso": {
+        "puntaje": 0.3031,
+        "f1_macro": 0.0486,
+        "f1_no_vulnerable": 0.5576,
+        "f1_vulnerable": 0.3494,
+        "por_categoria": {
+          "A01:2025": 0.1031,
+          "A02:2025": 0.0556,
+          "A04:2025": 0.0741,
+          "A05:2025": 0.0103,
+          "A07:2025": 0.0684,
+          "API2:2023": 0.0741,
+          "API4:2023": 0.0158,
+          "API7:2023": 0.0,
+          "API8:2023": 0.0357
+        },
+        "por_fuente": {
+          "codeql": {
+            "filas": 456,
+            "vulnerables": 400,
+            "recall_deteccion": 0.393,
+            "recall_categorias": 0.013,
+            "fpr_no_vulnerables": 0.214
+          },
+          "controlado": {
+            "filas": 74,
+            "vulnerables": 37,
+            "recall_deteccion": 0.216,
+            "recall_categorias": 0.0,
+            "fpr_no_vulnerables": 0.081
+          },
+          "crossvul": {
+            "filas": 488,
+            "vulnerables": 211,
+            "recall_deteccion": 0.227,
+            "recall_categorias": 0.13,
+            "fpr_no_vulnerables": 0.249
+          },
+          "cvefixes": {
+            "filas": 270,
+            "vulnerables": 266,
+            "recall_deteccion": 0.056,
+            "recall_categorias": 0.007,
+            "fpr_no_vulnerables": 0.0
+          },
+          "kics": {
+            "filas": 60,
+            "vulnerables": 35,
+            "recall_deteccion": 0.0,
+            "recall_categorias": 0.0,
+            "fpr_no_vulnerables": 0.08
+          },
+          "libreria": {
+            "filas": 264,
+            "vulnerables": 0,
+            "recall_deteccion": null,
+            "recall_categorias": null,
+            "fpr_no_vulnerables": 0.159
+          }
+        }
+      },
+      "segundos": 33
+    },
+    {
+      "nombre": "v2_proyectos2",
+      "descripcion": "+ vocabulario: palabras de ≥ 2 proyectos",
+      "vocabulario_por": "proyecto_origen",
+      "cv": {
+        "puntaje": 0.536,
+        "f1_macro": 0.4262,
+        "f1_no_vulnerable": 0.6458,
+        "f1_vulnerable": 0.6753,
+        "desvio_entre_pliegues": 0.0599,
+        "por_categoria": {
+          "A01:2025": 0.4888,
+          "A02:2025": 0.5412,
+          "A04:2025": 0.3059,
+          "A05:2025": 0.6731,
+          "A07:2025": 0.058,
+          "API2:2023": 0.0548,
+          "API4:2023": 0.4301,
+          "API7:2023": 0.6939,
+          "API8:2023": 0.5897
+        }
+      },
+      "val": {
+        "puntaje": 0.5437,
+        "f1_macro": 0.4838,
+        "f1_no_vulnerable": 0.6036,
+        "f1_vulnerable": 0.6379,
+        "por_categoria": {
+          "A01:2025": 0.4952,
+          "A02:2025": 0.7059,
+          "A04:2025": 0.7742,
+          "A05:2025": 0.605,
+          "A07:2025": 0.0,
+          "API2:2023": 0.0,
+          "API4:2023": 0.16,
+          "API7:2023": 0.9,
+          "API8:2023": 0.7143
+        }
+      },
+      "loso": {
+        "puntaje": 0.3048,
+        "f1_macro": 0.0492,
+        "f1_no_vulnerable": 0.5605,
+        "f1_vulnerable": 0.347,
+        "por_categoria": {
+          "A01:2025": 0.1263,
+          "A02:2025": 0.0333,
+          "A04:2025": 0.0267,
+          "A05:2025": 0.0104,
+          "A07:2025": 0.12,
+          "API2:2023": 0.0727,
+          "API4:2023": 0.0167,
+          "API7:2023": 0.0,
+          "API8:2023": 0.037
+        },
+        "por_fuente": {
+          "codeql": {
+            "filas": 456,
+            "vulnerables": 400,
+            "recall_deteccion": 0.38,
+            "recall_categorias": 0.015,
+            "fpr_no_vulnerables": 0.268
+          },
+          "controlado": {
+            "filas": 74,
+            "vulnerables": 37,
+            "recall_deteccion": 0.243,
+            "recall_categorias": 0.0,
+            "fpr_no_vulnerables": 0.135
+          },
+          "crossvul": {
+            "filas": 488,
+            "vulnerables": 211,
+            "recall_deteccion": 0.218,
+            "recall_categorias": 0.143,
+            "fpr_no_vulnerables": 0.227
+          },
+          "cvefixes": {
+            "filas": 270,
+            "vulnerables": 266,
+            "recall_deteccion": 0.068,
+            "recall_categorias": 0.014,
+            "fpr_no_vulnerables": 0.0
+          },
+          "kics": {
+            "filas": 60,
+            "vulnerables": 35,
+            "recall_deteccion": 0.0,
+            "recall_categorias": 0.0,
+            "fpr_no_vulnerables": 0.08
+          },
+          "libreria": {
+            "filas": 264,
+            "vulnerables": 0,
+            "recall_deteccion": null,
+            "recall_categorias": null,
+            "fpr_no_vulnerables": 0.144
+          }
+        }
+      },
+      "segundos": 35
+    },
+    {
+      "nombre": "v2_proyectos3",
+      "descripcion": "+ vocabulario: palabras de ≥ 3 proyectos",
+      "vocabulario_por": "proyecto_origen",
+      "cv": {
+        "puntaje": 0.5258,
+        "f1_macro": 0.4342,
+        "f1_no_vulnerable": 0.6174,
+        "f1_vulnerable": 0.6799,
+        "desvio_entre_pliegues": 0.054,
+        "por_categoria": {
+          "A01:2025": 0.4969,
+          "A02:2025": 0.5682,
+          "A04:2025": 0.3459,
+          "A05:2025": 0.6566,
+          "A07:2025": 0.058,
+          "API2:2023": 0.0541,
+          "API4:2023": 0.4421,
+          "API7:2023": 0.6939,
+          "API8:2023": 0.5926
+        }
+      },
+      "val": {
+        "puntaje": 0.5078,
+        "f1_macro": 0.4534,
+        "f1_no_vulnerable": 0.5622,
+        "f1_vulnerable": 0.6667,
+        "por_categoria": {
+          "A01:2025": 0.4688,
+          "A02:2025": 0.75,
+          "A04:2025": 0.6667,
+          "A05:2025": 0.4528,
+          "A07:2025": 0.0,
+          "API2:2023": 0.0,
+          "API4:2023": 0.1481,
+          "API7:2023": 0.8571,
+          "API8:2023": 0.7368
+        }
+      },
+      "loso": {
+        "puntaje": 0.3093,
+        "f1_macro": 0.0594,
+        "f1_no_vulnerable": 0.5592,
+        "f1_vulnerable": 0.3739,
+        "por_categoria": {
+          "A01:2025": 0.1192,
+          "A02:2025": 0.0328,
+          "A04:2025": 0.0667,
+          "A05:2025": 0.0154,
+          "A07:2025": 0.1286,
+          "API2:2023": 0.1212,
+          "API4:2023": 0.0157,
+          "API7:2023": 0.0,
+          "API8:2023": 0.0351
+        },
+        "por_fuente": {
+          "codeql": {
+            "filas": 456,
+            "vulnerables": 400,
+            "recall_deteccion": 0.405,
+            "recall_categorias": 0.023,
+            "fpr_no_vulnerables": 0.232
+          },
+          "controlado": {
+            "filas": 74,
+            "vulnerables": 37,
+            "recall_deteccion": 0.243,
+            "recall_categorias": 0.0,
+            "fpr_no_vulnerables": 0.081
+          },
+          "crossvul": {
+            "filas": 488,
+            "vulnerables": 211,
+            "recall_deteccion": 0.28,
+            "recall_categorias": 0.148,
+            "fpr_no_vulnerables": 0.278
+          },
+          "cvefixes": {
+            "filas": 270,
+            "vulnerables": 266,
+            "recall_deteccion": 0.071,
+            "recall_categorias": 0.017,
+            "fpr_no_vulnerables": 0.0
+          },
+          "kics": {
+            "filas": 60,
+            "vulnerables": 35,
+            "recall_deteccion": 0.0,
+            "recall_categorias": 0.0,
+            "fpr_no_vulnerables": 0.08
+          },
+          "libreria": {
+            "filas": 264,
+            "vulnerables": 0,
+            "recall_deteccion": null,
+            "recall_categorias": null,
+            "fpr_no_vulnerables": 0.148
+          }
+        }
+      },
+      "segundos": 33
+    },
+    {
+      "nombre": "v2_reglas",
+      "descripcion": "+ las reglas de reglas.py como columnas",
+      "vocabulario_por": null,
+      "cv": {
+        "puntaje": 0.5645,
+        "f1_macro": 0.4811,
+        "f1_no_vulnerable": 0.648,
+        "f1_vulnerable": 0.6578,
+        "desvio_entre_pliegues": 0.0286,
+        "por_categoria": {
+          "A01:2025": 0.4928,
+          "A02:2025": 0.6422,
+          "A04:2025": 0.5567,
+          "A05:2025": 0.7096,
+          "A07:2025": 0.1237,
+          "API2:2023": 0.1277,
+          "API4:2023": 0.3438,
+          "API7:2023": 0.6939,
+          "API8:2023": 0.64
+        }
+      },
+      "val": {
+        "puntaje": 0.5889,
+        "f1_macro": 0.5807,
+        "f1_no_vulnerable": 0.597,
+        "f1_vulnerable": 0.6494,
+        "por_categoria": {
+          "A01:2025": 0.5437,
+          "A02:2025": 0.8,
+          "A04:2025": 0.7826,
+          "A05:2025": 0.7097,
+          "A07:2025": 0.2353,
+          "API2:2023": 0.2857,
+          "API4:2023": 0.3333,
+          "API7:2023": 0.9,
+          "API8:2023": 0.6364
+        }
+      },
+      "loso": {
+        "puntaje": 0.3602,
+        "f1_macro": 0.1528,
+        "f1_no_vulnerable": 0.5676,
+        "f1_vulnerable": 0.4126,
+        "por_categoria": {
+          "A01:2025": 0.133,
+          "A02:2025": 0.1096,
+          "A04:2025": 0.4444,
+          "A05:2025": 0.3198,
+          "A07:2025": 0.1739,
+          "API2:2023": 0.1447,
+          "API4:2023": 0.0114,
+          "API7:2023": 0.0,
+          "API8:2023": 0.0385
+        },
+        "por_fuente": {
+          "codeql": {
+            "filas": 456,
+            "vulnerables": 400,
+            "recall_deteccion": 0.468,
+            "recall_categorias": 0.202,
+            "fpr_no_vulnerables": 0.304
+          },
+          "controlado": {
+            "filas": 74,
+            "vulnerables": 37,
+            "recall_deteccion": 0.27,
+            "recall_categorias": 0.0,
+            "fpr_no_vulnerables": 0.135
+          },
+          "crossvul": {
+            "filas": 488,
+            "vulnerables": 211,
+            "recall_deteccion": 0.294,
+            "recall_categorias": 0.183,
+            "fpr_no_vulnerables": 0.256
+          },
+          "cvefixes": {
+            "filas": 270,
+            "vulnerables": 266,
+            "recall_deteccion": 0.086,
+            "recall_categorias": 0.059,
+            "fpr_no_vulnerables": 0.0
+          },
+          "kics": {
+            "filas": 60,
+            "vulnerables": 35,
+            "recall_deteccion": 0.0,
+            "recall_categorias": 0.0,
+            "fpr_no_vulnerables": 0.04
+          },
+          "libreria": {
+            "filas": 264,
+            "vulnerables": 0,
+            "recall_deteccion": null,
+            "recall_categorias": null,
+            "fpr_no_vulnerables": 0.159
+          }
+        }
+      },
+      "segundos": 43
+    },
+    {
+      "nombre": "v2_estructura",
+      "descripcion": "+ indicadores estructurales (entrada, sumidero, contraparte segura)",
+      "vocabulario_por": null,
+      "cv": {
+        "puntaje": 0.5673,
+        "f1_macro": 0.4828,
+        "f1_no_vulnerable": 0.6517,
+        "f1_vulnerable": 0.7152,
+        "desvio_entre_pliegues": 0.0491,
+        "por_categoria": {
+          "A01:2025": 0.5306,
+          "A02:2025": 0.6374,
+          "A04:2025": 0.5913,
+          "A05:2025": 0.7026,
+          "A07:2025": 0.0899,
+          "API2:2023": 0.0885,
+          "API4:2023": 0.3878,
+          "API7:2023": 0.6667,
+          "API8:2023": 0.6506
+        }
+      },
+      "val": {
+        "puntaje": 0.5562,
+        "f1_macro": 0.5479,
+        "f1_no_vulnerable": 0.5645,
+        "f1_vulnerable": 0.6707,
+        "por_categoria": {
+          "A01:2025": 0.5172,
+          "A02:2025": 0.7778,
+          "A04:2025": 0.4762,
+          "A05:2025": 0.7571,
+          "A07:2025": 0.2857,
+          "API2:2023": 0.3,
+          "API4:2023": 0.1667,
+          "API7:2023": 0.9,
+          "API8:2023": 0.75
+        }
+      },
+      "loso": {
+        "puntaje": 0.3406,
+        "f1_macro": 0.1259,
+        "f1_no_vulnerable": 0.5553,
+        "f1_vulnerable": 0.411,
+        "por_categoria": {
+          "A01:2025": 0.2381,
+          "A02:2025": 0.1348,
+          "A04:2025": 0.4655,
+          "A05:2025": 0.0737,
+          "A07:2025": 0.0792,
+          "API2:2023": 0.08,
+          "API4:2023": 0.0,
+          "API7:2023": 0.0,
+          "API8:2023": 0.0615
+        },
+        "por_fuente": {
+          "codeql": {
+            "filas": 456,
+            "vulnerables": 400,
+            "recall_deteccion": 0.458,
+            "recall_categorias": 0.106,
+            "fpr_no_vulnerables": 0.411
+          },
+          "controlado": {
+            "filas": 74,
+            "vulnerables": 37,
+            "recall_deteccion": 0.351,
+            "recall_categorias": 0.0,
+            "fpr_no_vulnerables": 0.27
+          },
+          "crossvul": {
+            "filas": 488,
+            "vulnerables": 211,
+            "recall_deteccion": 0.299,
+            "recall_categorias": 0.178,
+            "fpr_no_vulnerables": 0.289
+          },
+          "cvefixes": {
+            "filas": 270,
+            "vulnerables": 266,
+            "recall_deteccion": 0.09,
+            "recall_categorias": 0.069,
+            "fpr_no_vulnerables": 0.0
+          },
+          "kics": {
+            "filas": 60,
+            "vulnerables": 35,
+            "recall_deteccion": 0.057,
+            "recall_categorias": 0.029,
+            "fpr_no_vulnerables": 0.08
+          },
+          "libreria": {
+            "filas": 264,
+            "vulnerables": 0,
+            "recall_deteccion": null,
+            "recall_categorias": null,
+            "fpr_no_vulnerables": 0.144
+          }
+        }
+      },
+      "segundos": 48
+    },
+    {
+      "nombre": "v2_indicadores",
+      "descripcion": "+ reglas + estructura",
+      "vocabulario_por": null,
+      "cv": {
+        "puntaje": 0.5677,
+        "f1_macro": 0.482,
+        "f1_no_vulnerable": 0.6535,
+        "f1_vulnerable": 0.6894,
+        "desvio_entre_pliegues": 0.0455,
+        "por_categoria": {
+          "A01:2025": 0.5361,
+          "A02:2025": 0.6452,
+          "A04:2025": 0.5926,
+          "A05:2025": 0.6858,
+          "A07:2025": 0.087,
+          "API2:2023": 0.0879,
+          "API4:2023": 0.3636,
+          "API7:2023": 0.6809,
+          "API8:2023": 0.6588
+        }
+      },
+      "val": {
+        "puntaje": 0.5592,
+        "f1_macro": 0.5559,
+        "f1_no_vulnerable": 0.5625,
+        "f1_vulnerable": 0.65,
+        "por_categoria": {
+          "A01:2025": 0.5124,
+          "A02:2025": 0.7778,
+          "A04:2025": 0.5263,
+          "A05:2025": 0.7176,
+          "A07:2025": 0.2857,
+          "API2:2023": 0.3333,
+          "API4:2023": 0.2,
+          "API7:2023": 0.9,
+          "API8:2023": 0.75
+        }
+      },
+      "loso": {
+        "puntaje": 0.3629,
+        "f1_macro": 0.1572,
+        "f1_no_vulnerable": 0.5686,
+        "f1_vulnerable": 0.4443,
+        "por_categoria": {
+          "A01:2025": 0.2036,
+          "A02:2025": 0.0938,
+          "A04:2025": 0.4915,
+          "A05:2025": 0.2783,
+          "A07:2025": 0.1488,
+          "API2:2023": 0.1062,
+          "API4:2023": 0.0,
+          "API7:2023": 0.0,
+          "API8:2023": 0.0923
+        },
+        "por_fuente": {
+          "codeql": {
+            "filas": 456,
+            "vulnerables": 400,
+            "recall_deteccion": 0.555,
+            "recall_categorias": 0.211,
+            "fpr_no_vulnerables": 0.464
+          },
+          "controlado": {
+            "filas": 74,
+            "vulnerables": 37,
+            "recall_deteccion": 0.27,
+            "recall_categorias": 0.0,
+            "fpr_no_vulnerables": 0.243
+          },
+          "crossvul": {
+            "filas": 488,
+            "vulnerables": 211,
+            "recall_deteccion": 0.275,
+            "recall_categorias": 0.165,
+            "fpr_no_vulnerables": 0.271
+          },
+          "cvefixes": {
+            "filas": 270,
+            "vulnerables": 266,
+            "recall_deteccion": 0.086,
+            "recall_categorias": 0.076,
+            "fpr_no_vulnerables": 0.0
+          },
+          "kics": {
+            "filas": 60,
+            "vulnerables": 35,
+            "recall_deteccion": 0.0,
+            "recall_categorias": 0.0,
+            "fpr_no_vulnerables": 0.08
+          },
+          "libreria": {
+            "filas": 264,
+            "vulnerables": 0,
+            "recall_deteccion": null,
+            "recall_categorias": null,
+            "fpr_no_vulnerables": 0.133
+          }
+        }
+      },
+      "segundos": 53
+    },
+    {
+      "nombre": "v2_indicadores_x3",
+      "descripcion": "+ reglas + estructura, peso 3",
+      "vocabulario_por": null,
+      "cv": {
+        "puntaje": 0.5598,
+        "f1_macro": 0.471,
+        "f1_no_vulnerable": 0.6485,
+        "f1_vulnerable": 0.7245,
+        "desvio_entre_pliegues": 0.0431,
+        "por_categoria": {
+          "A01:2025": 0.5122,
+          "A02:2025": 0.6458,
+          "A04:2025": 0.617,
+          "A05:2025": 0.674,
+          "A07:2025": 0.1034,
+          "API2:2023": 0.1071,
+          "API4:2023": 0.2885,
+          "API7:2023": 0.64,
+          "API8:2023": 0.6512
+        }
+      },
+      "val": {
+        "puntaje": 0.5806,
+        "f1_macro": 0.5932,
+        "f1_no_vulnerable": 0.5679,
+        "f1_vulnerable": 0.6847,
+        "por_categoria": {
+          "A01:2025": 0.521,
+          "A02:2025": 0.9,
+          "A04:2025": 0.5556,
+          "A05:2025": 0.7465,
+          "A07:2025": 0.3704,
+          "API2:2023": 0.3,
+          "API4:2023": 0.2222,
+          "API7:2023": 0.9,
+          "API8:2023": 0.8235
+        }
+      },
+      "loso": {
+        "puntaje": 0.3669,
+        "f1_macro": 0.1503,
+        "f1_no_vulnerable": 0.5835,
+        "f1_vulnerable": 0.4385,
+        "por_categoria": {
+          "A01:2025": 0.1231,
+          "A02:2025": 0.0625,
+          "A04:2025": 0.4948,
+          "A05:2025": 0.372,
+          "A07:2025": 0.1207,
+          "API2:2023": 0.08,
+          "API4:2023": 0.0,
+          "API7:2023": 0.0,
+          "API8:2023": 0.1
+        },
+        "por_fuente": {
+          "codeql": {
+            "filas": 456,
+            "vulnerables": 400,
+            "recall_deteccion": 0.562,
+            "recall_categorias": 0.243,
+            "fpr_no_vulnerables": 0.482
+          },
+          "controlado": {
+            "filas": 74,
+            "vulnerables": 37,
+            "recall_deteccion": 0.351,
+            "recall_categorias": 0.0,
+            "fpr_no_vulnerables": 0.378
+          },
+          "crossvul": {
+            "filas": 488,
+            "vulnerables": 211,
+            "recall_deteccion": 0.213,
+            "recall_categorias": 0.113,
+            "fpr_no_vulnerables": 0.213
+          },
+          "cvefixes": {
+            "filas": 270,
+            "vulnerables": 266,
+            "recall_deteccion": 0.068,
+            "recall_categorias": 0.059,
+            "fpr_no_vulnerables": 0.0
+          },
+          "kics": {
+            "filas": 60,
+            "vulnerables": 35,
+            "recall_deteccion": 0.0,
+            "recall_categorias": 0.0,
+            "fpr_no_vulnerables": 0.0
+          },
+          "libreria": {
+            "filas": 264,
+            "vulnerables": 0,
+            "recall_deteccion": null,
+            "recall_categorias": null,
+            "fpr_no_vulnerables": 0.087
+          }
+        }
+      },
+      "segundos": 68
+    },
+    {
+      "nombre": "v2_grupos3_indicadores",
+      "descripcion": "vocabulario ≥ 3 grupos + reglas + estructura",
+      "vocabulario_por": "grupo_particion",
+      "cv": {
+        "puntaje": 0.5486,
+        "f1_macro": 0.4615,
+        "f1_no_vulnerable": 0.6356,
+        "f1_vulnerable": 0.6728,
+        "desvio_entre_pliegues": 0.0497,
+        "por_categoria": {
+          "A01:2025": 0.5,
+          "A02:2025": 0.5934,
+          "A04:2025": 0.587,
+          "A05:2025": 0.6849,
+          "A07:2025": 0.087,
+          "API2:2023": 0.0816,
+          "API4:2023": 0.3429,
+          "API7:2023": 0.6522,
+          "API8:2023": 0.625
+        }
+      },
+      "val": {
+        "puntaje": 0.5774,
+        "f1_macro": 0.5679,
+        "f1_no_vulnerable": 0.5869,
+        "f1_vulnerable": 0.6625,
+        "por_categoria": {
+          "A01:2025": 0.5299,
+          "A02:2025": 0.8182,
+          "A04:2025": 0.5263,
+          "A05:2025": 0.7107,
+          "A07:2025": 0.2963,
+          "API2:2023": 0.3158,
+          "API4:2023": 0.1905,
+          "API7:2023": 0.9,
+          "API8:2023": 0.8235
+        }
+      },
+      "loso": {
+        "puntaje": 0.3531,
+        "f1_macro": 0.1302,
+        "f1_no_vulnerable": 0.576,
+        "f1_vulnerable": 0.4433,
+        "por_categoria": {
+          "A01:2025": 0.2203,
+          "A02:2025": 0.0625,
+          "A04:2025": 0.4348,
+          "A05:2025": 0.2753,
+          "A07:2025": 0.0784,
+          "API2:2023": 0.0619,
+          "API4:2023": 0.0,
+          "API7:2023": 0.0,
+          "API8:2023": 0.0385
+        },
+        "por_fuente": {
+          "codeql": {
+            "filas": 456,
+            "vulnerables": 400,
+            "recall_deteccion": 0.542,
+            "recall_categorias": 0.179,
+            "fpr_no_vulnerables": 0.464
+          },
+          "controlado": {
+            "filas": 74,
+            "vulnerables": 37,
+            "recall_deteccion": 0.243,
+            "recall_categorias": 0.0,
+            "fpr_no_vulnerables": 0.243
+          },
+          "crossvul": {
+            "filas": 488,
+            "vulnerables": 211,
+            "recall_deteccion": 0.275,
+            "recall_categorias": 0.174,
+            "fpr_no_vulnerables": 0.253
+          },
+          "cvefixes": {
+            "filas": 270,
+            "vulnerables": 266,
+            "recall_deteccion": 0.094,
+            "recall_categorias": 0.069,
+            "fpr_no_vulnerables": 0.0
+          },
+          "kics": {
+            "filas": 60,
+            "vulnerables": 35,
+            "recall_deteccion": 0.0,
+            "recall_categorias": 0.0,
+            "fpr_no_vulnerables": 0.0
+          },
+          "libreria": {
+            "filas": 264,
+            "vulnerables": 0,
+            "recall_deteccion": null,
+            "recall_categorias": null,
+            "fpr_no_vulnerables": 0.117
+          }
+        }
+      },
+      "segundos": 48
+    },
+    {
+      "nombre": "v2_grupos3_indicadores_x3",
+      "descripcion": "vocabulario ≥ 3 grupos + reglas + estructura, peso 3",
+      "vocabulario_por": "grupo_particion",
+      "cv": {
+        "puntaje": 0.5492,
+        "f1_macro": 0.4541,
+        "f1_no_vulnerable": 0.6443,
+        "f1_vulnerable": 0.6873,
+        "desvio_entre_pliegues": 0.0569,
+        "por_categoria": {
+          "A01:2025": 0.4722,
+          "A02:2025": 0.6047,
+          "A04:2025": 0.6383,
+          "A05:2025": 0.6732,
+          "A07:2025": 0.0708,
+          "API2:2023": 0.0938,
+          "API4:2023": 0.2804,
+          "API7:2023": 0.6383,
+          "API8:2023": 0.6154
+        }
+      },
+      "val": {
+        "puntaje": 0.5853,
+        "f1_macro": 0.5714,
+        "f1_no_vulnerable": 0.5992,
+        "f1_vulnerable": 0.6771,
+        "por_categoria": {
+          "A01:2025": 0.5437,
+          "A02:2025": 0.7368,
+          "A04:2025": 0.5556,
+          "A05:2025": 0.7391,
+          "A07:2025": 0.3846,
+          "API2:2023": 0.2609,
+          "API4:2023": 0.2222,
+          "API7:2023": 0.9,
+          "API8:2023": 0.8
+        }
+      },
+      "loso": {
+        "puntaje": 0.3592,
+        "f1_macro": 0.1564,
+        "f1_no_vulnerable": 0.562,
+        "f1_vulnerable": 0.4073,
+        "por_categoria": {
+          "A01:2025": 0.1922,
+          "A02:2025": 0.0625,
+          "A04:2025": 0.5102,
+          "A05:2025": 0.3546,
+          "A07:2025": 0.1343,
+          "API2:2023": 0.082,
+          "API4:2023": 0.0,
+          "API7:2023": 0.0,
+          "API8:2023": 0.0714
+        },
+        "por_fuente": {
+          "codeql": {
+            "filas": 456,
+            "vulnerables": 400,
+            "recall_deteccion": 0.458,
+            "recall_categorias": 0.251,
+            "fpr_no_vulnerables": 0.321
+          },
+          "controlado": {
+            "filas": 74,
+            "vulnerables": 37,
+            "recall_deteccion": 0.27,
+            "recall_categorias": 0.0,
+            "fpr_no_vulnerables": 0.27
+          },
+          "crossvul": {
+            "filas": 488,
+            "vulnerables": 211,
+            "recall_deteccion": 0.299,
+            "recall_categorias": 0.161,
+            "fpr_no_vulnerables": 0.267
+          },
+          "cvefixes": {
+            "filas": 270,
+            "vulnerables": 266,
+            "recall_deteccion": 0.079,
+            "recall_categorias": 0.066,
+            "fpr_no_vulnerables": 0.0
+          },
+          "kics": {
+            "filas": 60,
+            "vulnerables": 35,
+            "recall_deteccion": 0.057,
+            "recall_categorias": 0.0,
+            "fpr_no_vulnerables": 0.0
+          },
+          "libreria": {
+            "filas": 264,
+            "vulnerables": 0,
+            "recall_deteccion": null,
+            "recall_categorias": null,
+            "fpr_no_vulnerables": 0.152
+          }
+        }
+      },
+      "segundos": 59
+    },
+    {
+      "nombre": "v2_proyectos2_indicadores",
+      "descripcion": "vocabulario ≥ 2 proyectos + reglas + estructura",
+      "vocabulario_por": "proyecto_origen",
+      "cv": {
+        "puntaje": 0.5618,
+        "f1_macro": 0.4689,
+        "f1_no_vulnerable": 0.6547,
+        "f1_vulnerable": 0.6815,
+        "desvio_entre_pliegues": 0.0501,
+        "por_categoria": {
+          "A01:2025": 0.5238,
+          "A02:2025": 0.5783,
+          "A04:2025": 0.64,
+          "A05:2025": 0.6945,
+          "A07:2025": 0.0808,
+          "API2:2023": 0.098,
+          "API4:2023": 0.3415,
+          "API7:2023": 0.6383,
+          "API8:2023": 0.625
+        }
+      },
+      "val": {
+        "puntaje": 0.5684,
+        "f1_macro": 0.5451,
+        "f1_no_vulnerable": 0.5918,
+        "f1_vulnerable": 0.6472,
+        "por_categoria": {
+          "A01:2025": 0.5263,
+          "A02:2025": 0.7778,
+          "A04:2025": 0.5263,
+          "A05:2025": 0.7,
+          "A07:2025": 0.2,
+          "API2:2023": 0.3158,
+          "API4:2023": 0.16,
+          "API7:2023": 0.9,
+          "API8:2023": 0.8
+        }
+      },
+      "loso": {
+        "puntaje": 0.3566,
+        "f1_macro": 0.1284,
+        "f1_no_vulnerable": 0.5848,
+        "f1_vulnerable": 0.4309,
+        "por_categoria": {
+          "A01:2025": 0.1896,
+          "A02:2025": 0.0625,
+          "A04:2025": 0.4444,
+          "A05:2025": 0.2727,
+          "A07:2025": 0.0769,
+          "API2:2023": 0.0612,
+          "API4:2023": 0.0095,
+          "API7:2023": 0.0,
+          "API8:2023": 0.0385
+        },
+        "por_fuente": {
+          "codeql": {
+            "filas": 456,
+            "vulnerables": 400,
+            "recall_deteccion": 0.525,
+            "recall_categorias": 0.174,
+            "fpr_no_vulnerables": 0.446
+          },
+          "controlado": {
+            "filas": 74,
+            "vulnerables": 37,
+            "recall_deteccion": 0.27,
+            "recall_categorias": 0.0,
+            "fpr_no_vulnerables": 0.27
+          },
+          "crossvul": {
+            "filas": 488,
+            "vulnerables": 211,
+            "recall_deteccion": 0.232,
+            "recall_categorias": 0.148,
+            "fpr_no_vulnerables": 0.206
+          },
+          "cvefixes": {
+            "filas": 270,
+            "vulnerables": 266,
+            "recall_deteccion": 0.09,
+            "recall_categorias": 0.069,
+            "fpr_no_vulnerables": 0.0
+          },
+          "kics": {
+            "filas": 60,
+            "vulnerables": 35,
+            "recall_deteccion": 0.0,
+            "recall_categorias": 0.0,
+            "fpr_no_vulnerables": 0.08
+          },
+          "libreria": {
+            "filas": 264,
+            "vulnerables": 0,
+            "recall_deteccion": null,
+            "recall_categorias": null,
+            "fpr_no_vulnerables": 0.091
+          }
+        }
+      },
+      "segundos": 51
+    },
+    {
+      "nombre": "v2_literales2_indicadores_x3",
+      "descripcion": "reglas + estructura (peso 3) y literales de una palabra de < 2 grupos vaciados",
+      "vocabulario_por": "grupo_particion",
+      "cv": {
+        "puntaje": 0.5553,
+        "f1_macro": 0.4591,
+        "f1_no_vulnerable": 0.6516,
+        "f1_vulnerable": 0.7189,
+        "desvio_entre_pliegues": 0.0376,
+        "por_categoria": {
+          "A01:2025": 0.5184,
+          "A02:2025": 0.6383,
+          "A04:2025": 0.625,
+          "A05:2025": 0.6677,
+          "A07:2025": 0.0638,
+          "API2:2023": 0.0444,
+          "API4:2023": 0.2824,
+          "API7:2023": 0.625,
+          "API8:2023": 0.6667
+        }
+      },
+      "val": {
+        "puntaje": 0.572,
+        "f1_macro": 0.5917,
+        "f1_no_vulnerable": 0.5523,
+        "f1_vulnerable": 0.6825,
+        "por_categoria": {
+          "A01:2025": 0.5203,
+          "A02:2025": 0.9,
+          "A04:2025": 0.5556,
+          "A05:2025": 0.7606,
+          "A07:2025": 0.4348,
+          "API2:2023": 0.3333,
+          "API4:2023": 0.1429,
+          "API7:2023": 0.9,
+          "API8:2023": 0.7778
+        }
+      },
+      "loso": {
+        "puntaje": 0.3644,
+        "f1_macro": 0.151,
+        "f1_no_vulnerable": 0.5778,
+        "f1_vulnerable": 0.43,
+        "por_categoria": {
+          "A01:2025": 0.132,
+          "A02:2025": 0.0625,
+          "A04:2025": 0.4948,
+          "A05:2025": 0.3705,
+          "A07:2025": 0.1207,
+          "API2:2023": 0.08,
+          "API4:2023": 0.0,
+          "API7:2023": 0.0,
+          "API8:2023": 0.0984
+        },
+        "por_fuente": {
+          "codeql": {
+            "filas": 456,
+            "vulnerables": 400,
+            "recall_deteccion": 0.54,
+            "recall_categorias": 0.243,
+            "fpr_no_vulnerables": 0.482
+          },
+          "controlado": {
+            "filas": 74,
+            "vulnerables": 37,
+            "recall_deteccion": 0.351,
+            "recall_categorias": 0.0,
+            "fpr_no_vulnerables": 0.378
+          },
+          "crossvul": {
+            "filas": 488,
+            "vulnerables": 211,
+            "recall_deteccion": 0.227,
+            "recall_categorias": 0.122,
+            "fpr_no_vulnerables": 0.227
+          },
+          "cvefixes": {
+            "filas": 270,
+            "vulnerables": 266,
+            "recall_deteccion": 0.068,
+            "recall_categorias": 0.059,
+            "fpr_no_vulnerables": 0.0
+          },
+          "kics": {
+            "filas": 60,
+            "vulnerables": 35,
+            "recall_deteccion": 0.0,
+            "recall_categorias": 0.0,
+            "fpr_no_vulnerables": 0.0
+          },
+          "libreria": {
+            "filas": 264,
+            "vulnerables": 0,
+            "recall_deteccion": null,
+            "recall_categorias": null,
+            "fpr_no_vulnerables": 0.091
+          }
+        }
+      },
+      "segundos": 66
+    },
+    {
+      "nombre": "v2_literales3_indicadores_x3",
+      "descripcion": "reglas + estructura (peso 3) y literales de una palabra de < 3 grupos vaciados",
+      "vocabulario_por": "grupo_particion",
+      "cv": {
+        "puntaje": 0.5534,
+        "f1_macro": 0.4555,
+        "f1_no_vulnerable": 0.6512,
+        "f1_vulnerable": 0.7117,
+        "desvio_entre_pliegues": 0.034,
+        "por_categoria": {
+          "A01:2025": 0.5106,
+          "A02:2025": 0.6383,
+          "A04:2025": 0.625,
+          "A05:2025": 0.6636,
+          "A07:2025": 0.046,
+          "API2:2023": 0.0449,
+          "API4:2023": 0.2791,
+          "API7:2023": 0.625,
+          "API8:2023": 0.6667
+        }
+      },
+      "val": {
+        "puntaje": 0.5762,
+        "f1_macro": 0.5833,
+        "f1_no_vulnerable": 0.5691,
+        "f1_vulnerable": 0.6788,
+        "por_categoria": {
+          "A01:2025": 0.5217,
+          "A02:2025": 0.9,
+          "A04:2025": 0.5556,
+          "A05:2025": 0.7552,
+          "A07:2025": 0.3636,
+          "API2:2023": 0.3333,
+          "API4:2023": 0.1429,
+          "API7:2023": 0.9,
+          "API8:2023": 0.7778
+        }
+      },
+      "loso": {
+        "puntaje": 0.3633,
+        "f1_macro": 0.1571,
+        "f1_no_vulnerable": 0.5694,
+        "f1_vulnerable": 0.4446,
+        "por_categoria": {
+          "A01:2025": 0.1827,
+          "A02:2025": 0.0857,
+          "A04:2025": 0.4898,
+          "A05:2025": 0.3698,
+          "A07:2025": 0.1101,
+          "API2:2023": 0.0762,
+          "API4:2023": 0.0,
+          "API7:2023": 0.0,
+          "API8:2023": 0.1
+        },
+        "por_fuente": {
+          "codeql": {
+            "filas": 456,
+            "vulnerables": 400,
+            "recall_deteccion": 0.562,
+            "recall_categorias": 0.251,
+            "fpr_no_vulnerables": 0.5
+          },
+          "controlado": {
+            "filas": 74,
+            "vulnerables": 37,
+            "recall_deteccion": 0.351,
+            "recall_categorias": 0.0,
+            "fpr_no_vulnerables": 0.378
+          },
+          "crossvul": {
+            "filas": 488,
+            "vulnerables": 211,
+            "recall_deteccion": 0.256,
+            "recall_categorias": 0.143,
+            "fpr_no_vulnerables": 0.271
+          },
+          "cvefixes": {
+            "filas": 270,
+            "vulnerables": 266,
+            "recall_deteccion": 0.079,
+            "recall_categorias": 0.072,
+            "fpr_no_vulnerables": 0.0
+          },
+          "kics": {
+            "filas": 60,
+            "vulnerables": 35,
+            "recall_deteccion": 0.0,
+            "recall_categorias": 0.0,
+            "fpr_no_vulnerables": 0.0
+          },
+          "libreria": {
+            "filas": 264,
+            "vulnerables": 0,
+            "recall_deteccion": null,
+            "recall_categorias": null,
+            "fpr_no_vulnerables": 0.11
+          }
+        }
+      },
+      "segundos": 61
+    }
+  ]
+}
