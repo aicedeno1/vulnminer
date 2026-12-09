@@ -210,6 +210,8 @@ def resumen_consola(reporte: dict, generados=(), max_hallazgos: int = 20) -> str
     if "resultado_general" in reporte:   # contrato C1; los reportes anteriores no lo traen
         lineas.append(f"Hallazgos bloqueantes: {reporte.get('bloqueantes', 0)}")
         lineas.append(f"Resultado: {reporte['resultado_general']}")
+        if reporte.get("politica"):
+            lineas.append(f"Política de bloqueo: {reporte['politica'].get('archivo') or 'por defecto'}")
         if reporte.get("commit"):
             lineas.append(f"Commit analizado: {reporte['commit']}")
     if not hallazgos:
@@ -235,6 +237,8 @@ def resumen_consola(reporte: dict, generados=(), max_hallazgos: int = 20) -> str
                    f"Confianza del modelo: {float(h['confianza_modelo']):.2f}",
                    f"Severidad estimada: {str(h['severidad']).capitalize()}",
                    f"Estado: {h['estado_verificacion']}"]
+        if "bloqueante" in h:   # lo decide la política; los reportes anteriores no lo traen
+            lineas.append(f"Bloqueante: {'Sí' if h['bloqueante'] else 'No'}")
     if len(mostrados) < len(hallazgos):
         lineas += ["", f"... y {len(hallazgos) - len(mostrados)} hallazgo(s) más en el reporte "
                        "(ordenados por severidad y confianza)."]

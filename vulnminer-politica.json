@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "descripcion": "Política de bloqueo del pipeline (decisión D2). Un hallazgo bloquea el merge si su severidad es igual o mayor que severidad_minima, su estado está en estados_que_bloquean y la confianza del modelo es igual o mayor que confianza_minima. Los demás se listan como advertencia y no cambian el resultado. Este archivo está protegido por CODEOWNERS: cualquier cambio necesita la aprobación de otro integrante.",
+  "severidad_minima": "alta",
+  "estados_que_bloquean": ["potencial (requiere verificación)"],
+  "confianza_minima": 0.0
+}

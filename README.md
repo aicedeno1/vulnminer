@@ -34,10 +34,14 @@ microservicio, la CLI no analiza nada y termina con código 2.
 
 **Códigos de salida** (contrato con el pipeline): `0` sin hallazgos bloqueantes, `1` con al menos uno y `2` ante
 cualquier error de ejecución (ruta o modelo inválidos, argumentos, escritura). Un error nunca sale con el `1` de un
-traceback, para que el pipeline no lo lea como «vulnerabilidades». Es *bloqueante* un hallazgo de severidad alta y
-estado `potencial (requiere verificación)`; los de severidad media y los pendientes de revisión se listan como
-advertencia (`src/vulnminer/politica.py`). El `reporte.json` trae además `commit`, `resultado_general`
-(`exitoso`, `vulnerabilidades` o `error`) y `bloqueantes`. El commit es el de `--commit <sha>` o, si no se indica, el
+traceback, para que el pipeline no lo lea como «vulnerabilidades». Qué es *bloqueante* lo decide la política de
+`vulnminer-politica.json` (protegido por CODEOWNERS), que se pasa con `--policy`: severidad mínima (`alta`), estados que
+bloquean (`potencial (requiere verificación)`) y confianza mínima del modelo (`0`). Los hallazgos de severidad media y
+los pendientes de revisión se listan como advertencia. Cambiar solo ese archivo cambia el resultado de un mismo
+escaneo. Un archivo ausente, mal formado o con una clave mal escrita es un error de ejecución (código 2): nunca se cae
+en silencio a otra política. Sin `--policy` rigen los mismos valores (`src/vulnminer/politica.py`). El `reporte.json`
+trae además `commit`, `resultado_general` (`exitoso`, `vulnerabilidades` o `error`), `bloqueantes`, la `politica`
+aplicada y, en cada hallazgo, si es `bloqueante`. El commit es el de `--commit <sha>` o, si no se indica, el
 `HEAD` del repositorio de la ruta (en CI hay que indicarlo: el `HEAD` de un `pull_request` es un commit de fusión
 sintético). Si la ejecución falla, escribe un `reporte.json` con `resultado_general: error` en lugar de dejar el de una
 ejecución anterior.
@@ -48,7 +52,8 @@ así que cada archivo modificado se atribuye a su servicio. Lo que el PR no toc�
 
 ```bash
 git -c core.quotePath=false diff --name-only origin/dev...HEAD > cambios.txt
-vulnminer scan servicios --changed-files cambios.txt --commit "$SHA" --format json,html --output reportes
+vulnminer scan servicios --changed-files cambios.txt --commit "$SHA" --policy vulnminer-politica.json \
+  --format json,html --output reportes
 ```
 
 Las rutas se buscan desde el directorio actual (la raíz del repositorio, donde corre `git diff`) y, si no están ahí,

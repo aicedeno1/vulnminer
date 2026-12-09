@@ -11,7 +11,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from vulnminer.__main__ import commit_analizado, escanear, main, parser
 from vulnminer.hallazgos import ESTADO_PENDIENTE, ESTADO_POTENCIAL
-from vulnminer.politica import POLITICA_POR_DEFECTO, contar_bloqueantes, es_bloqueante
+from vulnminer.politica import POLITICA_POR_DEFECTO, es_bloqueante
 from vulnminer.predictor import Predictor as PredictorReal
 
 SHA = "0123456789abcdef0123456789abcdef01234567"
@@ -77,10 +77,6 @@ class Politica(unittest.TestCase):
         self.assertFalse(es_bloqueante(hallazgo(confianza=0.9), con_confianza))
         self.assertTrue(es_bloqueante(hallazgo(confianza=0.96), con_confianza))
 
-    def test_cuenta_solo_los_bloqueantes(self):
-        hallazgos = [hallazgo(), hallazgo(severidad="media"), hallazgo(estado=ESTADO_PENDIENTE), hallazgo()]
-        self.assertEqual(contar_bloqueantes(hallazgos), 2)
-
 
 class CodigosDeSalida(unittest.TestCase):
     def ejecutar(self, extra=(), predictor=PredictorBloqueante, raiz=None):
@@ -107,7 +103,7 @@ class CodigosDeSalida(unittest.TestCase):
         self.assertEqual(codigo, 1)
         self.assertEqual(reporte["resultado_general"], "vulnerabilidades")
         self.assertGreaterEqual(reporte["bloqueantes"], 1)
-        self.assertEqual(reporte["bloqueantes"], contar_bloqueantes(reporte["hallazgos"]))
+        self.assertEqual(reporte["bloqueantes"], sum(h["bloqueante"] for h in reporte["hallazgos"]))
         self.assertIn("Resultado: vulnerabilidades", consola)
         self.assertIn(f"Hallazgos bloqueantes: {reporte['bloqueantes']}", consola)
 
