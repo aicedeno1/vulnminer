@@ -5,7 +5,7 @@
 # hay dos dueños por ruta: si el autor es uno, aprueba el otro.
 
 /.github/                 @aicedeno1 @zmanangon09
-/scripts/ci/              @aicedeno1 @zmanangon09
+/scripts/ci/              @aicedeno1 @zmanangon09 @Steft91
 /models/                  @aicedeno1 @zmanangon09
 /src/vulnminer/           @aicedeno1 @zmanangon09
 /vulnminer-politica.json  @aicedeno1 @zmanangon09
