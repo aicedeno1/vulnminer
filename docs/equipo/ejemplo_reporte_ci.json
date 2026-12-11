@@ -1,0 +1,16 @@
+{
+  "nota": "EJEMPLO SIMULADO DEL CONTRATO C1; NO ES EVIDENCIA DE ESCANEO",
+  "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "resultado_general": "vulnerabilidades",
+  "bloqueantes": 1,
+  "hallazgos": [
+    {
+      "archivo": "orders/app.py",
+      "linea": 12,
+      "microservicio": "orders",
+      "severidad": "alta",
+      "categorias_owasp_2025": ["A05:2025"],
+      "categorias_api_2023": []
+    }
+  ]
+}
