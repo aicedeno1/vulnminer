@@ -8,11 +8,12 @@ import subprocess
 import sys
 from pathlib import Path
 
+from .cambios import leer_lista, seleccionar
 from .catalogo import cargar_catalogo, seleccionar_estandares
-from .descubrimiento import LENGUAJES_SIN_MODELO, descubrir, listar_microservicios
+from .descubrimiento import LENGUAJES_SIN_MODELO, RAIZ_SERVICIO, descubrir, listar_microservicios
 from .fragmentos import fragmentar, lineas_sin_comentarios
 from .hallazgos import completar, estado
-from .politica import contar_bloqueantes
+from .politica import POLITICA_POR_DEFECTO, cargar_politica, es_bloqueante
 from .predictor import Predictor
 from .reglas import indicadores
 from .reportes import renderizar_html, resumen_consola, resumen_por_categoria
@@ -42,6 +43,14 @@ def parser() -> argparse.ArgumentParser:
                       help="máximo de hallazgos que se detallan en consola (0 = todos); los reportes los incluyen todos")
     scan.add_argument("--explain", choices=("shap", "lime"), default="shap",
                       help="explicación por tokens de cada hallazgo: shap (SHAP lineal, rápido) o lime (lento)")
+    scan.add_argument("--changed-files", type=Path, default=None, metavar="ARCHIVO",
+                      help="modo PR: analiza solo los archivos de esta lista (salida de `git diff --name-only "
+                           "<base>...HEAD`, una ruta por línea, relativas al directorio actual o a la ruta "
+                           "escaneada). Los microservicios se descubren en todo el proyecto")
+    scan.add_argument("--policy", type=Path, default=None, metavar="ARCHIVO",
+                      help="política de bloqueo (JSON: severidad_minima, estados_que_bloquean y confianza_minima), "
+                           "p. ej. vulnminer-politica.json. Sin ella rige la política por defecto, con los mismos "
+                           "valores. Un archivo ausente o inválido es un error (código 2), nunca se ignora")
     scan.add_argument("--commit", default=None,
                       help="SHA del commit analizado, que se escribe en el reporte. Sin él se usa el HEAD del "
                            "repositorio de la ruta; en CI hay que indicarlo (el HEAD de un pull_request es el commit "
@@ -99,10 +108,16 @@ def escanear(args: argparse.Namespace) -> dict:
     if not 0 <= args.threshold <= 1:
         raise ValueError("--threshold debe estar entre 0 y 1")
     commit = commit_analizado(getattr(args, "commit", None), raiz)
+    archivo_politica = getattr(args, "policy", None)
+    politica = cargar_politica(archivo_politica) if archivo_politica is not None else POLITICA_POR_DEFECTO
     archivos = descubrir(raiz)
     servicios = listar_microservicios(archivos)
     if not servicios:
         raise SinMicroservicios(raiz)
+    listados = None   # modo PR: solo se analiza lo que cambió, pero `servicios` ya sale de todo el proyecto
+    if getattr(args, "changed_files", None) is not None:
+        listados = leer_lista(args.changed_files)
+        archivos = seleccionar(archivos, listados, raiz)
     predictor = Predictor(args.model, args.threshold)
     permitidas = {item["id"] for item in categorias}
     metodo = "lime" if getattr(args, "explain", "shap") == "lime" else "shap-lineal"
@@ -171,9 +186,12 @@ def escanear(args: argparse.Namespace) -> dict:
             if tokens:
                 hallazgo["explicacion_tokens"] = {"metodo": metodo, "tokens": tokens}
             hallazgos.append(hallazgo)
-    bloqueantes = contar_bloqueantes(hallazgos)
+    for h in hallazgos:
+        h["bloqueante"] = es_bloqueante(h, politica)   # el reporte dice cuáles bloquean y por qué política
+    bloqueantes = sum(h["bloqueante"] for h in hallazgos)
     reporte = {"herramienta": "vulnminer", "version": "0.1.0", "commit": commit,
                "resultado_general": "vulnerabilidades" if bloqueantes else "exitoso", "bloqueantes": bloqueantes,
+               "politica": {"archivo": None if archivo_politica is None else str(archivo_politica), **politica},
                "modelo": predictor.version,
                "raiz": str(raiz), "proyecto": raiz.name,
                "estandares": args.standards, "categorias_disponibles": categorias,
@@ -183,6 +201,11 @@ def escanear(args: argparse.Namespace) -> dict:
                "fragmentos_analizados": fragmentos_analizados,
                "hallazgos": hallazgos}
     reporte["resumen_por_categoria"] = resumen_por_categoria(reporte)
+    reporte["modo"] = "completo" if listados is None else "cambios"
+    if listados is not None:
+        reporte["archivos_modificados"] = len(listados)
+        reporte["archivos_modificados_ignorados"] = len(listados) - len(archivos)
+        reporte["microservicios_modificados"] = sorted({a["microservicio"] for a in de_servicios} - {RAIZ_SERVICIO})
     return reporte
 
 

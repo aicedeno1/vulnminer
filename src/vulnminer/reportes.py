@@ -197,6 +197,10 @@ def resumen_consola(reporte: dict, generados=(), max_hallazgos: int = 20) -> str
               f"Proyecto: {reporte.get('proyecto') or Path(str(reporte.get('raiz', '.'))).name or '.'}", "",
               f"Microservicios identificados: {len(servicios) if servicios is not None else '?'}",
               f"Archivos analizados: {reporte.get('archivos_analizados', 0)}"]
+    if reporte.get("modo") == "cambios":   # modo PR: lo que no se analizó es lo que el PR no tocó o no es analizable
+        lineas.append(f"Modo PR: {reporte.get('archivos_modificados', 0)} archivo(s) en la lista de cambios, "
+                      f"{reporte.get('archivos_modificados_ignorados', 0)} sin analizar (borrados, fuera de la ruta "
+                      "o de un tipo que no se analiza)")
     if reporte.get("archivos_sin_modelo"):
         lineas.append(f"Archivos sin cobertura del modelo ({_SIN_MODELO}): {reporte['archivos_sin_modelo']}")
     if reporte.get("archivos_fuera_de_microservicios"):
@@ -206,6 +210,8 @@ def resumen_consola(reporte: dict, generados=(), max_hallazgos: int = 20) -> str
     if "resultado_general" in reporte:   # contrato C1; los reportes anteriores no lo traen
         lineas.append(f"Hallazgos bloqueantes: {reporte.get('bloqueantes', 0)}")
         lineas.append(f"Resultado: {reporte['resultado_general']}")
+        if reporte.get("politica"):
+            lineas.append(f"Política de bloqueo: {reporte['politica'].get('archivo') or 'por defecto'}")
         if reporte.get("commit"):
             lineas.append(f"Commit analizado: {reporte['commit']}")
     if not hallazgos:
@@ -231,6 +237,8 @@ def resumen_consola(reporte: dict, generados=(), max_hallazgos: int = 20) -> str
                    f"Confianza del modelo: {float(h['confianza_modelo']):.2f}",
                    f"Severidad estimada: {str(h['severidad']).capitalize()}",
                    f"Estado: {h['estado_verificacion']}"]
+        if "bloqueante" in h:   # lo decide la política; los reportes anteriores no lo traen
+            lineas.append(f"Bloqueante: {'Sí' if h['bloqueante'] else 'No'}")
     if len(mostrados) < len(hallazgos):
         lineas += ["", f"... y {len(hallazgos) - len(mostrados)} hallazgo(s) más en el reporte "
                        "(ordenados por severidad y confianza)."]
