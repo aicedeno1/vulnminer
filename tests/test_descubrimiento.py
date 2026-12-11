@@ -35,6 +35,32 @@ class Microservicios(unittest.TestCase):
             self.assertEqual(listar_microservicios(descubrir(raiz)),
                              ["gateway", "services/product-service", "services/user-service"])
 
+    def test_el_codigo_compartido_en_la_raiz_escaneada_cuenta_como_servicio(self):   # M6: servicios/common/
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp) / "servicios"
+            crear(raiz, ["orders/requirements.txt", "orders/app.py", "common/security.py", "common/http.js",
+                         "Shared/util.py", "tests/test_x.py", "scripts/util.py"])
+            archivos = descubrir(raiz)
+            servicios = por_archivo(archivos)
+            self.assertEqual((servicios["common/security.py"], servicios["common/http.js"]), ("common", "common"))
+            self.assertEqual(servicios["Shared/util.py"], "Shared")   # sin distinguir mayúsculas
+            self.assertEqual(servicios["orders/app.py"], "orders")
+            self.assertIsNone(servicios["tests/test_x.py"])   # sin marcador ni nombre compartido, sigue fuera
+            self.assertIsNone(servicios["scripts/util.py"])
+            self.assertEqual(listar_microservicios(archivos), ["Shared", "common", "orders"])
+
+    def test_las_variantes_de_dockerfile_se_descubren(self):   # M6: Dockerfile.node y Dockerfile.python
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp) / "servicios"
+            crear(raiz, ["orders/requirements.txt", "Dockerfile.node", "Dockerfile.python", "api.Dockerfile",
+                         "Dockerfile", "LEEME.txt"])
+            archivos = {a["relativa"]: a for a in descubrir(raiz)}
+            for nombre in ("Dockerfile.node", "Dockerfile.python", "api.Dockerfile", "Dockerfile"):
+                with self.subTest(nombre=nombre):
+                    self.assertEqual((archivos[nombre]["lenguaje"], archivos[nombre]["microservicio"]),
+                                     ("dockerfile", RAIZ_SERVICIO))
+            self.assertNotIn("LEEME.txt", archivos)
+
     def test_carpeta_contenedora_sin_marcadores(self):
         with tempfile.TemporaryDirectory() as tmp:
             raiz = Path(tmp) / "tienda"

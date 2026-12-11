@@ -5,7 +5,9 @@ Solo se analizan los archivos que pertenecen a un microservicio. Un microservici
 
 1. tiene un marcador de servicio (Dockerfile, package.json, requirements.txt, pyproject.toml...);
 2. un docker-compose del proyecto la usa como `build` o `context`;
-3. cuelga directamente de una carpeta contenedora (`services/<nombre>`, `apps/<nombre>`...).
+3. cuelga directamente de una carpeta contenedora (`services/<nombre>`, `apps/<nombre>`...);
+4. es una carpeta de código compartido (`common/`, `shared/`, `lib/`) en la raíz escaneada: cuenta como un servicio
+   más para que, p. ej., la autenticación común no quede sin analizar.
 
 Los Dockerfile y docker-compose sueltos en la raíz describen el despliegue de los servicios y se analizan como
 `RAIZ_SERVICIO`. El resto de archivos (scripts, pruebas, el código de una herramienta que no está organizada en
@@ -37,11 +39,19 @@ MARCADORES = {"dockerfile", "package.json", "requirements.txt", "pyproject.toml"
               "build.gradle", "go.mod"}
 # Carpetas que suelen agrupar varios servicios: `services/user-service/...` es el servicio «services/user-service».
 CONTENEDORES = {"services", "microservices", "servicios", "apps", "packages"}
+# Código que usan varios servicios. Si cuelga de la raíz escaneada (`vulnminer scan servicios` con `servicios/common/`)
+# no es una subcarpeta con marcador ni la construye un compose, y sin esto quedaría fuera: un cambio en él no se analizaría.
+COMPARTIDAS = {"common", "shared", "lib", "libs"}
 RAIZ_SERVICIO = "(raíz)"  # Dockerfile y docker-compose sueltos en la raíz del proyecto
 LENGUAJES_DE_RAIZ = {"dockerfile", "docker-compose"}  # lo único de la raíz que se analiza
 COMPOSE = {"docker-compose.yml", "docker-compose.yaml", "compose.yml", "compose.yaml"}
 # `build: ./user-service` o, en forma larga, `context: ./user-service` (no se ejecuta ni se importa nada).
 _RE_CONTEXTO = re.compile(r"^[ \t]*(?:build|context)[ \t]*:[ \t]*['\"]?([^'\"\s#{}]+)", re.M)
+
+
+def _es_dockerfile(nombre: str) -> bool:
+    """`Dockerfile.node`, `Dockerfile.python`, `api.dockerfile`... (nombre en minúsculas): variantes de un Dockerfile."""
+    return nombre.startswith("dockerfile.") or nombre.endswith(".dockerfile")
 
 
 def detectar_raiz(ruta: Path) -> Path:
@@ -93,9 +103,12 @@ def descubrir(ruta: Path) -> list[dict]:
                 servicios.add(partes_carpeta)
             if len(partes_carpeta) >= 2 and partes_carpeta[0].lower() in CONTENEDORES:
                 servicios.add(partes_carpeta[:2])
+            if partes_carpeta and partes_carpeta[0].lower() in COMPARTIDAS:
+                servicios.add(partes_carpeta[:1])
             if nombre in COMPOSE:
                 composes.append(archivo)
-            lenguaje = EXTENSIONES.get(archivo.suffix.lower()) or CONFIGURACIONES.get(nombre)
+            lenguaje = (EXTENSIONES.get(archivo.suffix.lower()) or CONFIGURACIONES.get(nombre)
+                        or ("dockerfile" if _es_dockerfile(nombre) else None))
             if lenguaje:
                 archivos.append({"ruta": archivo, "relativa": "/".join(partes_carpeta + (nombre_archivo,)),
                                  "lenguaje": lenguaje})

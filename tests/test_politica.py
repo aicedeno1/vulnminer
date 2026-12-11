@@ -29,6 +29,13 @@ class PredictorBloqueante:
         return ["A05:2025"], 0.9
 
 
+class PredictorPocoSeguro(PredictorBloqueante):
+    """Severidad alta y estado «potencial», pero con confianza 0,66 y sin ninguna regla estática que lo respalde."""
+
+    def predecir(self, codigo):
+        return ["A04:2025"], 0.66
+
+
 class PredictorDudoso(PredictorBloqueante):
     """El mismo hallazgo, pero el modelo duda y ninguna regla lo confirma: queda pendiente de revisión."""
 
@@ -61,16 +68,17 @@ class CargarPolitica(unittest.TestCase):
         leida = cargar_politica(self.escribir(politica(estados_que_bloquean=[ESTADO_PENDIENTE, ESTADO_PENDIENTE],
                                                         confianza_minima=1, severidad_minima="media")))
         self.assertEqual(leida, {"severidad_minima": "media", "estados_que_bloquean": [ESTADO_PENDIENTE],
-                                 "confianza_minima": 1.0})
+                                 "confianza_minima": 1.0, "confianza_minima_sin_regla": 1.0})
         self.assertIsInstance(leida["confianza_minima"], float)
 
     def test_las_claves_de_documentacion_no_cambian_el_resultado(self):
-        con_doc = json.loads(politica())
+        con_doc = json.loads(politica(confianza_minima_sin_regla=0.7))
         con_doc.update(version=1, descripcion="texto libre")
         self.assertEqual(cargar_politica(self.escribir(json.dumps(con_doc))), POLITICA_POR_DEFECTO)
 
     def test_acepta_utf8_con_bom(self):
-        self.assertEqual(cargar_politica(self.escribir("﻿" + politica())), POLITICA_POR_DEFECTO)
+        self.assertEqual(cargar_politica(self.escribir("﻿" + politica(confianza_minima_sin_regla=0.7))),
+                         POLITICA_POR_DEFECTO)
 
     def test_un_archivo_mal_formado_es_un_error_claro(self):
         casos = {
@@ -100,6 +108,24 @@ class CargarPolitica(unittest.TestCase):
     def test_un_archivo_inexistente_es_un_error_no_una_politica_por_defecto(self):
         with self.assertRaises(FileNotFoundError):
             cargar_politica(Path(self.tmp.name) / "no_existe.json")
+
+    def test_la_confianza_sin_regla_es_opcional_y_por_defecto_igual_a_la_general(self):   # M6
+        self.assertEqual(cargar_politica(self.escribir(politica(confianza_minima=0.3)))["confianza_minima_sin_regla"],
+                         0.3)
+        leida = cargar_politica(self.escribir(politica(confianza_minima=0.3, confianza_minima_sin_regla=0.7)))
+        self.assertEqual((leida["confianza_minima"], leida["confianza_minima_sin_regla"]), (0.3, 0.7))
+
+    def test_la_confianza_sin_regla_se_valida(self):
+        casos = {
+            politica(confianza_minima=0.5, confianza_minima_sin_regla=0.4): "no puede ser menor que confianza_minima",
+            politica(confianza_minima_sin_regla=1.5): "confianza_minima_sin_regla debe ser un número entre 0 y 1",
+            politica(confianza_minima_sin_regla="0.7"): "confianza_minima_sin_regla debe ser un número entre 0 y 1",
+            politica(confianza_minima_sin_regla=True): "confianza_minima_sin_regla debe ser un número entre 0 y 1",
+        }
+        for texto, mensaje in casos.items():
+            with self.subTest(texto=texto[-50:]), self.assertRaises(ValueError) as error:
+                cargar_politica(self.escribir(texto))
+            self.assertIn(mensaje, str(error.exception))
 
 
 class DesdeLaCli(unittest.TestCase):
@@ -149,7 +175,8 @@ class DesdeLaCli(unittest.TestCase):
     def test_el_reporte_dice_que_politica_se_aplico_y_que_hallazgos_bloquean(self):
         _, consola, _, reporte = self.correr(PredictorBloqueante, politica(confianza_minima=0.5))
         self.assertEqual(reporte["politica"], {"archivo": str(self.archivo), "severidad_minima": "alta",
-                                               "estados_que_bloquean": [ESTADO_POTENCIAL], "confianza_minima": 0.5})
+                                               "estados_que_bloquean": [ESTADO_POTENCIAL], "confianza_minima": 0.5,
+                                               "confianza_minima_sin_regla": 0.5})
         self.assertEqual([h["bloqueante"] for h in reporte["hallazgos"]], [True])
         self.assertIn(f"Política de bloqueo: {self.archivo}", consola)
         self.assertIn("Bloqueante: Sí", consola)
@@ -168,6 +195,13 @@ class DesdeLaCli(unittest.TestCase):
         codigo, _, errores, reporte = self.correr(PredictorBloqueante, '{"severidad_minimo": "alta"}')
         self.assertEqual((codigo, reporte["resultado_general"], reporte["bloqueantes"]), (2, "error", 0))
         self.assertIn("claves desconocidas", errores)
+
+    def test_sin_regla_que_lo_respalde_un_hallazgo_poco_seguro_no_bloquea(self):   # M6: el falso positivo de randomBytes
+        codigo, _, _, reporte = self.correr(PredictorPocoSeguro)   # por defecto: sin regla se exige 0,70
+        self.assertEqual((codigo, reporte["bloqueantes"]), (0, 0))
+        self.assertEqual(len(reporte["hallazgos"]), 1)   # sigue listado como advertencia
+        codigo, _, _, reporte = self.correr(PredictorPocoSeguro, politica(confianza_minima_sin_regla=0.5))
+        self.assertEqual((codigo, reporte["bloqueantes"]), (1, 1))   # cambiando solo el archivo
 
 
 if __name__ == "__main__":

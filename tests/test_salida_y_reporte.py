@@ -77,6 +77,21 @@ class Politica(unittest.TestCase):
         self.assertFalse(es_bloqueante(hallazgo(confianza=0.9), con_confianza))
         self.assertTrue(es_bloqueante(hallazgo(confianza=0.96), con_confianza))
 
+    def test_sin_una_regla_que_lo_respalde_se_exige_mas_confianza(self):   # M6
+        sin_regla = hallazgo(confianza=0.66)
+        self.assertFalse(es_bloqueante(sin_regla))                               # por defecto: 0,70 sin regla
+        self.assertTrue(es_bloqueante(hallazgo(confianza=0.70)))
+        confirmado = {**sin_regla, "indicadores_estaticos": [{"regla": "r", "coincide_con_modelo": True}]}
+        self.assertTrue(es_bloqueante(confirmado))                               # una regla lo respalda: basta 0,66
+        confirmado_bajo = {**hallazgo(confianza=0.46), "indicadores_estaticos": [{"coincide_con_modelo": True}]}
+        self.assertTrue(es_bloqueante(confirmado_bajo))
+        de_otra_categoria = {**sin_regla, "indicadores_estaticos": [{"regla": "r", "coincide_con_modelo": False}]}
+        self.assertFalse(es_bloqueante(de_otra_categoria))                       # una regla de otra categoría no cuenta
+        sin_exigencia = {**POLITICA_POR_DEFECTO, "confianza_minima_sin_regla": 0.0}
+        self.assertTrue(es_bloqueante(sin_regla, sin_exigencia))
+        self.assertTrue(es_bloqueante(sin_regla, {k: v for k, v in sin_exigencia.items()
+                                                  if k != "confianza_minima_sin_regla"}))   # política sin la clave
+
 
 class CodigosDeSalida(unittest.TestCase):
     def ejecutar(self, extra=(), predictor=PredictorBloqueante, raiz=None):

@@ -119,6 +119,15 @@ class ModoPr(unittest.TestCase):
         self.assertEqual((reporte["archivos_analizados"], reporte["archivos_sin_modelo"]), (0, 1))
         self.assertEqual(reporte["microservicios_modificados"], ["users"])
 
+    def test_un_cambio_en_el_codigo_compartido_se_analiza_y_se_atribuye_a_common(self):   # M6
+        compartido = self.repo / "servicios" / "common"
+        compartido.mkdir()
+        (compartido / "seguridad.py").write_text(PELIGROSO, encoding="utf-8")
+        reporte = self.escanear(self.lista("servicios/common/seguridad.py"))
+        self.assertEqual(reporte["archivos_analizados"], 1)
+        self.assertEqual(reporte["microservicios_modificados"], ["common"])
+        self.assertEqual({h["microservicio"] for h in reporte["hallazgos"]}, {"common"})
+
     def test_acepta_rutas_relativas_a_la_ruta_escaneada(self):
         elsewhere = Path(self.tmp.name)   # el directorio actual no es la raíz del repositorio
         reporte = self.escanear(self.lista("orders/app.py"), cwd=elsewhere)
