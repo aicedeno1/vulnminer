@@ -1,0 +1,197 @@
+name: pipeline
+
+# Pipeline DevSecOps (contrato C2). Un solo archivo para los PR hacia dev, test y main.
+# Los nombres de los jobs (`name:`) son los checks que exigen los rulesets: no cambiarlos sin avisar a F2.
+# Sin filtro `paths:` a propósito: un check requerido con filtro deja el PR «pendiente» para siempre.
+# Las ramas (github.head_ref / base_ref) las controla quien abre el PR: solo entran por `env:`, nunca dentro de `run:`.
+
+on:
+  pull_request:
+    branches: [dev, test, main]   # cada commit nuevo del PR (synchronize) vuelve a ejecutar todo (E10)
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pipeline-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.11"
+  NODE_VERSION: "22"
+
+jobs:
+  validar-ramas:
+    name: validar-ramas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Validar flujo feature/* -> dev -> test -> main
+        run: python3 scripts/ci/validar_ramas.py   # lee GITHUB_HEAD_REF y GITHUB_BASE_REF que define el runner
+
+  analisis-modelo:
+    name: analisis-modelo
+    needs: validar-ramas
+    runs-on: ubuntu-latest
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0   # sin historial completo `git diff base...head` falla
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - name: Instalar vulnminer (versiones fijas del .joblib)
+        # Las tres versiones son las de requirements.txt; no se instala ese archivo entero porque trae jupyter.
+        run: |
+          pip install numpy==2.3.3 pandas==2.3.3 scikit-learn==1.8.0
+          pip install -e .
+      - name: Archivos cambiados por el PR
+        run: git diff --name-only "$BASE_SHA...$HEAD_SHA" > cambios.txt
+      - name: Analizar con vulnminer (0 = exitoso, 1 = bloqueantes, 2 = error)
+        run: |
+          set +e
+          vulnminer scan servicios --changed-files cambios.txt --commit "$HEAD_SHA" \
+            --policy vulnminer-politica.json --format json,html --output reportes
+          codigo=$?
+          set -e
+          # Un código 1 también sale de una excepción no capturada (p. ej. dependencias rotas al importar).
+          # Solo se acepta si el reporte lo confirma; si no, es un error de ejecución (2).
+          resultado=$(python3 -c "import json;print(json.load(open('reportes/reporte.json'))['resultado_general'])" 2>/dev/null || echo ausente)
+          case "$codigo:$resultado" in
+            0:exitoso|1:vulnerabilidades|2:error) ;;
+            *) echo "::error::código $codigo incoherente con el reporte ($resultado): se trata como error de ejecución"; codigo=2 ;;
+          esac
+          echo "Resultado: $resultado (código $codigo)" >> "$GITHUB_STEP_SUMMARY"
+          exit "$codigo"
+      - name: Subir reportes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: reportes
+          path: reportes/
+          if-no-files-found: warn
+          retention-days: 30
+
+  notificar-telegram:
+    # N2: los secretos solo existen en el paso que notifica, y este job NO ejecuta código del PR:
+    # trae el código de la rama destino (ya revisada) y el reporte como dato.
+    name: notificar-telegram
+    needs: analisis-modelo
+    if: ${{ always() && needs.analisis-modelo.result == 'failure' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.base_ref }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: reportes
+          path: reportes
+      - name: Enviar alerta (si falla el envío, el bloqueo lo sigue decidiendo control-de-integracion)
+        continue-on-error: true   # E12
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 scripts/ci/notificar_telegram.py --reporte reportes/reporte.json
+
+  pruebas:
+    name: pruebas
+    needs: analisis-modelo
+    runs-on: ubuntu-latest
+    env:
+      ETAPA: ${{ github.base_ref }}   # dev | test | main (C3)
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Instalar dependencias de los servicios
+        run: pip install -r servicios/requirements.txt
+      - name: Pruebas de la etapa
+        run: python3 scripts/ci/pruebas.py --etapa "$ETAPA"
+
+  validacion-final:
+    # Solo hacia main. En dev y test queda omitido y control-de-integracion lo acepta.
+    name: validacion-final
+    needs: pruebas
+    if: ${{ github.base_ref == 'main' }}
+    runs-on: ubuntu-latest
+    env:
+      HEAD_REF: ${{ github.head_ref }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - name: Procedencia - el origen debe ser test
+        run: '[ "$HEAD_REF" = "test" ] || { echo "::error::main solo acepta PR desde test (origen: $HEAD_REF)"; exit 1; }'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: reportes
+          path: reportes-pr
+      - name: Verificar el reporte del análisis del PR
+        run: |
+          python3 - <<'PY'
+          import json, os
+          r = json.load(open("reportes-pr/reporte.json"))
+          assert r["resultado_general"] == "exitoso" and r["bloqueantes"] == 0, "el reporte del PR no es exitoso"
+          assert r["commit"] == os.environ["HEAD_SHA"], "el reporte no corresponde al commit del PR"
+          print("Reporte del PR verificado:", r["commit"])
+          PY
+      - name: Instalar vulnminer
+        run: |
+          pip install numpy==2.3.3 pandas==2.3.3 scikit-learn==1.8.0
+          pip install -e .
+      - name: Control final - escaneo del proyecto completo
+        run: |
+          vulnminer scan servicios --commit "$HEAD_SHA" --policy vulnminer-politica.json \
+            --format json,html --output reportes-final
+      - name: Subir reporte final
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: reportes-final
+          path: reportes-final/
+          if-no-files-found: warn
+          retention-days: 30
+
+  control-de-integracion:
+    # El único check que importa para el merge: falla si falla (o se omite) cualquiera de los anteriores.
+    name: control-de-integracion
+    needs: [validar-ramas, analisis-modelo, pruebas, validacion-final]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    env:
+      NEEDS: ${{ toJSON(needs) }}
+      BASE: ${{ github.base_ref }}
+    steps:
+      - name: Evaluar controles
+        run: |
+          python3 - <<'PY'
+          import json, os
+          needs, base = json.loads(os.environ["NEEDS"]), os.environ["BASE"]
+          filas, fallo = [], False
+          for job, dato in needs.items():
+              resultado = dato["result"]
+              # Un job omitido cuenta como éxito para GitHub; aquí solo vale validacion-final fuera de main.
+              bueno = resultado == "success" or (job == "validacion-final" and base != "main" and resultado == "skipped")
+              fallo |= not bueno
+              filas.append(f"| {job} | {resultado} | {'OK' if bueno else 'FALLA'} |")
+          resumen = ["## Control de integración", f"Destino: `{base}`", "", "| Control | Resultado | |", "|---|---|---|", *filas,
+                     "", "**Merge bloqueado**" if fallo else "**Merge habilitado**"]
+          print("\n".join(resumen))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write("\n".join(resumen) + "\n")
+          raise SystemExit(1 if fallo else 0)
+          PY
