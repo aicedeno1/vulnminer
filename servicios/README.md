@@ -77,7 +77,13 @@ no forman parte de este contrato.
 
 La clave compartida firma/verifica exclusivamente HS256, con `iss`, `aud`, `sub`, `iat` y `exp`.
 Las contraseñas usan `scrypt` asíncrono con sal aleatoria; el login tiene límite de intentos.
-Los límites en memoria son por proceso (en Flask, globales al proceso): no son cuotas distribuidas.
+Los límites en memoria no son cuotas distribuidas: Express permite 100 peticiones por minuto
+por IP (20 intentos por minuto por IP en registro/login), mientras Flask permite 100 por minuto
+en total por proceso. Se conserva esta diferencia como límite del laboratorio: en Flask un
+cliente puede agotar temporalmente la cuota de los demás. No se presenta como aislamiento por
+usuario ni protección distribuida. Cambiarlo requiere acordar una política común y almacenamiento
+compartido si se usan varias réplicas. `/health` queda fuera de ambas cuotas para evitar que los
+healthchecks consuman el cupo; los cinco servicios tienen healthcheck en Compose.
 Las peticiones admiten como máximo 16 KiB y los errores no publican trazas.
 
 ## Entrega a Zaith y Andrés
