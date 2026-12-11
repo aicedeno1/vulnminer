@@ -152,7 +152,22 @@ class CodigosDeSalida(unittest.TestCase):
         self.assert_error(resultado, "no se encontraron microservicios")
 
     def test_ruta_inexistente_sale_con_2(self):
-        self.assert_error(self.ejecutar(raiz=Path("/no/existe/para/vulnminer")), "no se encontraron microservicios")
+        self.assert_error(self.ejecutar(raiz=Path("/no/existe/para/vulnminer")),
+                          "error de ejecución (FileNotFoundError): la ruta a escanear no existe")
+
+    def test_ruta_inexistente_cuyo_padre_existe_no_escanea_el_padre(self):
+        """Una errata en la ruta (`servicioz`) no puede analizar la carpeta de al lado y salir con 0 o con 1."""
+        with tempfile.TemporaryDirectory() as tmp, mock.patch("vulnminer.__main__.Predictor", PredictorBloqueante):
+            tienda = proyecto(Path(tmp) / "tienda")   # el padre de la ruta tiene un servicio con un hallazgo bloqueante
+            argv = ["vulnminer", "scan", str(tienda / "no_existe"), "--output", str(Path(tmp) / "reportes")]
+            errores = io.StringIO()
+            with mock.patch.object(sys, "argv", argv), contextlib.redirect_stdout(io.StringIO()), \
+                    contextlib.redirect_stderr(errores):
+                self.assertEqual(main(), 2)
+            self.assertIn("la ruta a escanear no existe", errores.getvalue())
+            reporte = json.loads((Path(tmp) / "reportes" / "reporte.json").read_text(encoding="utf-8"))
+            self.assertEqual((reporte["resultado_general"], reporte["bloqueantes"], reporte["hallazgos"]),
+                             ("error", 0, []))
 
     def test_argumento_invalido_sale_con_2_por_argparse(self):
         with mock.patch.object(sys, "argv", ["vulnminer", "scan", ".", "--threshold", "abc"]), \

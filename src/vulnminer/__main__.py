@@ -95,6 +95,10 @@ def ubicar(predictor, numeradas: list[tuple[int, str]], etiquetas: list[str], in
 
 def escanear(args: argparse.Namespace) -> dict:
     raiz = Path(args.ruta).resolve()
+    if not raiz.exists():
+        # Sin esta comprobación `descubrir` toma la carpeta padre de una ruta inexistente y analiza otra cosa:
+        # un error de ruta saldría con 0 o con 1 (bloqueantes que no son de este proyecto) en lugar de con 2.
+        raise FileNotFoundError(f"la ruta a escanear no existe: {args.ruta}")
     catalogo = cargar_catalogo()
     categorias = seleccionar_estandares(catalogo, {x.strip().lower() for x in args.standards.split(",") if x.strip()})
     if not 0 <= args.threshold <= 1:
