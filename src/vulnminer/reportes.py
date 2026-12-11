@@ -203,6 +203,11 @@ def resumen_consola(reporte: dict, generados=(), max_hallazgos: int = 20) -> str
         lineas.append("Archivos fuera de microservicios (no analizados): "
                       f"{reporte['archivos_fuera_de_microservicios']}")
     lineas.append(f"Hallazgos potenciales: {len(hallazgos)}")
+    if "resultado_general" in reporte:   # contrato C1; los reportes anteriores no lo traen
+        lineas.append(f"Hallazgos bloqueantes: {reporte.get('bloqueantes', 0)}")
+        lineas.append(f"Resultado: {reporte['resultado_general']}")
+        if reporte.get("commit"):
+            lineas.append(f"Commit analizado: {reporte['commit']}")
     if not hallazgos:
         lineas += ["", "No se detectaron hallazgos con el umbral configurado."]
     mostrados = hallazgos if max_hallazgos <= 0 else hallazgos[:max_hallazgos]

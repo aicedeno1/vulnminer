@@ -91,7 +91,10 @@ class CliBase(unittest.TestCase):
                     contextlib.redirect_stderr(error):
                 self.assertEqual(main(), 2)
             self.assertIn("no se encontraron microservicios", error.getvalue())
-            self.assertFalse((Path(tmp) / "r").exists())
+            # No analiza nada, pero deja un reporte `error` (contrato C1) para que el pipeline y Telegram lo lean.
+            reporte = json.loads((Path(tmp) / "r" / "reporte.json").read_text(encoding="utf-8"))
+            self.assertEqual((reporte["resultado_general"], reporte["hallazgos"]), ("error", []))
+            self.assertFalse((Path(tmp) / "r" / "reporte.html").exists())
 
 
 if __name__ == "__main__":
