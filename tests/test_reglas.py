@@ -32,6 +32,17 @@ class Reglas(unittest.TestCase):
                 self.assertIn(regla, ids(vulnerable, lenguaje))
                 self.assertNotIn(regla, ids(corregido, lenguaje))
 
+    def test_el_esquema_de_autenticacion_no_es_una_credencial(self):
+        # M6: `token_type: "Bearer"` de una respuesta de login salía como credencial escrita en el código.
+        for limpio in ('res.json({ token, token_type: "Bearer", expires_in: 900 });', "token_type = 'Basic'",
+                       'headers = {"token_scheme": "Digest"}'):
+            with self.subTest(limpio=limpio):
+                self.assertNotIn("credencial_en_codigo", ids(limpio, "javascript"))
+        # Sigue detectando las credenciales de verdad, también si el valor solo empieza como un esquema.
+        for sucio in ('const secret = "s3cr3t-signing-key-2024";', 'password = "Bearer1234"', "api_key: 'abcd1234'"):
+            with self.subTest(sucio=sucio):
+                self.assertIn("credencial_en_codigo", ids(sucio, "javascript"))
+
     def test_trae_linea_cwe_y_categorias(self):
         [indicador] = indicadores([(10, "def f():"), (11, "    os.system('ping ' + host)")], "python")
         self.assertEqual((indicador["linea"], indicador["cwe"], indicador["categorias"]), (11, "CWE-78", ["A05:2025"]))
