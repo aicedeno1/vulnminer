@@ -5,6 +5,11 @@ __pycache__/
 .venv/
 venv/
 .pytest_cache/
+.venv-servicios/
+node_modules/
+.env
+.env.*
+!.env.example
 
 # Empaquetado (pip install -e .)
 build/
