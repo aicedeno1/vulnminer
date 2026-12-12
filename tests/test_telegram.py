@@ -23,6 +23,34 @@ def report():
 
 
 class Telegram(unittest.TestCase):
+    def test_alerta_prioriza_bloqueante_y_distingue_servicios(self):
+        data = report()
+        data["microservicios_modificados"] = ["users", "orders"]
+        item = data["hallazgos"][0]
+        item["bloqueante"] = True
+        data["hallazgos"] += [dict(item, archivo="a.py", bloqueante=False)] * 8
+        text = telegram.build_message(data, self.env)
+        for expected in ["MERGE BLOQUEADO", "modificados: orders, users", "con hallazgos: orders\n",
+                         "Advertencias: 8", "orders/app.py:12"]:
+            self.assertIn(expected, text)
+
+    def test_error_no_indica_cero_hallazgos(self):
+        text = telegram.build_message(dict(report(), resultado_general="error", bloqueantes=0,
+                                           hallazgos=[], error="privado"), self.env)
+        self.assertIn("BLOQUEO PREVENTIVO", text)
+        self.assertNotIn("privado", text)
+        self.assertNotIn("Hallazgos potenciales", text)
+
+    def test_exitoso_sin_lista_de_modificados(self):
+        text = telegram.build_message(dict(report(), resultado_general="exitoso", bloqueantes=0), self.env)
+        self.assertIn("Sin bloqueantes de seguridad", text)
+        self.assertNotIn("MERGE BLOQUEADO", text)
+        self.assertNotIn("Microservicios modificados", text)
+
+    def test_modificados_invalidos(self):
+        with self.assertRaises(ValueError):
+            telegram.build_message(dict(report(), microservicios_modificados=[{}]), self.env)
+
     def test_reporte_ausente_no_envia_y_explica_la_ausencia(self):
         with tempfile.TemporaryDirectory() as directory:
             output = io.StringIO()
