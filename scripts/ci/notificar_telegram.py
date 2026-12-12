@@ -88,18 +88,40 @@ def build_message(report, env, event=None):
     server = env.get("GITHUB_SERVER_URL", "https://github.com").rstrip("/")
     repo = short(env.get("GITHUB_REPOSITORY"), 160)
     run = short(env.get("GITHUB_RUN_ID"), 30)
-    lines = ["Vulnminer · análisis de seguridad",
+    title, decision = {
+        "vulnerabilidades": ("🚨 ALERTA DE SEGURIDAD · MERGE BLOQUEADO", "Integración rechazada por seguridad"),
+        "error": ("⚠ BLOQUEO PREVENTIVO", "Análisis incompleto · revisar GitHub Actions"),
+        "exitoso": ("Vulnminer · análisis de seguridad superado", "Sin bloqueantes de seguridad"),
+    }[report["resultado_general"]]
+    lines = [title, decision,
              f"Repositorio: {repo}", f"Usuario: {short(env.get('GITHUB_ACTOR'))}",
              f"Commit: {report['commit']}", f"PR: {short(pr.get('number', event.get('number')), 20)}",
-             f"Ramas: {short(head.get('ref') or env.get('GITHUB_HEAD_REF'))} → {short(base.get('ref') or env.get('GITHUB_BASE_REF') or env.get('GITHUB_REF_NAME'))}",
-             f"Microservicios afectados: {short(', '.join(affected) or 'ninguno', 300)}",
+             f"Ramas: {short(head.get('ref') or env.get('GITHUB_HEAD_REF'))} → {short(base.get('ref') or env.get('GITHUB_BASE_REF') or env.get('GITHUB_REF_NAME'))}"]
+    if "microservicios_modificados" in report:
+        modified = report["microservicios_modificados"]
+        if not isinstance(modified, list) or not all(isinstance(s, str) and s.strip() for s in modified):
+            raise ValueError("Microservicios inválidos")
+        lines.append("Microservicios modificados: " + short(", ".join(sorted(set(modified))) or "ninguno", 300))
+    if report["resultado_general"] == "error":
+        lines.append("Resultados no disponibles")
+        findings = []
+    else:
+        lines.extend([
+            "Microservicios con hallazgos: " + short(", ".join(affected) or "ninguno", 300),
+            f"Advertencias: {len(findings) - report['bloqueantes']}",
              f"Hallazgos potenciales: {len(findings)}; bloqueantes: {report['bloqueantes']}",
              "Categorías: " + short(", ".join(f"{c} ({n})" for c, n in sorted(categories.items())) or "ninguna", 350),
              "Severidades: " + short(", ".join(f"{s} ({n})" for s, n in sorted(severities.items())) or "ninguna", 120),
+        ])
+    lines.extend([
              f"Estado: {report['resultado_general']}",
-             f"Ejecución: {short(server + '/' + repo + '/actions/runs/' + run, 400)}"]
-    # Lista permitida: no se consultan fragmento, evidencia, línea_codigo, tokens o recomendaciones.
-    for finding in sorted(findings, key=lambda f: ({"alta": 0, "media": 1, "baja": 2}.get(f["severidad"], 3), f["archivo"]))[:8]:
+             f"Ejecución: {short(server + '/' + repo + '/actions/runs/' + run, 400)}"])
+
+    def priority(f):
+        return (f.get("bloqueante") is not True, {"alta": 0, "media": 1, "baja": 2}.get(f["severidad"], 3),
+                f["archivo"], f["linea"])
+
+    for finding in sorted(findings, key=priority)[:8]:
         categories = finding["categorias_owasp_2025"] + finding["categorias_api_2023"]
         lines.append(f"• {short(finding['archivo'], 110)}:{finding['linea']} · {short(', '.join(categories), 100)} · {finding['severidad']}")
     if len(findings) > 8:
