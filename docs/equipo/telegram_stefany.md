@@ -81,10 +81,20 @@ como aviso; el fallo del modelo o pruebas debe seguir bloqueando. No usar
 `pull_request_target` para ejecutar código de la rama propuesta con secretos.
 El grupo debe tener únicamente miembros autorizados a ver los metadatos del repositorio.
 
-## Cierre pendiente N1 / N2 / N3
+## Figura 9 y estados de seguridad
 
-Las pruebas locales verifican formato y errores simulados. Falta crear/configurar el bot
-con Andrés (T02), integrar el job con Zaith y recibir un mensaje real (N1). Después Andrés
+El código 1 muestra «MERGE BLOQUEADO» y prioriza las ubicaciones marcadas como
+bloqueantes por F1. El código 2 indica «BLOQUEO PREVENTIVO» sin publicar detalles
+del error ni interpretar la falta de medición como cero hallazgos. El código 0 solo
+confirma el control de seguridad. Los demás controles de Actions deciden si se puede integrar.
+
+En modo PR, `microservicios_modificados` indica el alcance del cambio. Se omite esa
+línea si la CLI no entrega el campo. Los servicios con hallazgos se calculan por separado.
+Se conserva el SHA completo para identificar el commit analizado.
+
+## Validación en Actions
+
+Andrés confirmó T02 y el mensaje manual. Falta comprobar el envío desde Actions (N1). Después Andrés
 ejecuta E12: provocar un 401 de Telegram en un PR bloqueado y guardar el log redactado,
 el reporte sin cambios y la evidencia de que el merge sigue bloqueado. No modificar ni
 revocar el token compartido para probarlo: usar un valor inválido solo en esa ejecución.
