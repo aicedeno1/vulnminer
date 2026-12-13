@@ -1,0 +1,113 @@
+name: post-merge
+
+# Controles tras el merge (§5.4): al entrar un cambio en dev, test o main se repiten análisis y pruebas
+# sobre la rama ya integrada. En main, si todo pasa, se crea la etiqueta de versión estable (Tabla 2).
+# No notifica a Telegram: las alertas son solo para PR bloqueados (pipeline.yml).
+# Sin filtro `paths:` a propósito. La rama (github.ref_name) solo entra por `env:`, nunca dentro de `run:`.
+
+on:
+  push:
+    branches: [dev, test, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: post-merge-${{ github.ref_name }}
+  cancel-in-progress: ${{ github.ref_name != 'main' }}   # en main nunca se cancela: cada merge debe quedar evaluado
+
+env:
+  PYTHON_VERSION: "3.11"
+  NODE_VERSION: "22"
+
+jobs:
+  analisis-integrado:
+    name: analisis-integrado
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - name: Instalar vulnminer (versiones fijas del .joblib)
+        # Las tres versiones son las de requirements.txt; no se instala ese archivo entero porque trae jupyter.
+        run: |
+          pip install numpy==2.3.3 pandas==2.3.3 scikit-learn==1.8.0
+          pip install -e .
+      - name: Analizar el proyecto completo (0 = exitoso, 1 = bloqueantes, 2 = error)
+        run: |
+          set +e
+          vulnminer scan servicios --commit "$GITHUB_SHA" \
+            --policy vulnminer-politica.json --format json,html --output reportes
+          codigo=$?
+          set -e
+          # Un código 1 también sale de una excepción no capturada (p. ej. dependencias rotas al importar).
+          # Solo se acepta si el reporte lo confirma; si no, es un error de ejecución (2).
+          resultado=$(python3 -c "import json;print(json.load(open('reportes/reporte.json'))['resultado_general'])" 2>/dev/null || echo ausente)
+          case "$codigo:$resultado" in
+            0:exitoso|1:vulnerabilidades|2:error) ;;
+            *) echo "::error::código $codigo incoherente con el reporte ($resultado): se trata como error de ejecución"; codigo=2 ;;
+          esac
+          echo "Resultado: $resultado (código $codigo)" >> "$GITHUB_STEP_SUMMARY"
+          exit "$codigo"
+      - name: Subir reportes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: reportes-post-merge
+          path: reportes/
+          if-no-files-found: warn
+          retention-days: 30
+
+  pruebas:
+    name: pruebas
+    runs-on: ubuntu-latest
+    env:
+      ETAPA: ${{ github.ref_name }}   # dev | test | main (C3)
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Instalar dependencias de los servicios
+        run: pip install -r servicios/requirements.txt
+      - name: Pruebas de la etapa
+        run: python3 scripts/ci/pruebas.py --etapa "$ETAPA"
+
+  version-estable:
+    # Solo en main y solo si los dos controles pasaron. Es el único job con permiso de escritura (para el tag).
+    name: version-estable
+    needs: [analisis-integrado, pruebas]
+    if: ${{ github.ref_name == 'main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0   # trae también todas las etiquetas
+      - name: Crear etiqueta de versión estable (idempotente)
+        run: |
+          # Si este commit ya tiene una etiqueta v*, no hay nada que hacer (reejecuciones).
+          existente=$(git tag --points-at "$GITHUB_SHA" -l 'v*' | head -1)
+          if [ -n "$existente" ]; then
+            echo "El commit ya tiene la versión $existente: sin cambios" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # Solo cuentan las etiquetas v* (lab1-0.3.0 no). Sin ninguna: v1.0.0; si hay, sube el patch de la mayor.
+          ultima=$(git tag -l 'v*' --sort=-v:refname | head -1)
+          if [ -z "$ultima" ]; then
+            nueva="v1.0.0"
+          else
+            IFS=. read -r mayor menor parche <<< "${ultima#v}"
+            nueva="v$mayor.$menor.$((parche + 1))"
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$nueva" -m "Versión estable $nueva (commit $GITHUB_SHA)" "$GITHUB_SHA"
+          git push origin "refs/tags/$nueva"
+          echo "Versión estable publicada: \`$nueva\` (commit \`$GITHUB_SHA\`)" >> "$GITHUB_STEP_SUMMARY"
