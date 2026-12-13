@@ -35,6 +35,35 @@
           "rebase"
         ]
       }
+    },
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "validar-ramas",
+            "integration_id": 15368
+          },
+          {
+            "context": "analisis-modelo",
+            "integration_id": 15368
+          },
+          {
+            "context": "pruebas",
+            "integration_id": 15368
+          },
+          {
+            "context": "validacion-final",
+            "integration_id": 15368
+          },
+          {
+            "context": "control-de-integracion",
+            "integration_id": 15368
+          }
+        ]
+      }
     }
   ],
   "bypass_actors": []
