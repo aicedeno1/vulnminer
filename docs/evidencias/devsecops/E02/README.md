@@ -34,5 +34,8 @@ fragmento de código) y `control-de-integracion` bloquea el merge. El PR no se c
 ## Archivos de esta carpeta
 - `log-analisis.txt`: paso «Analizar con vulnminer», con `exit code 1`.
 - `reporte.json`: del artefacto `reportes` de la ejecución.
-- `captura-telegram.png`: pendiente, mensaje «ALERTA DE SEGURIDAD · MERGE BLOQUEADO» de las 16:45.
+- `captura-telegram.png`: mensaje «ALERTA DE SEGURIDAD · MERGE BLOQUEADO» de las 16:45. Solo metadatos: archivo y línea,
+  categoría y severidad, sin el fragmento de código ni secretos.
 - `captura-checks.png`: pendiente, panel de checks del PR #34 en la ejecución de E02.
+
+![Alerta de Telegram de E02](captura-telegram.png)

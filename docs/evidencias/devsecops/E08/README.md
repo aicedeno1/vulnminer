@@ -35,3 +35,5 @@ el formato de la Figura 9. La captura muestra los dos mensajes.
 - `log-analisis.txt`: paso «Analizar con vulnminer» del intento 2, con el error de carga y `exit code 2`.
 - `reporte.json`: del artefacto `reportes` del intento 2.
 - `captura-checks.png`: pendiente, panel de checks del PR #27.
+
+![Mensajes de Telegram de E08](captura-telegram.png)
