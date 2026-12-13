@@ -61,7 +61,9 @@ jobs:
           retention-days: 30
 
   pruebas:
-    name: pruebas
+    # El nombre no puede ser `pruebas`: es el check obligatorio de pipeline.yml y, en las promociones dev→test y
+    # test→main, ambos checks caerían sobre el mismo commit y GitHub no los distingue.
+    name: pruebas-post-merge
     runs-on: ubuntu-latest
     env:
       ETAPA: ${{ github.ref_name }}   # dev | test | main (C3)
