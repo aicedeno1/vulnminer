@@ -22,6 +22,12 @@ Se espera que falle la validación de ramas y que el control de integración blo
 
 **Escenario superado.** El flujo se detuvo antes del análisis, por lo que no se generó un reporte del modelo ni se ejecutó Telegram. Se cerró el PR sin mezclar.
 
+## Ramas del PR #30
+
+GitHub muestra el destino primero (`into main`) y luego el origen (`from dev`).
+
+![PR #30 cerrado sin mezclar, de dev a main](captura-pr.png)
+
 ## Captura de GitHub Actions
 
 ![E05 · Fallos de validar-ramas y control-de-integracion](captura-checks.png)
