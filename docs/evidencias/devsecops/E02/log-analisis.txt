@@ -1,0 +1,69 @@
+2026-12-13T21:45:03.2860711Z ##[group]Run set +e
+2026-12-13T21:45:03.2861135Z set +e
+2026-12-13T21:45:03.2861630Z vulnminer scan servicios --changed-files cambios.txt --commit "$HEAD_SHA" \
+2026-12-13T21:45:03.2862297Z   --policy vulnminer-politica.json --format json,html --output reportes
+2026-12-13T21:45:03.2862813Z codigo=$?
+2026-12-13T21:45:03.2863122Z set -e
+2026-12-13T21:45:03.2863681Z # Un código 1 también sale de una excepción no capturada (p. ej. dependencias rotas al importar).
+2026-12-13T21:45:03.2864463Z # Solo se acepta si el reporte lo confirma; si no, es un error de ejecución (2).
+2026-12-13T21:45:03.2865312Z resultado=$(python3 -c "import json;print(json.load(open('reportes/reporte.json'))['resultado_general'])" 2>/dev/null || echo ausente)
+2026-12-13T21:45:03.2866081Z case "$codigo:$resultado" in
+2026-12-13T21:45:03.2866655Z   0:exitoso|1:vulnerabilidades|2:error) ;;
+2026-12-13T21:45:03.2867451Z   *) echo "::error::código $codigo incoherente con el reporte ($resultado): se trata como error de ejecución"; codigo=2 ;;
+2026-12-13T21:45:03.2868182Z esac
+2026-12-13T21:45:03.2868664Z echo "Resultado: $resultado (código $codigo)" >> "$GITHUB_STEP_SUMMARY"
+2026-12-13T21:45:03.2869218Z exit "$codigo"
+2026-12-13T21:45:03.2886887Z shell: /usr/bin/bash -e {0}
+2026-12-13T21:45:03.2887234Z env:
+2026-12-13T21:45:03.2887601Z   PYTHON_VERSION: 3.11
+2026-12-13T21:45:03.2887968Z   NODE_VERSION: 22
+2026-12-13T21:45:03.2888387Z   BASE_SHA: 25395d2095789e259b56a65a9da4a5bc36369d92
+2026-12-13T21:45:03.2888825Z   HEAD_SHA: e8788f7460564ba85ec3bb37ec43ab0fb7e87bb7
+2026-12-13T21:45:03.2892282Z ##[endgroup]
+2026-12-13T21:45:06.1962456Z ========================================
+2026-12-13T21:45:06.1963069Z VULNMINER - SECURITY SCAN
+2026-12-13T21:45:06.1963477Z ========================================
+2026-12-13T21:45:06.1963926Z 
+2026-12-13T21:45:06.1964158Z Proyecto: servicios
+2026-12-13T21:45:06.1964376Z 
+2026-12-13T21:45:06.1964653Z Microservicios identificados: 6
+2026-12-13T21:45:06.1965042Z Archivos analizados: 1
+2026-12-13T21:45:06.1965647Z Modo PR: 1 archivo(s) en la lista de cambios, 0 sin analizar (borrados, fuera de la ruta o de un tipo que no se analiza)
+2026-12-13T21:45:06.1966474Z Hallazgos potenciales: 1
+2026-12-13T21:45:06.1966984Z Hallazgos bloqueantes: 1
+2026-12-13T21:45:06.1967790Z Resultado: vulnerabilidades
+2026-12-13T21:45:06.1968647Z Política de bloqueo: vulnminer-politica.json
+2026-12-13T21:45:06.1969385Z Commit analizado: e8788f7460564ba85ec3bb37ec43ab0fb7e87bb7
+2026-12-13T21:45:06.1969767Z 
+2026-12-13T21:45:06.1970058Z ----------------------------------------
+2026-12-13T21:45:06.1970587Z HALLAZGO 001
+2026-12-13T21:45:06.1971050Z ----------------------------------------
+2026-12-13T21:45:06.1971408Z 
+2026-12-13T21:45:06.1971617Z Servicio: orders
+2026-12-13T21:45:06.1972062Z Archivo: orders/diagnostico.py
+2026-12-13T21:45:06.1972634Z Linea: 8
+2026-12-13T21:45:06.1972973Z Fragmento analizado: lineas 6-8
+2026-12-13T21:45:06.1973191Z 
+2026-12-13T21:45:06.1973387Z      6 | def ejecutar():
+2026-12-13T21:45:06.1973870Z      7 |     # SOLO escenarios E02/E10: vulnerabilidad deliberada; esta rama nunca se integra.
+2026-12-13T21:45:06.1974478Z >    8 |     return subprocess.check_output(request.args["command"], shell=True)
+2026-12-13T21:45:06.1974876Z 
+2026-12-13T21:45:06.1975054Z OWASP Top 10: A05:2025
+2026-12-13T21:45:06.1975429Z OWASP API: -
+2026-12-13T21:45:06.1976746Z 
+2026-12-13T21:45:06.1976929Z Problema potencial:
+2026-12-13T21:45:06.1977635Z Posible inyección: datos externos usados para armar consultas, comandos o contenido sin validarlos ni escaparlos.
+2026-12-13T21:45:06.1978239Z 
+2026-12-13T21:45:06.1978631Z Indicadores estáticos: ejecucion_de_comandos (CWE-78, línea 8, coincide con el modelo)
+2026-12-13T21:45:06.1979193Z Confianza del modelo: 0.76
+2026-12-13T21:45:06.1979550Z Severidad estimada: Alta
+2026-12-13T21:45:06.1980008Z Estado: potencial (requiere verificación)
+2026-12-13T21:45:06.1980408Z Bloqueante: Sí
+2026-12-13T21:45:06.1980564Z 
+2026-12-13T21:45:06.1980742Z ----------------------------------------
+2026-12-13T21:45:06.1981141Z REPORTES GENERADOS
+2026-12-13T21:45:06.1981492Z ----------------------------------------
+2026-12-13T21:45:06.1981889Z reportes/reporte.json
+2026-12-13T21:45:06.1982225Z reportes/reporte.html
+2026-12-13T21:45:06.1982551Z ========================================
+2026-12-13T21:45:06.3319171Z ##[error]Process completed with exit code 1.
