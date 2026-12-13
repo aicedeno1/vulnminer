@@ -30,6 +30,11 @@ etapa `dev` pasan y `control-de-integracion` habilita el merge.
 
 ## Archivos de esta carpeta
 - `reporte.json`: del artefacto `reportes` (`resultado_general: "exitoso"`, `bloqueantes: 0`).
-- `captura-checks.png`: pendiente, panel de checks del PR #35 con el merge habilitado.
+- `captura-checks.png`: cuadro de mezcla del PR #35: «All checks have passed» (4 OK, 2 omitidos); lo único que bloquea es
+  la aprobación que exige el ruleset (Zaith es la autora).
 - `captura-telegram.png`: el grupo a las 17:25 (hora del teléfono); el último mensaje es la alerta de E02 de las 16:45, así
   que E01 (16:48) no envió nada.
+
+![Cuadro de mezcla del PR #35](captura-checks.png)
+
+![Grupo de Telegram sin mensaje tras E01](captura-telegram.png)
