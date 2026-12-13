@@ -65,12 +65,11 @@ El job de notificación con `needs` también requiere `if: always()` para ejecut
 el análisis; la condición del paso por sí sola no habilita un job omitido. La descarga del
 artefacto debe permitir continuar ante ausencia, para que el notificador registre el diagnóstico.
 
-Si no existe `reporte.json`, la política es **no enviar un resultado a Telegram**: se registra
-«análisis sin resultado disponible» en stderr y se devuelve 2, también en dry-run. No se
-fabrica un reporte vacío ni se interpreta como cero vulnerabilidades. F3 debe mostrar ese
-aviso en Actions y mantener bloqueado el merge cuando falte el resultado del análisis.
-Un JSON corrupto o que incumpla C1 también se rechaza sin envío. Si el reporte válido
-contiene `resultado_general: error`, sí se notifica ese estado por el flujo normal.
+Si falta `reporte.json` o un reporte de error trae `commit` nulo o ausente, se avisa
+«BLOQUEO PREVENTIVO» con el SHA de la cabecera del PR o, en push, `GITHUB_SHA`.
+Sin un SHA válido se devuelve 2 sin enviar. Un SHA contradictorio, un JSON corrupto
+o un resultado de éxito o vulnerabilidades sin commit también se rechazan.
+El aviso de error omite los conteos y conserva el enlace a Actions.
 
 En consolas cp1252, dry-run conserva esa codificación y representa los caracteres no
 compatibles mediante escapes; el envío real conserva Unicode. Los fallos de protocolo
