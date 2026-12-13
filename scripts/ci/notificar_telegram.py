@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 from collections import Counter
 from http.client import HTTPException
 import json
@@ -72,13 +73,15 @@ def short(value, limit=120):
 
 
 def build_message(report, env, event=None):
-    validate_report(report)
     event = event or {}
     pr = event.get("pull_request") or {}
     if not isinstance(pr, dict):
         raise ValueError("Evento inválido")
     head, base = pr.get("head") or {}, pr.get("base") or {}
     expected = head.get("sha") or env.get("GITHUB_SHA")
+    if isinstance(report, dict) and report.get("resultado_general") == "error" and report.get("commit") is None:
+        report = dict(report, commit=expected)
+    validate_report(report)
     if expected and report["commit"].lower() != expected.lower():
         raise ValueError("El commit del reporte no corresponde al evento")
     findings = report["hallazgos"]
@@ -88,30 +91,62 @@ def build_message(report, env, event=None):
     server = env.get("GITHUB_SERVER_URL", "https://github.com").rstrip("/")
     repo = short(env.get("GITHUB_REPOSITORY"), 160)
     run = short(env.get("GITHUB_RUN_ID"), 30)
-    lines = ["Vulnminer · análisis de seguridad",
-             f"Repositorio: {repo}", f"Usuario: {short(env.get('GITHUB_ACTOR'))}",
-             f"Commit: {report['commit']}", f"PR: {short(pr.get('number', event.get('number')), 20)}",
-             f"Ramas: {short(head.get('ref') or env.get('GITHUB_HEAD_REF'))} → {short(base.get('ref') or env.get('GITHUB_BASE_REF') or env.get('GITHUB_REF_NAME'))}",
-             f"Microservicios afectados: {short(', '.join(affected) or 'ninguno', 300)}",
-             f"Hallazgos potenciales: {len(findings)}; bloqueantes: {report['bloqueantes']}",
+    title, decision = {
+        "vulnerabilidades": ("🚨 ALERTA DE SEGURIDAD · MERGE BLOQUEADO", "Integración rechazada por seguridad"),
+        "error": ("⚠ BLOQUEO PREVENTIVO", "Análisis incompleto · revisar GitHub Actions"),
+        "exitoso": ("Vulnminer · análisis de seguridad superado", "Sin bloqueantes de seguridad"),
+    }[report["resultado_general"]]
+    lines = [title,
+             f"Repositorio: {repo}", f"Desarrollador: {short(env.get('GITHUB_ACTOR'))}",
+             f"Commit: {report['commit']}", f"Pull Request: #{short(pr.get('number', event.get('number')), 20)}",
+             f"Integración: {short(head.get('ref') or env.get('GITHUB_HEAD_REF'))} -> {short(base.get('ref') or env.get('GITHUB_BASE_REF') or env.get('GITHUB_REF_NAME'))}"]
+    if "microservicios_modificados" in report:
+        modified = report["microservicios_modificados"]
+        if not isinstance(modified, list) or not all(isinstance(s, str) and s.strip() for s in modified):
+            raise ValueError("Microservicios inválidos")
+        lines.append("Microservicios modificados: " + short(", ".join(sorted(set(modified))) or "ninguno", 300))
+    if report["resultado_general"] == "error":
+        lines.append("Resultados no disponibles")
+        findings = []
+    else:
+        lines.extend([
+            "Microservicios con hallazgos: " + short(", ".join(affected) or "ninguno", 300),
+            f"Advertencias: {len(findings) - report['bloqueantes']}",
+             f"Total de vulnerabilidades detectadas: {len(findings)}",
+             f"Bloqueantes: {report['bloqueantes']}",
              "Categorías: " + short(", ".join(f"{c} ({n})" for c, n in sorted(categories.items())) or "ninguna", 350),
              "Severidades: " + short(", ".join(f"{s} ({n})" for s, n in sorted(severities.items())) or "ninguna", 120),
-             f"Estado: {report['resultado_general']}",
-             f"Ejecución: {short(server + '/' + repo + '/actions/runs/' + run, 400)}"]
-    # Lista permitida: no se consultan fragmento, evidencia, línea_codigo, tokens o recomendaciones.
-    for finding in sorted(findings, key=lambda f: ({"alta": 0, "media": 1, "baja": 2}.get(f["severidad"], 3), f["archivo"]))[:8]:
-        categories = finding["categorias_owasp_2025"] + finding["categorias_api_2023"]
-        lines.append(f"• {short(finding['archivo'], 110)}:{finding['linea']} · {short(', '.join(categories), 100)} · {finding['severidad']}")
+        ])
+    def priority(f):
+        return (f.get("bloqueante") is not True, {"alta": 0, "media": 1, "baja": 2}.get(f["severidad"], 3),
+                f["archivo"], f["linea"])
+
+    if findings:
+        # Solo se muestran nombres del catálogo versionado, nunca texto libre del análisis.
+        catalog = Path(__file__).resolve().parents[2] / "docs/owasp/tabla_cwe_owasp.csv"
+        with catalog.open(encoding="utf-8") as source:
+            names = {row["categoria"]: row["categoria_nombre_es"] for row in csv.DictReader(source)}
+    for index, finding in enumerate(sorted(findings, key=priority)[:8], 1):
+        codes = finding["categorias_owasp_2025"] + finding["categorias_api_2023"]
+        name = names.get(codes[0], "Sin clasificar") if codes else "Sin clasificar"
+        lines.append(f"Vulnerabilidad {index}: {name} ({short(', '.join(codes) or 'Sin categoría', 100)} / {finding['severidad']})")
+        lines.append(f"  {short(finding['archivo'], 110)}:{finding['linea']}")
     if len(findings) > 8:
         lines.append(f"Y {len(findings) - 8} hallazgos más en el artefacto del workflow.")
-    message = "\n".join(lines)
+    status = "Integración rechazada" if report["resultado_general"] == "vulnerabilidades" else decision
+    link = short(f"{server}/{repo}/actions/runs/{run}", 400)
+    footer = f"\nEstado: {status}\nEnlace: {link}"
+    body = "\n".join(lines)
     for key in ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"):
         if env.get(key):
-            message = message.replace(env[key], "[redactado]")
-    # No parse_mode: metadatos con <, > y & no se interpretan como HTML.
-    encoded = message.encode("utf-16-le")
-    if len(encoded) > MAX_MESSAGE * 2:
-        message = encoded[:(MAX_MESSAGE - 1) * 2].decode("utf-16-le", errors="ignore") + "…"
+            body = body.replace(env[key], "[redactado]")
+            footer = footer.replace(env[key], "[redactado]")
+    # Reservar espacio para el estado y el enlace incluso en reportes largos.
+    budget = MAX_MESSAGE - len(footer.encode("utf-16-le")) // 2
+    encoded = body.encode("utf-16-le")
+    if len(encoded) > budget * 2:
+        body = encoded[:(budget - 1) * 2].decode("utf-16-le", errors="ignore") + "…"
+    message = body + footer
     return message
 
 
@@ -153,13 +188,12 @@ def main(argv=None, env=None):
     args = parser.parse_args(argv)
     env = os.environ if env is None else env
     try:
+        event = read_json(env["GITHUB_EVENT_PATH"]) if env.get("GITHUB_EVENT_PATH") else {}
         try:
             report = read_json(args.reporte)
         except FileNotFoundError:
-            print("Telegram: no existe reporte.json; análisis sin resultado disponible. "
-                  "No se envió ninguna notificación; revisar el job de análisis y sus artefactos.", file=sys.stderr)
-            return 2
-        event = read_json(env["GITHUB_EVENT_PATH"]) if env.get("GITHUB_EVENT_PATH") else {}
+            print("Telegram: análisis sin resultado disponible", file=sys.stderr)
+            report = {"resultado_general": "error", "bloqueantes": 0, "hallazgos": []}
         message = build_message(report, env, event)
         if args.dry_run:
             print(message)

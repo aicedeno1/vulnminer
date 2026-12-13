@@ -65,12 +65,11 @@ El job de notificación con `needs` también requiere `if: always()` para ejecut
 el análisis; la condición del paso por sí sola no habilita un job omitido. La descarga del
 artefacto debe permitir continuar ante ausencia, para que el notificador registre el diagnóstico.
 
-Si no existe `reporte.json`, la política es **no enviar un resultado a Telegram**: se registra
-«análisis sin resultado disponible» en stderr y se devuelve 2, también en dry-run. No se
-fabrica un reporte vacío ni se interpreta como cero vulnerabilidades. F3 debe mostrar ese
-aviso en Actions y mantener bloqueado el merge cuando falte el resultado del análisis.
-Un JSON corrupto o que incumpla C1 también se rechaza sin envío. Si el reporte válido
-contiene `resultado_general: error`, sí se notifica ese estado por el flujo normal.
+Si falta `reporte.json` o un reporte de error trae `commit` nulo o ausente, se avisa
+«BLOQUEO PREVENTIVO» con el SHA de la cabecera del PR o, en push, `GITHUB_SHA`.
+Sin un SHA válido se devuelve 2 sin enviar. Un SHA contradictorio, un JSON corrupto
+o un resultado de éxito o vulnerabilidades sin commit también se rechazan.
+El aviso de error omite los conteos y conserva el enlace a Actions.
 
 En consolas cp1252, dry-run conserva esa codificación y representa los caracteres no
 compatibles mediante escapes; el envío real conserva Unicode. Los fallos de protocolo
@@ -81,10 +80,20 @@ como aviso; el fallo del modelo o pruebas debe seguir bloqueando. No usar
 `pull_request_target` para ejecutar código de la rama propuesta con secretos.
 El grupo debe tener únicamente miembros autorizados a ver los metadatos del repositorio.
 
-## Cierre pendiente N1 / N2 / N3
+## Figura 9 y estados de seguridad
 
-Las pruebas locales verifican formato y errores simulados. Falta crear/configurar el bot
-con Andrés (T02), integrar el job con Zaith y recibir un mensaje real (N1). Después Andrés
+El código 1 muestra «MERGE BLOQUEADO» y prioriza las ubicaciones marcadas como
+bloqueantes por F1. El código 2 indica «BLOQUEO PREVENTIVO» sin publicar detalles
+del error ni interpretar la falta de medición como cero hallazgos. El código 0 solo
+confirma el control de seguridad. Los demás controles de Actions deciden si se puede integrar.
+
+En modo PR, `microservicios_modificados` indica el alcance del cambio. Se omite esa
+línea si la CLI no entrega el campo. Los servicios con hallazgos se calculan por separado.
+Se conserva el SHA completo para identificar el commit analizado.
+
+## Validación en Actions
+
+Andrés confirmó T02 y el mensaje manual. Falta comprobar el envío desde Actions (N1). Después Andrés
 ejecuta E12: provocar un 401 de Telegram en un PR bloqueado y guardar el log redactado,
 el reporte sin cambios y la evidencia de que el merge sigue bloqueado. No modificar ni
 revocar el token compartido para probarlo: usar un valor inválido solo en esa ejecución.

@@ -23,7 +23,55 @@ def report():
 
 
 class Telegram(unittest.TestCase):
-    def test_reporte_ausente_no_envia_y_explica_la_ausencia(self):
+    def test_alerta_prioriza_bloqueante_y_distingue_servicios(self):
+        data = report()
+        data["microservicios_modificados"] = ["users", "orders"]
+        item = data["hallazgos"][0]
+        item["bloqueante"] = True
+        data["hallazgos"] += [dict(item, archivo="a.py", bloqueante=False)] * 8
+        text = telegram.build_message(data, self.env)
+        for expected in ["MERGE BLOQUEADO", "modificados: orders, users", "con hallazgos: orders\n",
+                         "Advertencias: 8", "orders/app.py:12"]:
+            self.assertIn(expected, text)
+
+    def test_error_usa_sha_del_pr_si_falta_commit(self):
+        event = {"pull_request": {"head": {"sha": "b" * 40}}}
+        for fields in ({}, {"commit": None}):
+            data = dict(fields, resultado_general="error", bloqueantes=0, hallazgos=[])
+            text = telegram.build_message(data, self.env, event)
+            self.assertIn("BLOQUEO PREVENTIVO", text)
+            self.assertIn("b" * 40, text)
+            self.assertNotIn("Total de vulnerabilidades", text)
+        with self.assertRaises(ValueError):
+            telegram.build_message(dict(report(), commit=None), self.env)
+
+    def test_error_no_indica_cero_hallazgos(self):
+        text = telegram.build_message(dict(report(), resultado_general="error", bloqueantes=0,
+                                           hallazgos=[], error="privado"), self.env)
+        self.assertIn("BLOQUEO PREVENTIVO", text)
+        self.assertNotIn("privado", text)
+        self.assertNotIn("Total de vulnerabilidades detectadas", text)
+
+    def test_exitoso_sin_lista_de_modificados(self):
+        text = telegram.build_message(dict(report(), resultado_general="exitoso", bloqueantes=0), self.env)
+        self.assertIn("Sin bloqueantes de seguridad", text)
+        self.assertNotIn("MERGE BLOQUEADO", text)
+        self.assertNotIn("Microservicios modificados", text)
+
+    def test_modificados_invalidos(self):
+        with self.assertRaises(ValueError):
+            telegram.build_message(dict(report(), microservicios_modificados=[{}]), self.env)
+
+    def test_reporte_ausente_con_sha_envia_aviso_preventivo(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(telegram, "send_message") as send:
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(telegram.main(["--reporte", str(Path(directory) / "ausente.json")], self.env), 0)
+            text = send.call_args.args[0]
+            self.assertIn("BLOQUEO PREVENTIVO", text)
+            self.assertIn(self.env["GITHUB_SHA"], text)
+            self.assertNotIn("Total de vulnerabilidades", text)
+
+    def test_reporte_ausente_sin_sha_no_envia_y_explica_la_ausencia(self):
         with tempfile.TemporaryDirectory() as directory:
             output = io.StringIO()
             with patch.object(telegram, "send_message") as send, contextlib.redirect_stderr(output):
@@ -43,7 +91,7 @@ class Telegram(unittest.TestCase):
                 self.assertEqual(telegram.main(["--reporte", str(path), "--dry-run"], {}), 0)
                 send.assert_not_called()
             stream.flush()
-            self.assertIn("Estado: vulnerabilidades", raw.getvalue().decode("cp1252"))
+            self.assertIn("Estado: Integración rechazada", raw.getvalue().decode("cp1252"))
             stream.detach()
 
     def test_error_de_protocolo_en_apertura_y_lectura_no_filtra_detalles(self):
@@ -63,8 +111,8 @@ class Telegram(unittest.TestCase):
 
     def test_mensaje_contiene_los_datos_y_ubicacion(self):
         text = telegram.build_message(report(), self.env, {"number": 12})
-        for expected in ["equipo/repo", "stefany", "a" * 40, "PR: 12", "feature/st-f4 → dev", "orders",
-                         "Hallazgos potenciales: 1", "bloqueantes: 1", "A05:2025", "alta", "vulnerabilidades",
+        for expected in ["equipo/repo", "Desarrollador: stefany", "a" * 40, "Pull Request: #12", "Integración: feature/st-f4 -> dev", "orders",
+                         "Total de vulnerabilidades detectadas: 1", "Bloqueantes: 1", "Vulnerabilidad 1: Inyección (A05:2025 / alta)", "A05:2025", "alta", "vulnerabilidades",
                          "https://github.com/equipo/repo/actions/runs/456", "orders/app.py:12"]:
             self.assertIn(expected, text)
 
@@ -84,7 +132,7 @@ class Telegram(unittest.TestCase):
         text = telegram.build_message(value, self.env)
         self.assertLessEqual(len(text.encode("utf-16-le")) // 2, 4096)
         self.assertIn("492 hallazgos más", text)
-        self.assertIn("Ejecución:", text)
+        self.assertIn("Enlace:", text)
 
     def test_reporte_legacy_no_se_inventa_resultado_exitoso(self):
         with self.assertRaises(ValueError):
