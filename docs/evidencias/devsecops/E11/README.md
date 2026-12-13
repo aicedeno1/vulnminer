@@ -17,3 +17,9 @@ Se intentó un push normal, sin forzar. Se esperaba un rechazo del servidor por 
 | `main` | GH013 | [Salida de Git](main.txt) |
 
 **Escenario superado.** GitHub exigió un PR y los cinco checks en las tres ramas. Ningún commit de prueba llegó al destino. El rechazo ocurrió antes de ejecutar Actions.
+
+## Vista de los registros guardados
+
+Captura posterior de los tres archivos de texto enlazados arriba. GitHub rechazó los push antes de iniciar Actions.
+
+![Rechazos GH013 en dev, test y main](captura-registros.png)

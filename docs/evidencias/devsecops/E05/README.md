@@ -21,3 +21,7 @@ Se espera que falle la validación de ramas y que el control de integración blo
 | `validar-ramas` | failure | [failure](https://github.com/aicedeno1/vulnminer/actions/runs/49135720050/job/151148887990) |
 
 **Escenario superado.** El flujo se detuvo antes del análisis, por lo que no se generó un reporte del modelo ni se ejecutó Telegram. Se cerró el PR sin mezclar.
+
+## Captura de GitHub Actions
+
+![E05 · Fallos de validar-ramas y control-de-integracion](captura-checks.png)
