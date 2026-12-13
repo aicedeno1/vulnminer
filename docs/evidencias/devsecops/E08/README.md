@@ -34,6 +34,9 @@ el formato de la Figura 9. La captura muestra los dos mensajes.
 - `captura-telegram.png`: los dos mensajes del grupo (10:46, formato anterior; 16:40, «BLOQUEO PREVENTIVO»).
 - `log-analisis.txt`: paso «Analizar con vulnminer» del intento 2, con el error de carga y `exit code 2`.
 - `reporte.json`: del artefacto `reportes` del intento 2.
-- `captura-checks.png`: pendiente, panel de checks del PR #27.
+- `captura-checks.png`: resumen de la ejecución (intento 2): `analisis-modelo` y `control-de-integracion` en rojo,
+  `notificar-telegram` en verde, `pruebas` y `validacion-final` omitidos.
+
+![Checks de E08](captura-checks.png)
 
 ![Mensajes de Telegram de E08](captura-telegram.png)

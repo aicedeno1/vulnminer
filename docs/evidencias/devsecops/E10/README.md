@@ -34,4 +34,9 @@ Las pruebas de etapa pasan y el merge queda habilitado. La ejecución roja de E0
 - `reporte.json`: ejecución verde de E10 (`resultado_general: "exitoso"`).
 - `reporte-e02.json`: ejecución roja de E02 (`resultado_general: "vulnerabilidades"`, 1 bloqueante).
 - `log-analisis.txt`: paso «Analizar con vulnminer» de E10.
-- `captura-pr.png`: pendiente, PR #34 con los dos commits y las dos ejecuciones.
+- `captura-pr.png`: PR #34 con los dos commits: `e8788f7` (E02) con ✗ y `9bb039a` (E10) con ✓.
+- `captura-checks.png`: resumen de la ejecución de E10 (evento `synchronize`), todos los checks requeridos en verde.
+
+![Commits del PR #34](captura-pr.png)
+
+![Checks de E10](captura-checks.png)

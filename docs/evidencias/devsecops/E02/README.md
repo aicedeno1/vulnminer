@@ -36,6 +36,9 @@ fragmento de código) y `control-de-integracion` bloquea el merge. El PR no se c
 - `reporte.json`: del artefacto `reportes` de la ejecución.
 - `captura-telegram.png`: mensaje «ALERTA DE SEGURIDAD · MERGE BLOQUEADO» de las 16:45. Solo metadatos: archivo y línea,
   categoría y severidad, sin el fragmento de código ni secretos.
-- `captura-checks.png`: pendiente, panel de checks del PR #34 en la ejecución de E02.
+- `captura-checks.png`: resumen de la ejecución: `analisis-modelo` y `control-de-integracion` en rojo, `notificar-telegram`
+  en verde, `pruebas` y `validacion-final` omitidos.
+
+![Checks de E02](captura-checks.png)
 
 ![Alerta de Telegram de E02](captura-telegram.png)
