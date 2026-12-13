@@ -6,6 +6,9 @@ OWASP Top 10:2025 y OWASP API Security Top 10:2023.
 Laboratorio 1 · Desarrollo de Software Seguro · ESPE. Metodología SEMMA.
 Avance: martes 24-nov-2026 · Entrega y demo: jueves 26-nov-2026.
 
+Proyecto Integrador (Parcial II): el modelo como control obligatorio de un pipeline DevSecOps en GitHub Actions, ver
+[Pipeline DevSecOps](#pipeline-devsecops-proyecto-integrador-parcial-ii).
+
 > `vulnminer` es el nombre de la CLI y del proyecto.
 
 ## Instalación y uso de la CLI
@@ -116,6 +119,81 @@ modelo marcó: comando con shell, SQL concatenado, MD5, `jwt.decode` sin verific
 privilegiado, etc. Los deja en el hallazgo como `indicadores_estaticos`, con su línea, su CWE y si su categoría coincide
 con la del modelo. **Las reglas no asignan categorías:** sirven como evidencia y validación, como permite el enunciado
 (§7.4). Ver `notebooks/03_modify.ipynb`.
+
+## Pipeline DevSecOps (Proyecto Integrador, Parcial II)
+
+El modelo se ejecuta como control obligatorio de GitHub Actions sobre cada Pull Request. Índice de evidencias de los
+escenarios E01–E12 y lista de entregables: [`docs/evidencias/devsecops/README.md`](docs/evidencias/devsecops/README.md).
+
+### Flujo de ramas y protección (F2)
+
+Único camino de promoción: `feature/* → dev → test → main`. `dev`, `test` y `main` están protegidas por el ruleset
+[`.github/rulesets/ramas-protegidas.json`](.github/rulesets/ramas-protegidas.json), versionado en el repositorio y aplicado
+**sin actores de bypass** (ni el administrador puede saltarlo):
+
+- Sin push directo ni borrado, y sin reescribir historia (`deletion`, `non_fast_forward`, `pull_request`). El push directo se
+  rechaza con `GH013` (E11).
+- 1 aprobación, **de un code owner** cuando el PR toca una ruta con dueño. Un push nuevo descarta las aprobaciones anteriores.
+- Los 5 checks de `pipeline.yml` son obligatorios: `validar-ramas`, `analisis-modelo`, `pruebas`, `validacion-final` y
+  `control-de-integracion`. Cada commit nuevo del PR los vuelve a ejecutar (E10).
+
+[`.github/CODEOWNERS`](.github/CODEOWNERS) protege `.github/` (workflows y ruleset), `scripts/ci/`, `models/`,
+`src/vulnminer/` y `vulnminer-politica.json`: desactivar un control o cambiar la política exige la aprobación de otro dueño.
+
+Para aplicar el ruleset tras cambiar el JSON (solo un administrador):
+
+```bash
+gh api -X PUT repos/aicedeno1/vulnminer/rulesets/29125869 --input .github/rulesets/ramas-protegidas.json
+gh api repos/aicedeno1/vulnminer/rulesets/29125869 --jq '.rules[].type'
+```
+
+### Workflows (F3)
+
+[`pipeline.yml`](.github/workflows/pipeline.yml) se ejecuta en `pull_request` hacia `dev`, `test` y `main`
+(`opened`, `synchronize`, `reopened`):
+
+| Job | Qué hace | Bloquea si |
+|---|---|---|
+| `validar-ramas` | [`scripts/ci/validar_ramas.py`](scripts/ci/validar_ramas.py): `dev` solo acepta `feature/*`, `test` solo `dev` y `main` solo `test` | la combinación no está permitida (E03–E05) |
+| `analisis-modelo` | `git diff --name-only base...head` y `vulnminer scan servicios --changed-files … --policy vulnminer-politica.json` (modo PR); sube el artefacto `reportes` | código 1, vulnerabilidades (E02), o 2, error (E08) |
+| `notificar-telegram` | solo si falló el análisis; usa el código de la rama **base** y el reporte como dato; ver F5 | nunca: un fallo de envío no cambia el resultado (E12) |
+| `pruebas` | [`scripts/ci/pruebas.py --etapa <destino>`](scripts/ci/pruebas.py), ver F4 | falla una prueba (E09) |
+| `validacion-final` | solo hacia `main`: origen `test`, reporte del PR exitoso y del mismo commit, y escaneo completo de `servicios/` (artefacto `reportes-final`) | algo de lo anterior falla |
+| `control-de-integracion` | resume los controles en el resumen del job: «Merge habilitado» o «Merge bloqueado» | cualquier control falló o se omitió por un fallo previo |
+
+Permisos mínimos (`contents: read`). Los secretos de Telegram solo existen en el paso que notifica, y ese job no ejecuta código
+del PR. Las acciones están fijadas por SHA.
+
+[`post-merge.yml`](.github/workflows/post-merge.yml) corre en `push` a `dev`, `test` y `main`, después de cada merge:
+`analisis-integrado` (escaneo completo), `pruebas-post-merge` (etapa = rama) y, solo en `main`, `version-estable`, que crea la
+etiqueta anotada `v1.0.0` (o sube el patch) si las dos pasan. Es el único job con permiso de escritura.
+
+### Pruebas por etapa (F4)
+
+`servicios/` contiene 5 microservicios (Flask y Express) y `scripts/ci/pruebas.py` los valida de forma acumulativa
+(requiere Python 3.11+ y Node 22+): compilación y sintaxis, pruebas de Node, pruebas unitarias de Python y pruebas HTTP con
+los servicios levantados. En `dev` solo corren las HTTP de integración; en `test` y `main`, también las funcionales, de API y
+de autenticación y autorización. Detalle: [`docs/evidencias/devsecops/F4-validacion-local.md`](docs/evidencias/devsecops/F4-validacion-local.md).
+
+```bash
+pip install -r servicios/requirements.txt
+python scripts/ci/pruebas.py --etapa dev      # o test, main
+```
+
+### Notificaciones de Telegram (F5)
+
+[`scripts/ci/notificar_telegram.py`](scripts/ci/notificar_telegram.py) valida el `reporte.json` (contrato C1) y envía por
+HTTPS un mensaje con el formato de la Figura 9: repositorio, desarrollador, PR, commit, integración `origen -> destino`,
+microservicios, vulnerabilidades (nombre, OWASP y severidad), total, estado y enlace a la ejecución. Nunca incluye código,
+fragmentos, tokens ni secretos. Si el análisis falló con error, o no dejó reporte, envía «BLOQUEO PREVENTIVO». Configuración
+y pruebas en seco: [`docs/equipo/telegram_stefany.md`](docs/equipo/telegram_stefany.md).
+
+Configuración: crear el bot con BotFather, añadirlo al grupo y guardar `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID` en
+*Settings → Secrets and variables → Actions*. Prueba local sin enviar nada:
+
+```bash
+python scripts/ci/notificar_telegram.py --reporte reportes/reporte.json --dry-run
+```
 
 ## Estructura
 
