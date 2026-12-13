@@ -31,4 +31,5 @@ etapa `dev` pasan y `control-de-integracion` habilita el merge.
 ## Archivos de esta carpeta
 - `reporte.json`: del artefacto `reportes` (`resultado_general: "exitoso"`, `bloqueantes: 0`).
 - `captura-checks.png`: pendiente, panel de checks del PR #35 con el merge habilitado.
-- `captura-telegram.png`: pendiente, grupo sin mensaje nuevo después de las 16:48.
+- `captura-telegram.png`: el grupo a las 17:25 (hora del teléfono); el último mensaje es la alerta de E02 de las 16:45, así
+  que E01 (16:48) no envió nada.
