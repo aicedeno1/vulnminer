@@ -1,0 +1,967 @@
+{
+  "herramienta": "vulnminer",
+  "version": "0.1.0",
+  "commit": "639cf64de4f83e745a0922b25140edc27bf5cf1a",
+  "resultado_general": "exitoso",
+  "bloqueantes": 0,
+  "politica": {
+    "archivo": "vulnminer-politica.json",
+    "severidad_minima": "alta",
+    "estados_que_bloquean": [
+      "potencial (requiere verificación)"
+    ],
+    "confianza_minima": 0.0,
+    "confianza_minima_sin_regla": 0.7
+  },
+  "modelo": "0.3.0",
+  "raiz": "/home/runner/work/vulnminer/vulnminer/servicios",
+  "proyecto": "servicios",
+  "estandares": "owasp2025,api2023",
+  "categorias_disponibles": [
+    {
+      "id": "A01:2025",
+      "nombre_en": "Broken Access Control",
+      "nombre_es": "Pérdida de control de acceso",
+      "estandar": "OWASP Top 10:2025",
+      "estado": "evaluada",
+      "cwe": [
+        "CWE-22",
+        "CWE-23",
+        "CWE-36",
+        "CWE-59",
+        "CWE-61",
+        "CWE-65",
+        "CWE-200",
+        "CWE-201",
+        "CWE-219",
+        "CWE-276",
+        "CWE-281",
+        "CWE-282",
+        "CWE-283",
+        "CWE-284",
+        "CWE-285",
+        "CWE-352",
+        "CWE-359",
+        "CWE-377",
+        "CWE-379",
+        "CWE-402",
+        "CWE-424",
+        "CWE-425",
+        "CWE-441",
+        "CWE-497",
+        "CWE-538",
+        "CWE-540",
+        "CWE-548",
+        "CWE-552",
+        "CWE-566",
+        "CWE-601",
+        "CWE-615",
+        "CWE-639",
+        "CWE-668",
+        "CWE-732",
+        "CWE-749",
+        "CWE-862",
+        "CWE-863",
+        "CWE-918",
+        "CWE-922",
+        "CWE-1275"
+      ]
+    },
+    {
+      "id": "A02:2025",
+      "nombre_en": "Security Misconfiguration",
+      "nombre_es": "Configuración de seguridad incorrecta",
+      "estandar": "OWASP Top 10:2025",
+      "estado": "evaluada",
+      "cwe": [
+        "CWE-5",
+        "CWE-11",
+        "CWE-13",
+        "CWE-15",
+        "CWE-16",
+        "CWE-260",
+        "CWE-315",
+        "CWE-489",
+        "CWE-526",
+        "CWE-547",
+        "CWE-611",
+        "CWE-614",
+        "CWE-776",
+        "CWE-942",
+        "CWE-1004",
+        "CWE-1174"
+      ]
+    },
+    {
+      "id": "A03:2025",
+      "nombre_en": "Software Supply Chain Failures",
+      "nombre_es": "Fallas en la cadena de suministro de software",
+      "estandar": "OWASP Top 10:2025",
+      "estado": "no evaluada",
+      "cwe": [
+        "CWE-477",
+        "CWE-1035",
+        "CWE-1104",
+        "CWE-1329",
+        "CWE-1357",
+        "CWE-1395"
+      ]
+    },
+    {
+      "id": "A04:2025",
+      "nombre_en": "Cryptographic Failures",
+      "nombre_es": "Fallas criptográficas",
+      "estandar": "OWASP Top 10:2025",
+      "estado": "evaluada",
+      "cwe": [
+        "CWE-261",
+        "CWE-296",
+        "CWE-319",
+        "CWE-320",
+        "CWE-321",
+        "CWE-322",
+        "CWE-323",
+        "CWE-324",
+        "CWE-325",
+        "CWE-326",
+        "CWE-327",
+        "CWE-328",
+        "CWE-329",
+        "CWE-330",
+        "CWE-331",
+        "CWE-332",
+        "CWE-334",
+        "CWE-335",
+        "CWE-336",
+        "CWE-337",
+        "CWE-338",
+        "CWE-340",
+        "CWE-342",
+        "CWE-347",
+        "CWE-523",
+        "CWE-757",
+        "CWE-759",
+        "CWE-760",
+        "CWE-780",
+        "CWE-916",
+        "CWE-1240",
+        "CWE-1241"
+      ]
+    },
+    {
+      "id": "A05:2025",
+      "nombre_en": "Injection",
+      "nombre_es": "Inyección",
+      "estandar": "OWASP Top 10:2025",
+      "estado": "evaluada",
+      "cwe": [
+        "CWE-20",
+        "CWE-74",
+        "CWE-76",
+        "CWE-77",
+        "CWE-78",
+        "CWE-79",
+        "CWE-80",
+        "CWE-83",
+        "CWE-86",
+        "CWE-88",
+        "CWE-89",
+        "CWE-90",
+        "CWE-91",
+        "CWE-93",
+        "CWE-94",
+        "CWE-95",
+        "CWE-96",
+        "CWE-97",
+        "CWE-98",
+        "CWE-99",
+        "CWE-103",
+        "CWE-104",
+        "CWE-112",
+        "CWE-113",
+        "CWE-114",
+        "CWE-115",
+        "CWE-116",
+        "CWE-129",
+        "CWE-159",
+        "CWE-470",
+        "CWE-493",
+        "CWE-500",
+        "CWE-564",
+        "CWE-610",
+        "CWE-643",
+        "CWE-644",
+        "CWE-917"
+      ]
+    },
+    {
+      "id": "A06:2025",
+      "nombre_en": "Insecure Design",
+      "nombre_es": "Diseño inseguro",
+      "estandar": "OWASP Top 10:2025",
+      "estado": "no evaluada",
+      "cwe": [
+        "CWE-73",
+        "CWE-183",
+        "CWE-256",
+        "CWE-266",
+        "CWE-269",
+        "CWE-286",
+        "CWE-311",
+        "CWE-312",
+        "CWE-313",
+        "CWE-316",
+        "CWE-362",
+        "CWE-382",
+        "CWE-419",
+        "CWE-434",
+        "CWE-436",
+        "CWE-444",
+        "CWE-451",
+        "CWE-454",
+        "CWE-472",
+        "CWE-501",
+        "CWE-522",
+        "CWE-525",
+        "CWE-539",
+        "CWE-598",
+        "CWE-602",
+        "CWE-628",
+        "CWE-642",
+        "CWE-646",
+        "CWE-653",
+        "CWE-656",
+        "CWE-657",
+        "CWE-676",
+        "CWE-693",
+        "CWE-799",
+        "CWE-807",
+        "CWE-841",
+        "CWE-1021",
+        "CWE-1022",
+        "CWE-1125"
+      ]
+    },
+    {
+      "id": "A07:2025",
+      "nombre_en": "Authentication Failures",
+      "nombre_es": "Fallas de autenticación",
+      "estandar": "OWASP Top 10:2025",
+      "estado": "evaluada",
+      "cwe": [
+        "CWE-258",
+        "CWE-259",
+        "CWE-287",
+        "CWE-288",
+        "CWE-289",
+        "CWE-290",
+        "CWE-291",
+        "CWE-293",
+        "CWE-294",
+        "CWE-295",
+        "CWE-297",
+        "CWE-298",
+        "CWE-299",
+        "CWE-300",
+        "CWE-302",
+        "CWE-303",
+        "CWE-304",
+        "CWE-305",
+        "CWE-306",
+        "CWE-307",
+        "CWE-308",
+        "CWE-309",
+        "CWE-346",
+        "CWE-350",
+        "CWE-384",
+        "CWE-521",
+        "CWE-613",
+        "CWE-620",
+        "CWE-640",
+        "CWE-798",
+        "CWE-940",
+        "CWE-941",
+        "CWE-1390",
+        "CWE-1391",
+        "CWE-1392",
+        "CWE-1393"
+      ]
+    },
+    {
+      "id": "A08:2025",
+      "nombre_en": "Software or Data Integrity Failures",
+      "nombre_es": "Fallas en la integridad del software o de los datos",
+      "estandar": "OWASP Top 10:2025",
+      "estado": "no evaluada (reemplazo)",
+      "cwe": [
+        "CWE-345",
+        "CWE-353",
+        "CWE-426",
+        "CWE-427",
+        "CWE-494",
+        "CWE-502",
+        "CWE-506",
+        "CWE-509",
+        "CWE-565",
+        "CWE-784",
+        "CWE-829",
+        "CWE-830",
+        "CWE-915",
+        "CWE-926"
+      ]
+    },
+    {
+      "id": "A09:2025",
+      "nombre_en": "Security Logging and Alerting Failures",
+      "nombre_es": "Fallas en el registro, alerta y monitoreo de seguridad",
+      "estandar": "OWASP Top 10:2025",
+      "estado": "no evaluada",
+      "cwe": [
+        "CWE-117",
+        "CWE-221",
+        "CWE-223",
+        "CWE-532",
+        "CWE-778"
+      ]
+    },
+    {
+      "id": "A10:2025",
+      "nombre_en": "Mishandling of Exceptional Conditions",
+      "nombre_es": "Manejo inadecuado de condiciones excepcionales",
+      "estandar": "OWASP Top 10:2025",
+      "estado": "no evaluada (reemplazo)",
+      "cwe": [
+        "CWE-209",
+        "CWE-215",
+        "CWE-234",
+        "CWE-235",
+        "CWE-248",
+        "CWE-252",
+        "CWE-274",
+        "CWE-280",
+        "CWE-369",
+        "CWE-390",
+        "CWE-391",
+        "CWE-394",
+        "CWE-396",
+        "CWE-397",
+        "CWE-460",
+        "CWE-476",
+        "CWE-478",
+        "CWE-484",
+        "CWE-550",
+        "CWE-636",
+        "CWE-703",
+        "CWE-754",
+        "CWE-755",
+        "CWE-756"
+      ]
+    },
+    {
+      "id": "API1:2023",
+      "nombre_en": "Broken Object Level Authorization",
+      "nombre_es": "Autorización incorrecta a nivel de objeto",
+      "estandar": "OWASP API Security Top 10:2023",
+      "estado": "no evaluada",
+      "cwe": [
+        "CWE-285",
+        "CWE-639"
+      ]
+    },
+    {
+      "id": "API2:2023",
+      "nombre_en": "Broken Authentication",
+      "nombre_es": "Autenticación incorrecta",
+      "estandar": "OWASP API Security Top 10:2023",
+      "estado": "evaluada",
+      "cwe": [
+        "CWE-204",
+        "CWE-307"
+      ]
+    },
+    {
+      "id": "API3:2023",
+      "nombre_en": "Broken Object Property Level Authorization",
+      "nombre_es": "Autorización incorrecta a nivel de propiedades del objeto",
+      "estandar": "OWASP API Security Top 10:2023",
+      "estado": "no evaluada (sin datos)",
+      "cwe": [
+        "CWE-213",
+        "CWE-915"
+      ]
+    },
+    {
+      "id": "API4:2023",
+      "nombre_en": "Unrestricted Resource Consumption",
+      "nombre_es": "Consumo ilimitado de recursos",
+      "estandar": "OWASP API Security Top 10:2023",
+      "estado": "evaluada",
+      "cwe": [
+        "CWE-770",
+        "CWE-400",
+        "CWE-799"
+      ]
+    },
+    {
+      "id": "API5:2023",
+      "nombre_en": "Broken Function Level Authorization",
+      "nombre_es": "Autorización incorrecta a nivel de función",
+      "estandar": "OWASP API Security Top 10:2023",
+      "estado": "no evaluada",
+      "cwe": [
+        "CWE-285"
+      ]
+    },
+    {
+      "id": "API7:2023",
+      "nombre_en": "Server Side Request Forgery",
+      "nombre_es": "Falsificación de solicitudes del lado del servidor",
+      "estandar": "OWASP API Security Top 10:2023",
+      "estado": "evaluada",
+      "cwe": [
+        "CWE-918"
+      ]
+    },
+    {
+      "id": "API8:2023",
+      "nombre_en": "Security Misconfiguration",
+      "nombre_es": "Configuración de seguridad incorrecta",
+      "estandar": "OWASP API Security Top 10:2023",
+      "estado": "evaluada",
+      "cwe": [
+        "CWE-2",
+        "CWE-16",
+        "CWE-209",
+        "CWE-319",
+        "CWE-388",
+        "CWE-444",
+        "CWE-942"
+      ]
+    },
+    {
+      "id": "API9:2023",
+      "nombre_en": "Improper Inventory Management",
+      "nombre_es": "Gestión inadecuada del inventario de API",
+      "estandar": "OWASP API Security Top 10:2023",
+      "estado": "no evaluada",
+      "cwe": [
+        "CWE-1059"
+      ]
+    },
+    {
+      "id": "API10:2023",
+      "nombre_en": "Unsafe Consumption of APIs",
+      "nombre_es": "Consumo inseguro de API",
+      "estandar": "OWASP API Security Top 10:2023",
+      "estado": "no evaluada",
+      "cwe": [
+        "CWE-20",
+        "CWE-200",
+        "CWE-319"
+      ]
+    },
+    {
+      "id": "API6:2023",
+      "nombre_en": "Unrestricted Access to Sensitive Business Flows",
+      "nombre_es": "Acceso ilimitado a flujos de negocio sensibles",
+      "estandar": "OWASP API Security Top 10:2023",
+      "estado": "no evaluada",
+      "cwe": []
+    }
+  ],
+  "microservicios": [
+    "auth",
+    "catalog",
+    "common",
+    "files",
+    "orders",
+    "users"
+  ],
+  "archivos_analizados": 13,
+  "archivos_sin_modelo": 5,
+  "archivos_fuera_de_microservicios": 5,
+  "fragmentos_analizados": 42,
+  "hallazgos": [
+    {
+      "id": "auth/app.js:9-13",
+      "microservicio": "auth",
+      "archivo": "auth/app.js",
+      "linea": 10,
+      "linea_codigo": "const salt = randomBytes(16).toString(\"hex\");",
+      "lineas_relevantes": [
+        10,
+        12
+      ],
+      "linea_inicio": 9,
+      "linea_fin": 13,
+      "lenguaje": "javascript",
+      "categorias_owasp_2025": [
+        "A04:2025"
+      ],
+      "categorias_api_2023": [],
+      "cwe": [
+        "CWE-338",
+        "CWE-326"
+      ],
+      "severidad": "alta",
+      "confianza_modelo": 0.6633,
+      "evidencia": "10: const salt = randomBytes(16).toString(\"hex\");\n12: return { salt, hash };",
+      "fragmento": "async function hashPassword(password) {\n  const salt = randomBytes(16).toString(\"hex\");\n  const hash = await derive(password, salt, 64);\n  return { salt, hash };\n}",
+      "estado_verificacion": "potencial (requiere verificación)",
+      "descripcion": "Posible falla criptográfica: algoritmos débiles, aleatoriedad predecible o claves mal gestionadas.",
+      "justificacion_severidad": "Se estima como alta por la categoría OWASP predicha (A04:2025). Es una priorización inicial y no sustituye un análisis CVSS o revisión humana.",
+      "recomendacion": "Usar algoritmos criptográficos modernos, gestión segura de claves y proteger los datos en tránsito y reposo.",
+      "indicadores_estaticos": [],
+      "explicacion_tokens": {
+        "metodo": "shap-lineal",
+        "tokens": [
+          {
+            "token": "hash",
+            "tipo": "palabra",
+            "peso": 1.1684
+          },
+          {
+            "token": "salt",
+            "tipo": "palabra",
+            "peso": 0.6515
+          },
+          {
+            "token": "password",
+            "tipo": "palabra",
+            "peso": 0.402
+          },
+          {
+            "token": "hex",
+            "tipo": "palabra",
+            "peso": 0.3938
+          },
+          {
+            "token": " hash",
+            "tipo": "caracteres",
+            "peso": 0.1492
+          }
+        ]
+      },
+      "bloqueante": false
+    },
+    {
+      "id": "auth/app.js:26-56",
+      "microservicio": "auth",
+      "archivo": "auth/app.js",
+      "linea": 50,
+      "linea_codigo": "const token = jwt.sign({}, secret, { algorithm: \"HS256\", subject: user.id, expiresIn: \"15m\",",
+      "lineas_relevantes": [
+        50
+      ],
+      "linea_inicio": 26,
+      "linea_fin": 56,
+      "lenguaje": "javascript",
+      "categorias_owasp_2025": [
+        "A07:2025"
+      ],
+      "categorias_api_2023": [
+        "API2:2023"
+      ],
+      "cwe": [
+        "CWE-798",
+        "CWE-347"
+      ],
+      "severidad": "alta",
+      "confianza_modelo": 0.4206,
+      "evidencia": "50: const token = jwt.sign({}, secret, { algorithm: \"HS256\", subject: user.id, expiresIn: \"15m\",",
+      "fragmento": "function createApp(secret = secretFromEnv()) {\n  const app = createBase(\"auth\");\n  const users = new Map();\n  const dummy = hashPassword(randomBytes(24).toString(\"hex\"));\n  app.use([\"/register\", \"/login\"], rateLimit({ windowMs: 60_000, limit: 20,\n    standardHeaders: \"draft-8\", legacyHeaders: false, message: { error: \"Demasiados intentos\" } }));\n\n  app.post(\"/register\", async (req, res) => {\n    if (!credentials(req.body)) return res.status(400).json({ error: \"Credenciales inválidas\" });\n    const email = req.body.email.toLowerCase();\n    if (users.has(email)) return res.status(409).json({ error: \"Cuenta existente\" });\n    if (users.size >= 1000) return res.status(503).json({ error: \"Capacidad alcanzada\" });\n    const user = { id: randomUUID() };\n    users.set(email, user); // Reserva antes del await para impedir altas concurrentes duplicadas.\n    try { user.password = await hashPassword(req.body.password); }\n    catch (error) { users.delete(email); throw error; }\n    res.status(201).json({ id: user.id, email });\n  });\n\n  app.post(\"/login\", async (req, res) => {\n    if (!credentials(req.body)) return res.status(401).json({ error: \"Credenciales inválidas\" });\n    const user = users.get(req.body.email.toLowerCase());\n    const valid = await matches(req.body.password, user?.password || await dummy);\n    if (!user?.password || !valid) return res.status(401).json({ error: \"Credenciales inválidas\" });\n    const token = jwt.sign({}, secret, { algorithm: \"HS256\", subject: user.id, expiresIn: \"15m\",\n      issuer: \"vulnminer-auth\", audience: \"vulnminer-servicios\" });\n    res.json({ token, token_type: \"Bearer\", expires_in: 900 });\n  });\n  app.get(\"/me\", authenticate(secret), (req, res) => res.json({ id: req.identity.sub }));\n  return finish(app);\n}",
+      "estado_verificacion": "pendiente de revisión (evidencia insuficiente)",
+      "descripcion": "Posible falla de autenticación: credenciales o secretos escritos en el código, o tokens que no se verifican.",
+      "justificacion_severidad": "Se estima como alta por la categoría OWASP predicha (A07:2025, API2:2023). Es una priorización inicial y no sustituye un análisis CVSS o revisión humana.",
+      "recomendacion": "Reforzar autenticación, gestión de sesiones, MFA y políticas de credenciales. Validar tokens, expiración, audiencia e issuer; revocar credenciales comprometidas.",
+      "indicadores_estaticos": [],
+      "explicacion_tokens": {
+        "metodo": "shap-lineal",
+        "tokens": [
+          {
+            "token": "secret",
+            "tipo": "palabra",
+            "peso": 0.7105
+          },
+          {
+            "token": "token",
+            "tipo": "palabra",
+            "peso": 0.6668
+          },
+          {
+            "token": "user",
+            "tipo": "palabra",
+            "peso": 0.538
+          },
+          {
+            "token": "email",
+            "tipo": "palabra",
+            "peso": 0.4764
+          },
+          {
+            "token": "app",
+            "tipo": "palabra",
+            "peso": 0.3035
+          }
+        ]
+      },
+      "bloqueante": false
+    },
+    {
+      "id": "common/security.py:13-17",
+      "microservicio": "common",
+      "archivo": "common/security.py",
+      "linea": 14,
+      "linea_codigo": "secret = os.environ.get(\"JWT_SECRET\", \"\")",
+      "lineas_relevantes": [
+        14,
+        17,
+        13
+      ],
+      "linea_inicio": 13,
+      "linea_fin": 17,
+      "lenguaje": "python",
+      "categorias_owasp_2025": [
+        "A04:2025",
+        "A07:2025"
+      ],
+      "categorias_api_2023": [
+        "API2:2023"
+      ],
+      "cwe": [
+        "CWE-338",
+        "CWE-287"
+      ],
+      "severidad": "alta",
+      "confianza_modelo": 0.4879,
+      "evidencia": "14: secret = os.environ.get(\"JWT_SECRET\", \"\")\n17: return secret\n13: def secret_from_env():",
+      "fragmento": "def secret_from_env():\n    secret = os.environ.get(\"JWT_SECRET\", \"\")\n    if len(secret.encode()) < 32:\n        raise ValueError(\"JWT_SECRET requiere al menos 32 bytes\")\n    return secret",
+      "estado_verificacion": "potencial (requiere verificación)",
+      "descripcion": "Posible falla criptográfica: algoritmos débiles, aleatoriedad predecible o claves mal gestionadas. Posible falla de autenticación: credenciales o secretos escritos en el código, o tokens que no se verifican.",
+      "justificacion_severidad": "Se estima como alta por la categoría OWASP predicha (A04:2025, A07:2025, API2:2023). Es una priorización inicial y no sustituye un análisis CVSS o revisión humana.",
+      "recomendacion": "Usar algoritmos criptográficos modernos, gestión segura de claves y proteger los datos en tránsito y reposo. Reforzar autenticación, gestión de sesiones, MFA y políticas de credenciales. Validar tokens, expiración, audiencia e issuer; revocar credenciales comprometidas.",
+      "indicadores_estaticos": [],
+      "explicacion_tokens": {
+        "metodo": "shap-lineal",
+        "tokens": [
+          {
+            "token": "secret",
+            "tipo": "palabra",
+            "peso": 2.6322
+          },
+          {
+            "token": "raise valueerror",
+            "tipo": "palabra",
+            "peso": 0.5576
+          },
+          {
+            "token": "secre",
+            "tipo": "caracteres",
+            "peso": 0.5296
+          },
+          {
+            "token": "secr",
+            "tipo": "caracteres",
+            "peso": 0.524
+          },
+          {
+            "token": "ecre",
+            "tipo": "caracteres",
+            "peso": 0.5238
+          }
+        ]
+      },
+      "bloqueante": false
+    },
+    {
+      "id": "files/app.py:5-5",
+      "microservicio": "files",
+      "archivo": "files/app.py",
+      "linea": 5,
+      "linea_codigo": "from flask import request, send_file",
+      "lineas_relevantes": [
+        5
+      ],
+      "linea_inicio": 5,
+      "linea_fin": 5,
+      "lenguaje": "python",
+      "categorias_owasp_2025": [
+        "A01:2025"
+      ],
+      "categorias_api_2023": [],
+      "cwe": [
+        "CWE-601",
+        "CWE-22"
+      ],
+      "severidad": "alta",
+      "confianza_modelo": 0.6705,
+      "evidencia": "5: from flask import request, send_file",
+      "fragmento": "from flask import request, send_file",
+      "estado_verificacion": "pendiente de revisión (evidencia insuficiente)",
+      "descripcion": "Posible pérdida de control de acceso: el código usa rutas o URLs controladas por el usuario sin comprobar que le correspondan (path traversal, SSRF).",
+      "justificacion_severidad": "Se estima como alta por la categoría OWASP predicha (A01:2025). Es una priorización inicial y no sustituye un análisis CVSS o revisión humana.",
+      "recomendacion": "Aplicar autorización en el servidor para cada recurso y verificar la pertenencia del usuario.",
+      "indicadores_estaticos": [],
+      "explicacion_tokens": {
+        "metodo": "shap-lineal",
+        "tokens": [
+          {
+            "token": "send_file",
+            "tipo": "palabra",
+            "peso": 0.649
+          },
+          {
+            "token": "request",
+            "tipo": "palabra",
+            "peso": 0.3657
+          },
+          {
+            "token": "file",
+            "tipo": "caracteres",
+            "peso": 0.1171
+          },
+          {
+            "token": "fil",
+            "tipo": "caracteres",
+            "peso": 0.1037
+          },
+          {
+            "token": "ile",
+            "tipo": "caracteres",
+            "peso": 0.0956
+          }
+        ]
+      },
+      "bloqueante": false
+    },
+    {
+      "id": "files/app.py:12-32",
+      "microservicio": "files",
+      "archivo": "files/app.py",
+      "linea": 19,
+      "linea_codigo": "document = DOCUMENTS.get(request.args.get(\"id\"))",
+      "lineas_relevantes": [
+        19,
+        27,
+        30
+      ],
+      "linea_inicio": 12,
+      "linea_fin": 32,
+      "lenguaje": "python",
+      "categorias_owasp_2025": [
+        "A05:2025"
+      ],
+      "categorias_api_2023": [],
+      "cwe": [
+        "CWE-78",
+        "CWE-79"
+      ],
+      "severidad": "alta",
+      "confianza_modelo": 0.4204,
+      "evidencia": "19: document = DOCUMENTS.get(request.args.get(\"id\"))\n27: document = DOCUMENTS.get(request.args.get(\"id\"))\n30: return {\"id\": request.args[\"id\"], \"text\": document.read_text(encoding=\"utf-8\")}",
+      "fragmento": "def create_app(secret=None):\n    secret = secret if secret is not None else secret_from_env()\n    app = base_app(\"files\")\n\n    @app.get(\"/download\")\n    @authenticate(secret)\n    def download():\n        document = DOCUMENTS.get(request.args.get(\"id\"))\n        if document is None:\n            return {\"error\": \"Documento no encontrado\"}, 404\n        return send_file(document, as_attachment=True, download_name=document.name)\n\n    @app.get(\"/preview\")\n    @authenticate(secret)\n    def preview():\n        document = DOCUMENTS.get(request.args.get(\"id\"))\n        if document is None:\n            return {\"error\": \"Documento no encontrado\"}, 404\n        return {\"id\": request.args[\"id\"], \"text\": document.read_text(encoding=\"utf-8\")}\n\n    return app",
+      "estado_verificacion": "pendiente de revisión (evidencia insuficiente)",
+      "descripcion": "Posible inyección: datos externos usados para armar consultas, comandos o contenido sin validarlos ni escaparlos.",
+      "justificacion_severidad": "Se estima como alta por la categoría OWASP predicha (A05:2025). Es una priorización inicial y no sustituye un análisis CVSS o revisión humana.",
+      "recomendacion": "Validar entradas con listas permitidas y usar consultas parametrizadas o APIs seguras contra inyección.",
+      "indicadores_estaticos": [],
+      "explicacion_tokens": {
+        "metodo": "shap-lineal",
+        "tokens": [
+          {
+            "token": "request.args.get",
+            "tipo": "palabra",
+            "peso": 0.3012
+          },
+          {
+            "token": "id",
+            "tipo": "palabra",
+            "peso": 0.2808
+          },
+          {
+            "token": "404",
+            "tipo": "palabra",
+            "peso": 0.2135
+          },
+          {
+            "token": "none return",
+            "tipo": "palabra",
+            "peso": 0.1719
+          },
+          {
+            "token": "files",
+            "tipo": "palabra",
+            "peso": 0.1571
+          }
+        ]
+      },
+      "bloqueante": false
+    }
+  ],
+  "resumen_por_categoria": [
+    {
+      "categoria": "A01:2025",
+      "nombre": "Pérdida de control de acceso",
+      "estado": "evaluada",
+      "total": 1,
+      "por_microservicio": {
+        "files": 1
+      }
+    },
+    {
+      "categoria": "A02:2025",
+      "nombre": "Configuración de seguridad incorrecta",
+      "estado": "evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "A03:2025",
+      "nombre": "Fallas en la cadena de suministro de software",
+      "estado": "no evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "A04:2025",
+      "nombre": "Fallas criptográficas",
+      "estado": "evaluada",
+      "total": 2,
+      "por_microservicio": {
+        "auth": 1,
+        "common": 1
+      }
+    },
+    {
+      "categoria": "A05:2025",
+      "nombre": "Inyección",
+      "estado": "evaluada",
+      "total": 1,
+      "por_microservicio": {
+        "files": 1
+      }
+    },
+    {
+      "categoria": "A06:2025",
+      "nombre": "Diseño inseguro",
+      "estado": "no evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "A07:2025",
+      "nombre": "Fallas de autenticación",
+      "estado": "evaluada",
+      "total": 2,
+      "por_microservicio": {
+        "auth": 1,
+        "common": 1
+      }
+    },
+    {
+      "categoria": "A08:2025",
+      "nombre": "Fallas en la integridad del software o de los datos",
+      "estado": "no evaluada (reemplazo)",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "A09:2025",
+      "nombre": "Fallas en el registro, alerta y monitoreo de seguridad",
+      "estado": "no evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "A10:2025",
+      "nombre": "Manejo inadecuado de condiciones excepcionales",
+      "estado": "no evaluada (reemplazo)",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "API1:2023",
+      "nombre": "Autorización incorrecta a nivel de objeto",
+      "estado": "no evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "API2:2023",
+      "nombre": "Autenticación incorrecta",
+      "estado": "evaluada",
+      "total": 2,
+      "por_microservicio": {
+        "auth": 1,
+        "common": 1
+      }
+    },
+    {
+      "categoria": "API3:2023",
+      "nombre": "Autorización incorrecta a nivel de propiedades del objeto",
+      "estado": "no evaluada (sin datos)",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "API4:2023",
+      "nombre": "Consumo ilimitado de recursos",
+      "estado": "evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "API5:2023",
+      "nombre": "Autorización incorrecta a nivel de función",
+      "estado": "no evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "API7:2023",
+      "nombre": "Falsificación de solicitudes del lado del servidor",
+      "estado": "evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "API8:2023",
+      "nombre": "Configuración de seguridad incorrecta",
+      "estado": "evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "API9:2023",
+      "nombre": "Gestión inadecuada del inventario de API",
+      "estado": "no evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "API10:2023",
+      "nombre": "Consumo inseguro de API",
+      "estado": "no evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "API6:2023",
+      "nombre": "Acceso ilimitado a flujos de negocio sensibles",
+      "estado": "no evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    }
+  ],
+  "modo": "cambios",
+  "archivos_modificados": 109,
+  "archivos_modificados_ignorados": 86,
+  "microservicios_modificados": [
+    "auth",
+    "catalog",
+    "common",
+    "files",
+    "orders",
+    "users"
+  ]
+}
