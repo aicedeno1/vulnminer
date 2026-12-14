@@ -1,0 +1,633 @@
+{
+  "herramienta": "vulnminer",
+  "version": "0.1.0",
+  "commit": "a40921324f81c8052a18f2dbbd2df6997621cedc",
+  "resultado_general": "exitoso",
+  "bloqueantes": 0,
+  "politica": {
+    "archivo": "vulnminer-politica.json",
+    "severidad_minima": "alta",
+    "estados_que_bloquean": [
+      "potencial (requiere verificación)"
+    ],
+    "confianza_minima": 0.0,
+    "confianza_minima_sin_regla": 0.7
+  },
+  "modelo": "0.3.0",
+  "raiz": "/home/runner/work/vulnminer/vulnminer/servicios",
+  "proyecto": "servicios",
+  "estandares": "owasp2025,api2023",
+  "categorias_disponibles": [
+    {
+      "id": "A01:2025",
+      "nombre_en": "Broken Access Control",
+      "nombre_es": "Pérdida de control de acceso",
+      "estandar": "OWASP Top 10:2025",
+      "estado": "evaluada",
+      "cwe": [
+        "CWE-22",
+        "CWE-23",
+        "CWE-36",
+        "CWE-59",
+        "CWE-61",
+        "CWE-65",
+        "CWE-200",
+        "CWE-201",
+        "CWE-219",
+        "CWE-276",
+        "CWE-281",
+        "CWE-282",
+        "CWE-283",
+        "CWE-284",
+        "CWE-285",
+        "CWE-352",
+        "CWE-359",
+        "CWE-377",
+        "CWE-379",
+        "CWE-402",
+        "CWE-424",
+        "CWE-425",
+        "CWE-441",
+        "CWE-497",
+        "CWE-538",
+        "CWE-540",
+        "CWE-548",
+        "CWE-552",
+        "CWE-566",
+        "CWE-601",
+        "CWE-615",
+        "CWE-639",
+        "CWE-668",
+        "CWE-732",
+        "CWE-749",
+        "CWE-862",
+        "CWE-863",
+        "CWE-918",
+        "CWE-922",
+        "CWE-1275"
+      ]
+    },
+    {
+      "id": "A02:2025",
+      "nombre_en": "Security Misconfiguration",
+      "nombre_es": "Configuración de seguridad incorrecta",
+      "estandar": "OWASP Top 10:2025",
+      "estado": "evaluada",
+      "cwe": [
+        "CWE-5",
+        "CWE-11",
+        "CWE-13",
+        "CWE-15",
+        "CWE-16",
+        "CWE-260",
+        "CWE-315",
+        "CWE-489",
+        "CWE-526",
+        "CWE-547",
+        "CWE-611",
+        "CWE-614",
+        "CWE-776",
+        "CWE-942",
+        "CWE-1004",
+        "CWE-1174"
+      ]
+    },
+    {
+      "id": "A03:2025",
+      "nombre_en": "Software Supply Chain Failures",
+      "nombre_es": "Fallas en la cadena de suministro de software",
+      "estandar": "OWASP Top 10:2025",
+      "estado": "no evaluada",
+      "cwe": [
+        "CWE-477",
+        "CWE-1035",
+        "CWE-1104",
+        "CWE-1329",
+        "CWE-1357",
+        "CWE-1395"
+      ]
+    },
+    {
+      "id": "A04:2025",
+      "nombre_en": "Cryptographic Failures",
+      "nombre_es": "Fallas criptográficas",
+      "estandar": "OWASP Top 10:2025",
+      "estado": "evaluada",
+      "cwe": [
+        "CWE-261",
+        "CWE-296",
+        "CWE-319",
+        "CWE-320",
+        "CWE-321",
+        "CWE-322",
+        "CWE-323",
+        "CWE-324",
+        "CWE-325",
+        "CWE-326",
+        "CWE-327",
+        "CWE-328",
+        "CWE-329",
+        "CWE-330",
+        "CWE-331",
+        "CWE-332",
+        "CWE-334",
+        "CWE-335",
+        "CWE-336",
+        "CWE-337",
+        "CWE-338",
+        "CWE-340",
+        "CWE-342",
+        "CWE-347",
+        "CWE-523",
+        "CWE-757",
+        "CWE-759",
+        "CWE-760",
+        "CWE-780",
+        "CWE-916",
+        "CWE-1240",
+        "CWE-1241"
+      ]
+    },
+    {
+      "id": "A05:2025",
+      "nombre_en": "Injection",
+      "nombre_es": "Inyección",
+      "estandar": "OWASP Top 10:2025",
+      "estado": "evaluada",
+      "cwe": [
+        "CWE-20",
+        "CWE-74",
+        "CWE-76",
+        "CWE-77",
+        "CWE-78",
+        "CWE-79",
+        "CWE-80",
+        "CWE-83",
+        "CWE-86",
+        "CWE-88",
+        "CWE-89",
+        "CWE-90",
+        "CWE-91",
+        "CWE-93",
+        "CWE-94",
+        "CWE-95",
+        "CWE-96",
+        "CWE-97",
+        "CWE-98",
+        "CWE-99",
+        "CWE-103",
+        "CWE-104",
+        "CWE-112",
+        "CWE-113",
+        "CWE-114",
+        "CWE-115",
+        "CWE-116",
+        "CWE-129",
+        "CWE-159",
+        "CWE-470",
+        "CWE-493",
+        "CWE-500",
+        "CWE-564",
+        "CWE-610",
+        "CWE-643",
+        "CWE-644",
+        "CWE-917"
+      ]
+    },
+    {
+      "id": "A06:2025",
+      "nombre_en": "Insecure Design",
+      "nombre_es": "Diseño inseguro",
+      "estandar": "OWASP Top 10:2025",
+      "estado": "no evaluada",
+      "cwe": [
+        "CWE-73",
+        "CWE-183",
+        "CWE-256",
+        "CWE-266",
+        "CWE-269",
+        "CWE-286",
+        "CWE-311",
+        "CWE-312",
+        "CWE-313",
+        "CWE-316",
+        "CWE-362",
+        "CWE-382",
+        "CWE-419",
+        "CWE-434",
+        "CWE-436",
+        "CWE-444",
+        "CWE-451",
+        "CWE-454",
+        "CWE-472",
+        "CWE-501",
+        "CWE-522",
+        "CWE-525",
+        "CWE-539",
+        "CWE-598",
+        "CWE-602",
+        "CWE-628",
+        "CWE-642",
+        "CWE-646",
+        "CWE-653",
+        "CWE-656",
+        "CWE-657",
+        "CWE-676",
+        "CWE-693",
+        "CWE-799",
+        "CWE-807",
+        "CWE-841",
+        "CWE-1021",
+        "CWE-1022",
+        "CWE-1125"
+      ]
+    },
+    {
+      "id": "A07:2025",
+      "nombre_en": "Authentication Failures",
+      "nombre_es": "Fallas de autenticación",
+      "estandar": "OWASP Top 10:2025",
+      "estado": "evaluada",
+      "cwe": [
+        "CWE-258",
+        "CWE-259",
+        "CWE-287",
+        "CWE-288",
+        "CWE-289",
+        "CWE-290",
+        "CWE-291",
+        "CWE-293",
+        "CWE-294",
+        "CWE-295",
+        "CWE-297",
+        "CWE-298",
+        "CWE-299",
+        "CWE-300",
+        "CWE-302",
+        "CWE-303",
+        "CWE-304",
+        "CWE-305",
+        "CWE-306",
+        "CWE-307",
+        "CWE-308",
+        "CWE-309",
+        "CWE-346",
+        "CWE-350",
+        "CWE-384",
+        "CWE-521",
+        "CWE-613",
+        "CWE-620",
+        "CWE-640",
+        "CWE-798",
+        "CWE-940",
+        "CWE-941",
+        "CWE-1390",
+        "CWE-1391",
+        "CWE-1392",
+        "CWE-1393"
+      ]
+    },
+    {
+      "id": "A08:2025",
+      "nombre_en": "Software or Data Integrity Failures",
+      "nombre_es": "Fallas en la integridad del software o de los datos",
+      "estandar": "OWASP Top 10:2025",
+      "estado": "no evaluada (reemplazo)",
+      "cwe": [
+        "CWE-345",
+        "CWE-353",
+        "CWE-426",
+        "CWE-427",
+        "CWE-494",
+        "CWE-502",
+        "CWE-506",
+        "CWE-509",
+        "CWE-565",
+        "CWE-784",
+        "CWE-829",
+        "CWE-830",
+        "CWE-915",
+        "CWE-926"
+      ]
+    },
+    {
+      "id": "A09:2025",
+      "nombre_en": "Security Logging and Alerting Failures",
+      "nombre_es": "Fallas en el registro, alerta y monitoreo de seguridad",
+      "estandar": "OWASP Top 10:2025",
+      "estado": "no evaluada",
+      "cwe": [
+        "CWE-117",
+        "CWE-221",
+        "CWE-223",
+        "CWE-532",
+        "CWE-778"
+      ]
+    },
+    {
+      "id": "A10:2025",
+      "nombre_en": "Mishandling of Exceptional Conditions",
+      "nombre_es": "Manejo inadecuado de condiciones excepcionales",
+      "estandar": "OWASP Top 10:2025",
+      "estado": "no evaluada (reemplazo)",
+      "cwe": [
+        "CWE-209",
+        "CWE-215",
+        "CWE-234",
+        "CWE-235",
+        "CWE-248",
+        "CWE-252",
+        "CWE-274",
+        "CWE-280",
+        "CWE-369",
+        "CWE-390",
+        "CWE-391",
+        "CWE-394",
+        "CWE-396",
+        "CWE-397",
+        "CWE-460",
+        "CWE-476",
+        "CWE-478",
+        "CWE-484",
+        "CWE-550",
+        "CWE-636",
+        "CWE-703",
+        "CWE-754",
+        "CWE-755",
+        "CWE-756"
+      ]
+    },
+    {
+      "id": "API1:2023",
+      "nombre_en": "Broken Object Level Authorization",
+      "nombre_es": "Autorización incorrecta a nivel de objeto",
+      "estandar": "OWASP API Security Top 10:2023",
+      "estado": "no evaluada",
+      "cwe": [
+        "CWE-285",
+        "CWE-639"
+      ]
+    },
+    {
+      "id": "API2:2023",
+      "nombre_en": "Broken Authentication",
+      "nombre_es": "Autenticación incorrecta",
+      "estandar": "OWASP API Security Top 10:2023",
+      "estado": "evaluada",
+      "cwe": [
+        "CWE-204",
+        "CWE-307"
+      ]
+    },
+    {
+      "id": "API3:2023",
+      "nombre_en": "Broken Object Property Level Authorization",
+      "nombre_es": "Autorización incorrecta a nivel de propiedades del objeto",
+      "estandar": "OWASP API Security Top 10:2023",
+      "estado": "no evaluada (sin datos)",
+      "cwe": [
+        "CWE-213",
+        "CWE-915"
+      ]
+    },
+    {
+      "id": "API4:2023",
+      "nombre_en": "Unrestricted Resource Consumption",
+      "nombre_es": "Consumo ilimitado de recursos",
+      "estandar": "OWASP API Security Top 10:2023",
+      "estado": "evaluada",
+      "cwe": [
+        "CWE-770",
+        "CWE-400",
+        "CWE-799"
+      ]
+    },
+    {
+      "id": "API5:2023",
+      "nombre_en": "Broken Function Level Authorization",
+      "nombre_es": "Autorización incorrecta a nivel de función",
+      "estandar": "OWASP API Security Top 10:2023",
+      "estado": "no evaluada",
+      "cwe": [
+        "CWE-285"
+      ]
+    },
+    {
+      "id": "API7:2023",
+      "nombre_en": "Server Side Request Forgery",
+      "nombre_es": "Falsificación de solicitudes del lado del servidor",
+      "estandar": "OWASP API Security Top 10:2023",
+      "estado": "evaluada",
+      "cwe": [
+        "CWE-918"
+      ]
+    },
+    {
+      "id": "API8:2023",
+      "nombre_en": "Security Misconfiguration",
+      "nombre_es": "Configuración de seguridad incorrecta",
+      "estandar": "OWASP API Security Top 10:2023",
+      "estado": "evaluada",
+      "cwe": [
+        "CWE-2",
+        "CWE-16",
+        "CWE-209",
+        "CWE-319",
+        "CWE-388",
+        "CWE-444",
+        "CWE-942"
+      ]
+    },
+    {
+      "id": "API9:2023",
+      "nombre_en": "Improper Inventory Management",
+      "nombre_es": "Gestión inadecuada del inventario de API",
+      "estandar": "OWASP API Security Top 10:2023",
+      "estado": "no evaluada",
+      "cwe": [
+        "CWE-1059"
+      ]
+    },
+    {
+      "id": "API10:2023",
+      "nombre_en": "Unsafe Consumption of APIs",
+      "nombre_es": "Consumo inseguro de API",
+      "estandar": "OWASP API Security Top 10:2023",
+      "estado": "no evaluada",
+      "cwe": [
+        "CWE-20",
+        "CWE-200",
+        "CWE-319"
+      ]
+    },
+    {
+      "id": "API6:2023",
+      "nombre_en": "Unrestricted Access to Sensitive Business Flows",
+      "nombre_es": "Acceso ilimitado a flujos de negocio sensibles",
+      "estandar": "OWASP API Security Top 10:2023",
+      "estado": "no evaluada",
+      "cwe": []
+    }
+  ],
+  "microservicios": [
+    "auth",
+    "catalog",
+    "common",
+    "files",
+    "orders",
+    "users"
+  ],
+  "archivos_analizados": 1,
+  "archivos_sin_modelo": 0,
+  "archivos_fuera_de_microservicios": 0,
+  "fragmentos_analizados": 3,
+  "hallazgos": [],
+  "resumen_por_categoria": [
+    {
+      "categoria": "A01:2025",
+      "nombre": "Pérdida de control de acceso",
+      "estado": "evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "A02:2025",
+      "nombre": "Configuración de seguridad incorrecta",
+      "estado": "evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "A03:2025",
+      "nombre": "Fallas en la cadena de suministro de software",
+      "estado": "no evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "A04:2025",
+      "nombre": "Fallas criptográficas",
+      "estado": "evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "A05:2025",
+      "nombre": "Inyección",
+      "estado": "evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "A06:2025",
+      "nombre": "Diseño inseguro",
+      "estado": "no evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "A07:2025",
+      "nombre": "Fallas de autenticación",
+      "estado": "evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "A08:2025",
+      "nombre": "Fallas en la integridad del software o de los datos",
+      "estado": "no evaluada (reemplazo)",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "A09:2025",
+      "nombre": "Fallas en el registro, alerta y monitoreo de seguridad",
+      "estado": "no evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "A10:2025",
+      "nombre": "Manejo inadecuado de condiciones excepcionales",
+      "estado": "no evaluada (reemplazo)",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "API1:2023",
+      "nombre": "Autorización incorrecta a nivel de objeto",
+      "estado": "no evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "API2:2023",
+      "nombre": "Autenticación incorrecta",
+      "estado": "evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "API3:2023",
+      "nombre": "Autorización incorrecta a nivel de propiedades del objeto",
+      "estado": "no evaluada (sin datos)",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "API4:2023",
+      "nombre": "Consumo ilimitado de recursos",
+      "estado": "evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "API5:2023",
+      "nombre": "Autorización incorrecta a nivel de función",
+      "estado": "no evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "API7:2023",
+      "nombre": "Falsificación de solicitudes del lado del servidor",
+      "estado": "evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "API8:2023",
+      "nombre": "Configuración de seguridad incorrecta",
+      "estado": "evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "API9:2023",
+      "nombre": "Gestión inadecuada del inventario de API",
+      "estado": "no evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "API10:2023",
+      "nombre": "Consumo inseguro de API",
+      "estado": "no evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    },
+    {
+      "categoria": "API6:2023",
+      "nombre": "Acceso ilimitado a flujos de negocio sensibles",
+      "estado": "no evaluada",
+      "total": 0,
+      "por_microservicio": {}
+    }
+  ],
+  "modo": "cambios",
+  "archivos_modificados": 1,
+  "archivos_modificados_ignorados": 0,
+  "microservicios_modificados": [
+    "catalog"
+  ]
+}

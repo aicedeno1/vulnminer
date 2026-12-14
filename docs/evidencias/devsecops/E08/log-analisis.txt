@@ -1,0 +1,24 @@
+2026-12-13T21:40:26.9363666Z ##[group]Run set +e
+2026-12-13T21:40:26.9363858Z set +e
+2026-12-13T21:40:26.9364067Z vulnminer scan servicios --changed-files cambios.txt --commit "$HEAD_SHA" \
+2026-12-13T21:40:26.9364379Z   --policy vulnminer-politica.json --format json,html --output reportes
+2026-12-13T21:40:26.9364605Z codigo=$?
+2026-12-13T21:40:26.9364731Z set -e
+2026-12-13T21:40:26.9365028Z # Un código 1 también sale de una excepción no capturada (p. ej. dependencias rotas al importar).
+2026-12-13T21:40:26.9365381Z # Solo se acepta si el reporte lo confirma; si no, es un error de ejecución (2).
+2026-12-13T21:40:26.9365807Z resultado=$(python3 -c "import json;print(json.load(open('reportes/reporte.json'))['resultado_general'])" 2>/dev/null || echo ausente)
+2026-12-13T21:40:26.9366144Z case "$codigo:$resultado" in
+2026-12-13T21:40:26.9366326Z   0:exitoso|1:vulnerabilidades|2:error) ;;
+2026-12-13T21:40:26.9366823Z   *) echo "::error::código $codigo incoherente con el reporte ($resultado): se trata como error de ejecución"; codigo=2 ;;
+2026-12-13T21:40:26.9367155Z esac
+2026-12-13T21:40:26.9367343Z echo "Resultado: $resultado (código $codigo)" >> "$GITHUB_STEP_SUMMARY"
+2026-12-13T21:40:26.9367570Z exit "$codigo"
+2026-12-13T21:40:26.9393691Z shell: /usr/bin/bash -e {0}
+2026-12-13T21:40:26.9393845Z env:
+2026-12-13T21:40:26.9393967Z   PYTHON_VERSION: 3.11
+2026-12-13T21:40:26.9394103Z   NODE_VERSION: 22
+2026-12-13T21:40:26.9394254Z   BASE_SHA: 8bceff3229bea18241c75cb79b46ce990dadafc3
+2026-12-13T21:40:26.9394455Z   HEAD_SHA: 1e1e760ace7bed89afc6023148d9e230205c6f65
+2026-12-13T21:40:26.9396012Z ##[endgroup]
+2026-12-13T21:40:27.2246128Z vulnminer: error de ejecución (IndexError): pop from empty list
+2026-12-13T21:40:27.2629971Z ##[error]Process completed with exit code 2.
