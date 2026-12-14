@@ -1,5 +1,6 @@
 "use strict";
 const { createBase, finish, start } = require("../common/http");
+// Catálogo de ejemplo en memoria: solo lectura, sin estado compartido.
 const PRODUCTS = Object.freeze([
   Object.freeze({ id: "1", name: "Cuaderno", price_cents: 350 }),
   Object.freeze({ id: "2", name: "Lápiz", price_cents: 75 }),
