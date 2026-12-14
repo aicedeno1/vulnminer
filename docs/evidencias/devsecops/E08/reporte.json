@@ -1,0 +1,9 @@
+{
+  "herramienta": "vulnminer",
+  "version": "0.1.0",
+  "commit": "1e1e760ace7bed89afc6023148d9e230205c6f65",
+  "resultado_general": "error",
+  "bloqueantes": 0,
+  "error": "error de ejecución (IndexError): pop from empty list",
+  "hallazgos": []
+}
