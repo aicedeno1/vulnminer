@@ -172,7 +172,8 @@ class Consola(unittest.TestCase):
             consola = io.StringIO()
             argv = ["vulnminer", "scan", str(raiz), "--format", "json,html", "--output", str(salida)]
             with mock.patch.object(sys, "argv", argv), contextlib.redirect_stdout(consola):
-                self.assertEqual(main(), 0)
+                # El predictor falso da hallazgos de severidad alta y estado «potencial»: bloquean (código 1).
+                self.assertEqual(main(), 1)
             self.assertTrue((salida / "reporte.json").exists() and (salida / "reporte.html").exists())
             self.assertEqual(json.loads((salida / "reporte.json").read_text(encoding="utf-8"))["microservicios"],
                              ["services/auth"])

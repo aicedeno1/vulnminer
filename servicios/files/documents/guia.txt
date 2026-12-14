@@ -1,0 +1,2 @@
+Documento público para usuarios autenticados del laboratorio DevSecOps.
+Los pedidos consultan el catálogo y solo pueden ser leídos por su propietario.

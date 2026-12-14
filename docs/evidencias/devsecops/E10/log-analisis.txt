@@ -1,0 +1,45 @@
+2026-12-13T21:46:14.7302878Z ##[group]Run set +e
+2026-12-13T21:46:14.7303044Z set +e
+2026-12-13T21:46:14.7303265Z vulnminer scan servicios --changed-files cambios.txt --commit "$HEAD_SHA" \
+2026-12-13T21:46:14.7303620Z   --policy vulnminer-politica.json --format json,html --output reportes
+2026-12-13T21:46:14.7303981Z codigo=$?
+2026-12-13T21:46:14.7304176Z set -e
+2026-12-13T21:46:14.7304616Z # Un código 1 también sale de una excepción no capturada (p. ej. dependencias rotas al importar).
+2026-12-13T21:46:14.7305350Z # Solo se acepta si el reporte lo confirma; si no, es un error de ejecución (2).
+2026-12-13T21:46:14.7306054Z resultado=$(python3 -c "import json;print(json.load(open('reportes/reporte.json'))['resultado_general'])" 2>/dev/null || echo ausente)
+2026-12-13T21:46:14.7306620Z case "$codigo:$resultado" in
+2026-12-13T21:46:14.7306905Z   0:exitoso|1:vulnerabilidades|2:error) ;;
+2026-12-13T21:46:14.7307456Z   *) echo "::error::código $codigo incoherente con el reporte ($resultado): se trata como error de ejecución"; codigo=2 ;;
+2026-12-13T21:46:14.7307994Z esac
+2026-12-13T21:46:14.7308300Z echo "Resultado: $resultado (código $codigo)" >> "$GITHUB_STEP_SUMMARY"
+2026-12-13T21:46:14.7308640Z exit "$codigo"
+2026-12-13T21:46:14.7337959Z shell: /usr/bin/bash -e {0}
+2026-12-13T21:46:14.7338187Z env:
+2026-12-13T21:46:14.7338370Z   PYTHON_VERSION: 3.11
+2026-12-13T21:46:14.7338584Z   NODE_VERSION: 22
+2026-12-13T21:46:14.7338811Z   BASE_SHA: 25395d2095789e259b56a65a9da4a5bc36369d92
+2026-12-13T21:46:14.7339127Z   HEAD_SHA: 9bb039a4ac69c1b6926ab5b811ce7efc64056e85
+2026-12-13T21:46:14.7341022Z ##[endgroup]
+2026-12-13T21:46:16.6132194Z ========================================
+2026-12-13T21:46:16.6132942Z VULNMINER - SECURITY SCAN
+2026-12-13T21:46:16.6133391Z ========================================
+2026-12-13T21:46:16.6133590Z 
+2026-12-13T21:46:16.6133689Z Proyecto: servicios
+2026-12-13T21:46:16.6133808Z 
+2026-12-13T21:46:16.6133915Z Microservicios identificados: 6
+2026-12-13T21:46:16.6134141Z Archivos analizados: 0
+2026-12-13T21:46:16.6134531Z Modo PR: 0 archivo(s) en la lista de cambios, 0 sin analizar (borrados, fuera de la ruta o de un tipo que no se analiza)
+2026-12-13T21:46:16.6135031Z Hallazgos potenciales: 0
+2026-12-13T21:46:16.6135179Z Hallazgos bloqueantes: 0
+2026-12-13T21:46:16.6135689Z Resultado: exitoso
+2026-12-13T21:46:16.6136129Z Política de bloqueo: vulnminer-politica.json
+2026-12-13T21:46:16.6136376Z Commit analizado: 9bb039a4ac69c1b6926ab5b811ce7efc64056e85
+2026-12-13T21:46:16.6136529Z 
+2026-12-13T21:46:16.6136618Z No se detectaron hallazgos con el umbral configurado.
+2026-12-13T21:46:16.6136759Z 
+2026-12-13T21:46:16.6136822Z ----------------------------------------
+2026-12-13T21:46:16.6137163Z REPORTES GENERADOS
+2026-12-13T21:46:16.6137362Z ----------------------------------------
+2026-12-13T21:46:16.6137596Z reportes/reporte.json
+2026-12-13T21:46:16.6137791Z reportes/reporte.html
+2026-12-13T21:46:16.6137994Z ========================================

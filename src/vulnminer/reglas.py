@@ -59,7 +59,8 @@ REGLAS: tuple[Regla, ...] = (
        r"verify_signature['\"]?\s*:\s*false|algorithms\s*=\s*\[?\s*['\"]none['\"]|jwt\.decode\s*\([^\n]*verify\s*=\s*false|"
        r"\bjwt\.decode\s*\((?![^\n]*algorithms)"),
     _r("credencial_en_codigo", "Contraseña, secreto o clave escrita en el código", "CWE-798", ["A07:2025", "API2:2023"],
-       CODIGO, r"(?:password|passwd|secret|api_?key|token|private_?key)\w*['\"]?\s*[:=]\s*['\"][^'\"\s]{4,}['\"]"),
+       # El valor no puede ser solo el nombre de un esquema de autenticación: `token_type: "Bearer"` no es un secreto.
+       CODIGO, r"(?:password|passwd|secret|api_?key|token|private_?key)\w*['\"]?\s*[:=]\s*['\"](?!(?:bearer|basic|digest)['\"])[^'\"\s]{4,}['\"]"),
     _r("tls_sin_verificar", "Certificado TLS no verificado", "CWE-295", ["A07:2025"], CODIGO,
        r"verify\s*=\s*false|rejectUnauthorized\s*:\s*false|NODE_TLS_REJECT_UNAUTHORIZED|CERT_NONE"),
     _r("cors_abierto", "CORS abierto a cualquier origen", "CWE-942", ["A02:2025", "API8:2023"], CODIGO,

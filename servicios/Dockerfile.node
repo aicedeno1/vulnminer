@@ -1,0 +1,14 @@
+FROM node:24-bookworm-slim
+WORKDIR /app
+COPY package.json package-lock.json ./
+COPY auth/package.json ./auth/
+COPY users/package.json ./users/
+COPY catalog/package.json ./catalog/
+RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
+COPY common ./common
+COPY auth ./auth
+COPY users ./users
+COPY catalog ./catalog
+USER node
+ENV HOST=0.0.0.0 NODE_ENV=production
+CMD ["node", "auth/app.js"]

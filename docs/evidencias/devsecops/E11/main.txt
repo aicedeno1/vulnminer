@@ -1,0 +1,10 @@
+remote: error: GH013: Repository rule violations found for refs/heads/main.
+remote: Review all repository rules at https://github.com/aicedeno1/vulnminer/rules?ref=refs%2Fheads%2Fmain
+remote:
+remote: - Changes must be made through a pull request.
+remote:
+remote: - 5 of 5 required status checks are expected.
+remote:
+To https://github.com/aicedeno1/vulnminer.git
+ ! [remote rejected] df22e5e9f6ac2d2a28570581464d168b0522826e -> main (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/aicedeno1/vulnminer.git'
