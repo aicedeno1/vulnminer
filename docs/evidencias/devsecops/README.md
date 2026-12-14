@@ -38,7 +38,7 @@ Validación local previa de F4: [`F4-validacion-local.md`](F4-validacion-local.m
 | 2 | Código y archivos del modelo | [`src/vulnminer/`](../../../src/vulnminer/), [`models/`](../../../models/) |
 | 3 | YAML de los workflows | [`.github/workflows/`](../../../.github/workflows/) (`pipeline.yml`, `post-merge.yml`) |
 | 4 | Configuración de la protección de ramas | [`.github/rulesets/ramas-protegidas.json`](../../../.github/rulesets/ramas-protegidas.json), [`.github/CODEOWNERS`](../../../.github/CODEOWNERS); rechazo en vivo en E03–E05 y E11 |
-| 5 | Diagrama de arquitectura | pendiente (D1, Andrés) |
+| 5 | Diagrama de arquitectura | [`docs/arquitectura/`](../../arquitectura/README.md): componentes y comunicación, y flujo de ramas con los controles de cada etapa |
 | 6 | README con instalación, configuración y ejecución | [`README.md`](../../../README.md#pipeline-devsecops-proyecto-integrador-parcial-ii) |
 | 7 | Reportes del modelo | `E##/reporte.json` de cada carpeta y artefactos `reportes` de cada ejecución |
 | 8 | Evidencias de Telegram | [E02](E02/README.md), [E08](E08/README.md) y [E12](E12/README.md) |
