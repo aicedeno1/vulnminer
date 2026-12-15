@@ -1,4 +1,5 @@
 "use strict";
+// Servicio users (puerto 3000): GET /user devuelve la identidad del token; consultar a otro usuario da 403.
 const { createBase, authenticate, finish, start, secretFromEnv } = require("../common/http");
 
 function createApp(secret = secretFromEnv()) {
