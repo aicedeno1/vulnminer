@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 930" width="1400" height="930" role="img" aria-labelledby="t d" font-family="'Segoe UI', Arial, Helvetica, sans-serif">
+<title id="t">Arquitectura de la solución implementada</title><desc id="d">Desarrolladores, repositorio GitHub con ruleset, GitHub Actions, modelo vulnminer, microservicios, Telegram y secretos, con los nueve pasos del flujo.</desc>
+<defs><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker><marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<rect width="1400" height="930" fill="#ffffff"/>
+<text x="30" y="40" font-size="24" font-weight="bold" fill="#1f2937" text-anchor="start">Arquitectura de la solución implementada (D1)</text>
+<text x="30" y="64" font-size="14" font-weight="normal" fill="#6b7280" text-anchor="start">vulnminer como control obligatorio de un pipeline DevSecOps en GitHub Actions, sobre un proyecto de microservicios</text>
+<rect x="30" y="100" width="230" height="170" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="44" y="124" font-size="15" font-weight="bold" fill="#2563eb" text-anchor="start">Desarrolladores</text>
+<text x="44" y="150" font-size="12.5" font-weight="normal" fill="#1f2937" text-anchor="start">Entorno local del equipo</text>
+<text x="44" y="168" font-size="12.5" font-weight="normal" fill="#1f2937" text-anchor="start">Andrés · Stefany · Zaith</text>
+<text x="44" y="186" font-size="12.5" font-weight="normal" fill="#1f2937" text-anchor="start">Ramas feature/* creadas desde dev</text>
+<text x="44" y="204" font-size="12.5" font-weight="normal" fill="#1f2937" text-anchor="start">commit → push → Pull Request</text>
+<rect x="330" y="100" width="360" height="310" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="344" y="124" font-size="15" font-weight="bold" fill="#7c3aed" text-anchor="start">Repositorio GitHub</text>
+<text x="344" y="142" font-size="11.5" font-weight="normal" fill="#6b7280" text-anchor="start">aicedeno1/vulnminer</text>
+<rect x="345" y="158" width="80" height="34" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="385.0" y="180" font-size="13" font-weight="bold" fill="#1f2937" text-anchor="middle">feature/*</text>
+<rect x="452" y="158" width="56" height="34" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="480.0" y="180" font-size="13" font-weight="bold" fill="#1f2937" text-anchor="middle">dev</text>
+<rect x="535" y="158" width="56" height="34" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8"/>
+<text x="563.0" y="180" font-size="13" font-weight="bold" fill="#1f2937" text-anchor="middle">test</text>
+<rect x="618" y="158" width="56" height="34" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="646.0" y="180" font-size="13" font-weight="bold" fill="#1f2937" text-anchor="middle">main</text>
+<path d="M425,175 H452" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#ag)"/>
+<text x="438.5" y="168" font-size="10" font-weight="bold" fill="#16a34a" text-anchor="middle">PR</text>
+<path d="M508,175 H535" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#ag)"/>
+<text x="521.5" y="168" font-size="10" font-weight="bold" fill="#16a34a" text-anchor="middle">PR</text>
+<path d="M591,175 H618" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#ag)"/>
+<text x="604.5" y="168" font-size="10" font-weight="bold" fill="#16a34a" text-anchor="middle">PR</text>
+<rect x="345" y="206" width="330" height="112" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="359" y="227" font-size="13" font-weight="bold" fill="#b91c1c" text-anchor="start">Ruleset «ramas-protegidas»</text>
+<text x="359" y="247" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">dev, test y main: sin push directo ni borrado</text>
+<text x="359" y="264" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">PR obligatorio con 1 aprobación</text>
+<text x="359" y="281" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">dueño de código en rutas protegidas</text>
+<text x="359" y="298" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">5 checks obligatorios · sin bypass</text>
+<rect x="345" y="330" width="330" height="64" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.3"/>
+<text x="359" y="348" font-size="12.5" font-weight="bold" fill="#1f2937" text-anchor="start">CODEOWNERS</text>
+<text x="359" y="365" font-size="11.5" font-weight="normal" fill="#6b7280" text-anchor="start">/.github/ · /scripts/ci/ · /models/</text>
+<text x="359" y="381" font-size="11.5" font-weight="normal" fill="#6b7280" text-anchor="start">/src/vulnminer/ · /vulnminer-politica.json</text>
+<rect x="760" y="100" width="330" height="380" rx="12" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+<text x="774" y="124" font-size="15" font-weight="bold" fill="#0891b2" text-anchor="start">GitHub Actions</text>
+<text x="774" y="142" font-size="11.5" font-weight="normal" fill="#6b7280" text-anchor="start">carpeta .github/workflows/</text>
+<rect x="775" y="156" width="300" height="212" rx="9" fill="#ffffff" stroke="#67e8f9" stroke-width="1.3"/>
+<text x="787" y="175" font-size="12.5" font-weight="bold" fill="#0e7490" text-anchor="start">pipeline.yml · evento pull_request</text>
+<rect x="787" y="186" width="276" height="24" rx="7" fill="#ecfeff" stroke="#0891b2" stroke-width="1.3"/>
+<text x="797" y="202.5" font-size="12" text-anchor="start" xml:space="preserve"><tspan font-weight="bold" fill="#0e7490">validar-ramas</tspan><tspan font-weight="normal" fill="#6b7280"> · flujo de ramas</tspan></text>
+<rect x="787" y="215" width="276" height="24" rx="7" fill="#ecfeff" stroke="#0891b2" stroke-width="1.3"/>
+<text x="797" y="231.5" font-size="12" text-anchor="start" xml:space="preserve"><tspan font-weight="bold" fill="#0e7490">analisis-modelo</tspan><tspan font-weight="normal" fill="#6b7280"> · git diff + CLI</tspan></text>
+<rect x="787" y="244" width="276" height="24" rx="7" fill="#ecfeff" stroke="#0891b2" stroke-width="1.3"/>
+<text x="797" y="260.5" font-size="12" text-anchor="start" xml:space="preserve"><tspan font-weight="bold" fill="#0e7490">pruebas</tspan><tspan font-weight="normal" fill="#6b7280"> · etapa = rama destino</tspan></text>
+<rect x="787" y="273" width="276" height="24" rx="7" fill="#ecfeff" stroke="#0891b2" stroke-width="1.3"/>
+<text x="797" y="289.5" font-size="12" text-anchor="start" xml:space="preserve"><tspan font-weight="bold" fill="#0e7490">validacion-final</tspan><tspan font-weight="normal" fill="#6b7280"> · solo hacia main</tspan></text>
+<rect x="787" y="302" width="276" height="24" rx="7" fill="#ecfeff" stroke="#0891b2" stroke-width="1.3"/>
+<text x="797" y="318.5" font-size="12" text-anchor="start" xml:space="preserve"><tspan font-weight="bold" fill="#0e7490">control-de-integracion</tspan><tspan font-weight="normal" fill="#6b7280"> · decide el merge</tspan></text>
+<rect x="787" y="331" width="276" height="24" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="797" y="347.5" font-size="12" text-anchor="start" xml:space="preserve"><tspan font-weight="bold" fill="#b91c1c">notificar-telegram</tspan><tspan font-weight="normal" fill="#6b7280"> · si falla el análisis</tspan></text>
+<rect x="775" y="378" width="300" height="92" rx="9" fill="#ffffff" stroke="#67e8f9" stroke-width="1.3"/>
+<text x="787" y="397" font-size="12.5" font-weight="bold" fill="#0e7490" text-anchor="start">post-merge.yml · evento push a dev/test/main</text>
+<text x="787" y="417" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">analisis-integrado: escaneo completo</text>
+<text x="787" y="434" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">pruebas-post-merge: etapa = rama</text>
+<text x="787" y="451" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">version-estable (solo main): etiqueta vX.Y.Z</text>
+<rect x="1150" y="100" width="220" height="390" rx="12" fill="#fdf4ff" stroke="#a21caf" stroke-width="2"/>
+<text x="1164" y="124" font-size="15" font-weight="bold" fill="#a21caf" text-anchor="start">Modelo · vulnminer</text>
+<text x="1164" y="142" font-size="11.5" font-weight="normal" fill="#6b7280" text-anchor="start">CLI 0.1.0 · modelo 0.3.0 · SEMMA</text>
+<rect x="1164" y="160" width="192" height="30" rx="7" fill="#ffffff" stroke="#d946ef" stroke-width="1.3"/>
+<text x="1260" y="180" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">Descubre microservicios</text>
+<path d="M1260,190 V204" fill="none" stroke="#6b7280" stroke-width="1.6" marker-end="url(#agr)"/>
+<rect x="1164" y="204" width="192" height="30" rx="7" fill="#ffffff" stroke="#d946ef" stroke-width="1.3"/>
+<text x="1260" y="224" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">Fragmenta (≤ 60 líneas)</text>
+<path d="M1260,234 V248" fill="none" stroke="#6b7280" stroke-width="1.6" marker-end="url(#agr)"/>
+<rect x="1164" y="248" width="192" height="30" rx="7" fill="#ffffff" stroke="#d946ef" stroke-width="1.3"/>
+<text x="1260" y="268" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">TF-IDF + regresión logística</text>
+<path d="M1260,278 V292" fill="none" stroke="#6b7280" stroke-width="1.6" marker-end="url(#agr)"/>
+<rect x="1164" y="292" width="192" height="30" rx="7" fill="#ffffff" stroke="#d946ef" stroke-width="1.3"/>
+<text x="1260" y="312" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">Reglas estáticas y política</text>
+<path d="M1260,322 V336" fill="none" stroke="#6b7280" stroke-width="1.6" marker-end="url(#agr)"/>
+<rect x="1164" y="336" width="192" height="30" rx="7" fill="#ffffff" stroke="#d946ef" stroke-width="1.3"/>
+<text x="1260" y="356" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">reporte.json · reporte.html</text>
+<text x="1164" y="394" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">OWASP Top 10:2025 y</text>
+<text x="1164" y="411" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">API Security Top 10:2023</text>
+<text x="1164" y="438" font-size="12" font-weight="bold" fill="#1f2937" text-anchor="start">Código de salida</text>
+<text x="1164" y="456" font-size="12" font-weight="normal" fill="#6b7280" text-anchor="start">0 exitoso · 1 bloquea · 2 error</text>
+<text x="1164" y="474" font-size="11.5" font-weight="normal" fill="#6b7280" text-anchor="start">política: vulnminer-politica.json</text>
+<rect x="30" y="430" width="230" height="190" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+<text x="44" y="454" font-size="15" font-weight="bold" fill="#0284c7" text-anchor="start">Telegram</text>
+<text x="44" y="478" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">Bot API por HTTPS</text>
+<text x="44" y="496" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">Grupo del equipo</text>
+<text x="44" y="514" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">Mensaje con repositorio,</text>
+<text x="44" y="532" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">autor, PR, commit, ramas,</text>
+<text x="44" y="550" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">microservicios, categorías,</text>
+<text x="44" y="568" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">severidad, estado y enlace.</text>
+<text x="44" y="586" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">Sin código ni secretos.</text>
+<rect x="330" y="430" width="360" height="116" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="344" y="454" font-size="15" font-weight="bold" fill="#ea580c" text-anchor="start">GitHub Secrets</text>
+<text x="344" y="476" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">TELEGRAM_BOT_TOKEN</text>
+<text x="344" y="493" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">TELEGRAM_CHAT_ID</text>
+<text x="344" y="510" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">Visibles solo en el paso que notifica;</text>
+<text x="344" y="527" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">ese job no ejecuta código del PR</text>
+<rect x="330" y="566" width="360" height="100" rx="12" fill="#f9fafb" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="344" y="590" font-size="15" font-weight="bold" fill="#374151" text-anchor="start">Trazabilidad</text>
+<text x="344" y="612" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">Artefactos de Actions (30 días):</text>
+<text x="344" y="629" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">reportes · reportes-final · reportes-post-merge</text>
+<text x="344" y="646" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">Evidencias: docs/evidencias/devsecops/E01–E12</text>
+<rect x="760" y="530" width="610" height="190" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="774" y="554" font-size="15" font-weight="bold" fill="#16a34a" text-anchor="start">Microservicios · servicios/</text>
+<text x="774" y="572" font-size="11.5" font-weight="normal" fill="#6b7280" text-anchor="start">proyecto que analiza y prueba el pipeline</text>
+<rect x="775" y="578" width="108" height="48" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.3"/>
+<text x="829" y="598" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">auth</text>
+<text x="829" y="615" font-size="11" font-weight="normal" fill="#6b7280" text-anchor="middle">Express · :3001</text>
+<rect x="895" y="578" width="108" height="48" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.3"/>
+<text x="949" y="598" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">users</text>
+<text x="949" y="615" font-size="11" font-weight="normal" fill="#6b7280" text-anchor="middle">Express · :3000</text>
+<rect x="1015" y="578" width="108" height="48" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.3"/>
+<text x="1069" y="598" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">catalog</text>
+<text x="1069" y="615" font-size="11" font-weight="normal" fill="#6b7280" text-anchor="middle">Express · :3002</text>
+<rect x="1135" y="578" width="108" height="48" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.3"/>
+<text x="1189" y="598" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">orders</text>
+<text x="1189" y="615" font-size="11" font-weight="normal" fill="#6b7280" text-anchor="middle">Flask · :5000</text>
+<rect x="1255" y="578" width="108" height="48" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.3"/>
+<text x="1309" y="598" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">files</text>
+<text x="1309" y="615" font-size="11" font-weight="normal" fill="#6b7280" text-anchor="middle">Flask · :5001</text>
+<text x="774" y="650" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">common/: utilidades compartidas (http.js, security.py)</text>
+<text x="774" y="668" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">tests/: unitarias · integración · funcionales · API · autenticación</text>
+<text x="774" y="686" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">Dockerfile y docker-compose: usuario sin privilegios, sistema de archivos de solo lectura</text>
+<path d="M260,185 H330" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#ab)"/>
+<path d="M690,185 H760" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#ab)"/>
+<path d="M1090,185 H1150" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#ab)"/>
+<path d="M1260,490 V530" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#ab)"/>
+<path d="M925,480 V530" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#ab)"/>
+<path d="M760,300 H690" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ag)"/>
+<path d="M760,343 H725 V480 H690" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="7 4" marker-end="url(#ar)"/>
+<path d="M330,490 H260" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="7 4" marker-end="url(#ar)"/>
+<path d="M145,430 V270" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="7 4" marker-end="url(#ar)"/>
+<circle cx="295" cy="185" r="11" fill="#2563eb"/>
+<text x="295" y="189.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+<circle cx="725" cy="185" r="11" fill="#2563eb"/>
+<text x="725" y="189.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+<circle cx="1120" cy="185" r="11" fill="#2563eb"/>
+<text x="1120" y="189.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+<circle cx="1281" cy="510" r="11" fill="#2563eb"/>
+<text x="1281" y="514.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+<circle cx="946" cy="505" r="11" fill="#2563eb"/>
+<text x="946" y="509.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+<circle cx="725" cy="300" r="11" fill="#16a34a"/>
+<text x="725" y="304.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">6</text>
+<circle cx="725" cy="415" r="11" fill="#dc2626"/>
+<text x="725" y="419.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">7</text>
+<circle cx="295" cy="490" r="11" fill="#dc2626"/>
+<text x="295" y="494.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">8</text>
+<circle cx="145" cy="350" r="11" fill="#dc2626"/>
+<text x="145" y="354.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">9</text>
+<text x="295" y="207" font-size="10.5" font-weight="normal" fill="#6b7280" text-anchor="middle">push + PR</text>
+<text x="725" y="207" font-size="10.5" font-weight="normal" fill="#6b7280" text-anchor="middle">eventos</text>
+<text x="1120" y="207" font-size="10.5" font-weight="normal" fill="#6b7280" text-anchor="middle">CLI</text>
+<text x="295" y="512" font-size="10.5" font-weight="normal" fill="#6b7280" text-anchor="middle">HTTPS</text>
+<text x="725" y="322" font-size="10.5" font-weight="normal" fill="#6b7280" text-anchor="middle">checks</text>
+<rect x="30" y="745" width="1340" height="165" rx="12" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.3"/>
+<text x="48" y="770" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="start">Cómo leer el diagrama</text>
+<text x="260" y="770" font-size="12" font-weight="normal" fill="#6b7280" text-anchor="start">azul: flujo normal · verde: estado de los checks hacia el repositorio · rojo discontinuo: ruta de la alerta</text>
+<circle cx="52" cy="797" r="11" fill="#2563eb"/>
+<text x="52" y="801.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+<text x="72" y="801" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">Push de feature/* y Pull Request hacia la rama permitida (feature→dev, dev→test, test→main)</text>
+<circle cx="52" cy="821" r="11" fill="#2563eb"/>
+<text x="52" y="825.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+<text x="72" y="825" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">El PR dispara pipeline.yml; cada merge dispara post-merge.yml</text>
+<circle cx="52" cy="845" r="11" fill="#2563eb"/>
+<text x="52" y="849.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+<text x="72" y="849" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">analisis-modelo ejecuta «vulnminer scan» sobre los archivos que cambió el PR</text>
+<circle cx="52" cy="869" r="11" fill="#2563eb"/>
+<text x="52" y="873.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+<text x="72" y="873" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">La CLI analiza servicios/ y escribe reporte.json y reporte.html (código 0, 1 o 2)</text>
+<circle cx="52" cy="893" r="11" fill="#2563eb"/>
+<text x="52" y="897.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+<text x="72" y="897" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">pruebas ejecuta scripts/ci/pruebas.py con la etapa de la rama destino</text>
+<circle cx="722" cy="797" r="11" fill="#16a34a"/>
+<text x="722" y="801.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">6</text>
+<text x="742" y="801" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">control-de-integracion reúne los checks: el ruleset habilita o bloquea el merge</text>
+<circle cx="722" cy="821" r="11" fill="#dc2626"/>
+<text x="722" y="825.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">7</text>
+<text x="742" y="825" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">Si el análisis falla (código 1 o 2), notificar-telegram lee los secretos y arma el mensaje</text>
+<circle cx="722" cy="845" r="11" fill="#dc2626"/>
+<text x="722" y="849.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">8</text>
+<text x="742" y="849" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">El mensaje sale por HTTPS a Telegram Bot API; un fallo de envío no cambia el bloqueo</text>
+<circle cx="722" cy="869" r="11" fill="#dc2626"/>
+<text x="722" y="873.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">9</text>
+<text x="742" y="873" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">El grupo del equipo recibe la alerta con repositorio, PR, commit, categorías y enlace</text>
+</svg>
