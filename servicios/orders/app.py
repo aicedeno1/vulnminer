@@ -10,6 +10,7 @@ from flask import g, request
 from common.security import authenticate, base_app, secret_from_env
 
 
+# El precio no viene del cliente: se consulta por HTTP al catálogo con el product_id del pedido.
 def catalog_product(product_id):
     base = os.environ.get("CATALOG_URL", "http://127.0.0.1:3002")
     url = urlsplit(base)
