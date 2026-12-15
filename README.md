@@ -124,6 +124,7 @@ con la del modelo. **Las reglas no asignan categorías:** sirven como evidencia 
 
 El modelo se ejecuta como control obligatorio de GitHub Actions sobre cada Pull Request. Índice de evidencias de los
 escenarios E01–E12 y lista de entregables: [`docs/evidencias/devsecops/README.md`](docs/evidencias/devsecops/README.md).
+Diagrama de arquitectura de la solución y del flujo de ramas con sus controles: [`docs/arquitectura/`](docs/arquitectura/README.md).
 
 ### Flujo de ramas y protección (F2)
 
