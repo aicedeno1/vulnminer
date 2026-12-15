@@ -97,7 +97,7 @@ jobs:
       - name: Enviar alerta (si falla el envío, el bloqueo lo sigue decidiendo control-de-integracion)
         continue-on-error: true   # E12
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: "123456789:token-invalido-E12"
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 scripts/ci/notificar_telegram.py --reporte reportes/reporte.json
 
