@@ -9,6 +9,7 @@ function secretFromEnv() {
   return secret;
 }
 
+// Base compartida de los servicios Express: sin x-powered-by, cabeceras seguras, /health y límite de peticiones.
 function createBase(service) {
   const app = express();
   app.disable("x-powered-by");
