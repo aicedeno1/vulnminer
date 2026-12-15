@@ -86,6 +86,8 @@ compartido si se usan varias réplicas. `/health` queda fuera de ambas cuotas pa
 healthchecks consuman el cupo; los cinco servicios tienen healthcheck en Compose.
 Las peticiones admiten como máximo 16 KiB y los errores no publican trazas.
 
+Los puertos de la tabla son los que publica `docker-compose.yml`, solo en `127.0.0.1`; las pruebas automatizadas usan puertos libres para no chocar con ellos.
+
 ## Entrega a Zaith y Andrés
 
 - F3 instala Python, Node y `servicios/requirements.txt`, y llama al comando C3 por etapa.
